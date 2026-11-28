@@ -57,7 +57,7 @@ const profiles = {
   wings:{label:"Jogo pelos lados", cols:["cross","crossPct","dribbles","key","tackles"], note:"Use a posição cadastrada para restringir a busca. As tentativas estimadas são recuperadas quando a taxa arredondada permite identificar uma única contagem."},
   recovery:{label:"Recuperação", cols:["tackles","intercept","clearances","blocks","passPct"], note:"Compare ações defensivas por 90 com acerto de passe. O volume depende também do contexto de jogo."},
   aerial:{label:"Defesa aérea", cols:["aerial","aerialPct","clearances","intercept"], note:"As contagens estimadas são recuperadas quando a taxa arredondada permite identificar um único total. A taxa de vitória exige uma estimativa de ao menos 10 duelos."},
-  goalkeeper:{label:"Goleiros", cols:["saves","inside","clean","claims","passPct"], note:"As bolas no alvo enfrentadas são a soma de defesas e gols sofridos dentro e fora da área.",roles:["Goleiro"]}
+  goalkeeper:{label:"Goleiros", cols:["saves","inside","clean","claims","passPct"], note:"As bolas no alvo enfrentadas são a soma de defesas e gols sofridos dentro e fora da área."}
 };
 Object.assign(fields,{
   nationality:["Nacionalidade","text"],birthDate:["Nascimento","date"],
@@ -175,17 +175,17 @@ profiles.overview.cols = [...playingTime,...attackOutput,"shots","shotsOn","shot
 profiles.overview.note = "Minutagem, produção ofensiva, passe e defesa no mesmo recorte.";
 profiles.goalkeeper.cols.push(...playingTime,...passMetrics);
 Object.assign(profiles,{
-  centerback:{label:"Zagueiros",roles:["Zagueiro"],lens:"aerial",note:"Jogo aéreo, interceptações, bloqueios, alívios e passe.",
+  centerback:{label:"Zagueiros",lens:"aerial",note:"Jogo aéreo, interceptações, bloqueios, alívios e passe.",
     cols:[...aerialMetrics,...defensiveMetrics,...passMetrics,"ground","duelsPct","possessionLost","fouls","totalCards",...playingTime]},
-  fullback:{label:"Laterais",roles:["Lateral"],lens:"wings",note:"Cruzamentos, criação de chances e ações defensivas pelos lados.",
+  fullback:{label:"Laterais",lens:"wings",note:"Cruzamentos, criação de chances e ações defensivas pelos lados.",
     cols:[...widePlay,...chanceCreation,...defensiveMetrics,...aerialMetrics,...attackOutput,...passMetrics,"fouls","possessionLost",...playingTime]},
-  holding:{label:"Volantes",roles:["Volante"],lens:"recovery",note:"Desarmes, interceptações, duelos e circulação de bola.",
+  holding:{label:"Volantes",lens:"recovery",note:"Desarmes, interceptações, duelos e circulação de bola.",
     cols:[...defensiveMetrics,"ground","duels","duelsPct",...aerialMetrics,...passMetrics,"longBalls","finalThird","possessionLost","fouls","totalCards",...attackOutput,...playingTime]},
-  boxToBox:{label:"Box-to-Box",roles:["Box-to-Box"],note:"Usa a classificação manual ou a posição de meia central como aproximação. Reúne ações de ataque e defesa.",
+  boxToBox:{label:"Box-to-Box",note:"Duelos, circulação de bola e participação em ações de ataque e defesa.",
     cols:["duels","duelsPct",...defensiveMetrics,...passMetrics,...chanceCreation,...attackOutput,"dribbles","possessionLost","fouls",...playingTime]},
-  playmaker:{label:"Armadores",roles:["Armador"],lens:"creation",note:"Passes-chave, grandes chances criadas e contribuição ofensiva.",
+  playmaker:{label:"Armadores",lens:"creation",note:"Passes-chave, grandes chances criadas e contribuição ofensiva.",
     cols:[...chanceCreation,...attackOutput,...passMetrics,"oppHalf",...widePlay,"shots","shotsOn","possessionLost",...playingTime]},
-  forward:{label:"Avançados",roles:["Avançado","Ponta"],lens:"finishing",note:"Inclui centroavantes e pontas. O xG sem pênalti segue a estimativa da planilha quando a base oferece os insumos.",
+  forward:{label:"Avançados",lens:"finishing",note:"Finalizações, gols e participação ofensiva. O xG sem pênalti usa a estimativa da planilha conforme os dados da base.",
     cols:[...attackOutput,"goalsOverXg","nonPenaltyOverXg","shots","shotsOn","shotAccuracy","goalPct","xgPerShot",
       "minutesPerGoal","minutesPerContribution","minutesPerShot","shotsPerGoal","shotsOnPerGoal","offsides","insideGoals",
       "outsideGoals","penaltyAttempts","penaltyGoals","penaltyPct",...aerialMetrics,...chanceCreation,...widePlay,...playingTime]}
@@ -217,8 +217,8 @@ function datasetKey(data) {
   for (let index = 0; index < text.length; index++) hash = Math.imul(hash ^ text.charCodeAt(index), 16777619);
   return canonical.length + "-" + (hash >>> 0).toString(16);
 }
-const positionsOptions = (label, options = positions) => '<option value="">' + h(label) + "</option>" +
-  options.map(position => '<option>' + h(position) + '</option>').join("");
+const positionsOptions = label => '<option value="">' + h(label) + "</option>" +
+  positions.map(position => '<option>' + h(position) + '</option>').join("");
 const aerialWinRate = row => {
   const wins = row.aerialDuelsWon;
   const pct = row.aerialDuelsWonPercentage;
@@ -310,9 +310,4 @@ function positionMatches(row,position) {
   if (codes?.includes(data.position?.toUpperCase()) && (position !== "Avançado" || !data.positionsDetailed?.length)) return true;
   return codes?.some(code=>data.positionsDetailed?.some(role=>code === role.toUpperCase())) ||
     (position === "Goleiro" && !data.position && !data.positionsDetailed?.length && row.saves > 0);
-}
-
-function profileMatch(row) {
-  const {roles} = profiles[profile];
-  return !roles || roles.some(role=>positionMatches(row,role));
 }

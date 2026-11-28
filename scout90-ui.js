@@ -31,44 +31,24 @@ function xgCoverage() {
 }
 
 function renderControls() {
-  const available = new Set(rankingProfileKeys.filter(key=>{
-    const roles = profiles[key].roles;
-    return !roles || base.results.some(row=>roles.some(role=>positionMatches(row,role)));
-  }));
-  if (!available.has(rankingProfile)) {
-    if (profile === rankingProfile) {
-      profile = "overview";
-      order = {key:"min",asc:false};
-    }
-    rankingProfile = "overview";
-  }
   $("profiles").innerHTML = rankingProfileKeys.map(key =>
-    '<button type="button" data-profile="' + key + '" aria-pressed="' + (key === rankingProfile) + '"' +
-    (available.has(key) ? "" : " disabled") + '>' + h(profiles[key].label) + '</button>').join("");
-  const roles = profiles[rankingProfile].roles;
-  const position = $("position");
-  const previousPosition = position.value;
-  const options = roles || positions;
-  $("ranking-position-filter").hidden = options.length === 1;
-  position.innerHTML = positionsOptions(roles ? "Todas da aba" : "Todas as posições",options);
-  if (options.length > 1 && options.includes(previousPosition)) position.value = previousPosition;
+    '<button type="button" data-profile="' + key + '" aria-pressed="' + (key === rankingProfile) + '">' + h(profiles[key].label) + '</button>').join("");
+  $("ranking-position-filter").hidden = rankingProfile === "goalkeeper";
   $("unit").innerHTML = Object.entries({rate:"Por 90",count:"Totais"}).map(([key,value]) =>
     '<button type="button" data-unit="' + key + '" aria-pressed="' + (key === unit) + '">' + value + '</button>').join("");
   const coverage = profiles[profile].cols.includes("xg") ? xgCoverage() : "";
-  const positionsNote = base.results.length && available.size < rankingProfileKeys.length ?
-    "Abas desativadas precisam de jogadores com a posição identificada na ficha." : "";
-  $("profile-note").textContent = [profiles[profile].note,coverage,positionsNote].filter(Boolean).join(" ");
+  $("profile-note").textContent = [profiles[profile].note,coverage].filter(Boolean).join(" ");
 }
 
 function filtered() {
   const club = $("team").value;
-  const position = $("position").value;
+  const position = profile === "goalkeeper" ? "Goleiro" : $("position").value;
   const minimum = Math.max(0, Number($("minutes").value) || 0);
   const budget = $("budget").valueAsNumber;
   const query = normalized($("search").value.trim());
   const matchesProfile = profilePredicates();
   benchmark = base.results.filter(row => !hiddenPlayers.has(row.player.id) && row.minutesPlayed >= minimum &&
-    (!club || String(row.team.id) === club) && (!position || positionMatches(row,position)) && profileMatch(row) && matchesProfile(row) &&
+    (!club || String(row.team.id) === club) && (!position || positionMatches(row,position)) && matchesProfile(row) &&
     (!Number.isFinite(budget) || (financial(row).salary != null && financial(row).salary <= budget)));
   return benchmark.filter(row => !query || normalized(row.player.name).includes(query) || String(row.player.id).includes(query))
     .sort((first, second) => {
@@ -154,7 +134,7 @@ function renderRanking() {
       '" title="' + h(label) + '" aria-label="' + h(label) + '">×</button></div></div></td>' +
       columns.map(key => statCell(row,key,scales)).join("") + '</tr>';
   }).join("");
-  const positional = profiles[profile].roles || $("position").value;
+  const positional = profile === "goalkeeper" || $("position").value;
   const empty = positional ? "Nenhum jogador nesta posição para os filtros atuais. As posições vêm das fichas importadas ou da classificação manual." :
     "Nenhum jogador para estes filtros.";
   $("ranking-table").innerHTML = header + "<tbody>" + (content || '<tr><td class="empty" colspan="' + (columns.length + 1) + '">' +
@@ -444,6 +424,7 @@ document.addEventListener("click", event => {
   if (data.close) $(data.close).close();
 });
 
+$("position").innerHTML = positionsOptions("Todas as posições");
 $("detail-position").innerHTML = positionsOptions("Sem posição cadastrada");
 for (const id of ["search","minutes","budget"]) $(id).addEventListener("input", render);
 for (const id of ["team","position"]) $(id).addEventListener("change", render);
@@ -549,7 +530,6 @@ $("player-form").addEventListener("submit", event => {
     value:parseInput("detail-value"),contract:$("detail-contract").value,periodCosts};
   if (persist(metaKey,info)) notice("Ficha atualizada.");
   $("player-dialog").close();
-  renderControls();
   render();
 });
 
