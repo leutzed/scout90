@@ -179,12 +179,14 @@
 <label>Perfil de comparação<select id="similar-profile"></select></label>
 <label>Minutos mínimos dos candidatos<input id="similar-minutes" type="number" min="0" step="1" value="900"></label>
 </div>
+<p class="hint" id="similar-search-status" role="status">A busca inclui todas as ligas e temporadas do catálogo.</p>
 <label class="similar-position"><input type="checkbox" id="similar-position" disabled><span id="similar-position-label">Mesmo grupo de posição</span></label>
 <div id="similar-reference" hidden></div>
 </div>
 <div class="panel section-card">
-<h3>Mais próximos na base atual</h3>
+<h3>Mais próximos em todas as ligas</h3>
 <p id="similar-message" class="hint" role="status"></p>
+<button type="button" class="btn" id="similar-retry" hidden>Tentar carregar as bases novamente</button>
 <ol id="similar-chart" aria-label="Gráfico de similaridade dos jogadores"></ol>
 <p class="hint" id="similar-metrics"></p>
 <div id="similar-breakdown" class="similar-breakdown" hidden>
@@ -193,7 +195,7 @@
 <div id="similar-dumbbell"></div>
 </div>
 <details class="similar-method"><summary>Como a semelhança é calculada</summary>
-<p>O painel compara os percentis do jogador de referência com os dos candidatos da competição e temporada ativas. Usa taxas por 90 minutos para contagens, exige pelo menos três métricas e 75% de cobertura. Métricas ausentes reduzem a pontuação. A nota de 0 a 100 mede a proximidade estatística no perfil escolhido.</p>
+<p>O painel compara os percentis do jogador de referência com os dos candidatos das ligas e temporadas disponíveis. Usa taxas por 90 minutos para contagens, exige pelo menos três métricas e 75% de cobertura. Se houver vários registros do mesmo jogador, mostra o recorte mais semelhante. A nota de 0 a 100 mede a proximidade estatística no perfil escolhido.</p>
 </details>
 </div>
 </section>
@@ -287,12 +289,12 @@
 <script defer src="./scout90-metrics.js"></script>
 <script defer src="./scout90-charts.js"></script>
 <script defer src="./scout90-ui.js"></script>
-<script defer src="./scout90-similarity.js"></script>
+<script defer src="./scout90-similarity.js?v=2"></script>
 <script defer src="./scout90-explore.js"></script>
-<script defer src="./scout90-search-data.js"></script>
-<script defer src="./scout90-library.js"></script>
+<script defer src="./scout90-search-data.js?v=2"></script>
+<script defer src="./scout90-library.js?v=2"></script>
 <script defer src="./scout90-github.js"></script>
-<script defer src="./scout90-global-search.js"></script>
+<script defer src="./scout90-global-search.js?v=2"></script>
 <script defer src="./scout90-start.js"></script>
 </body>
 </html>

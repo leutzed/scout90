@@ -15,12 +15,13 @@ const manualPositionGroups = {
 const positionLabels = {G:"Goleiro",D:"Defesa",M:"Meio-campo",F:"Ataque"};
 let similarityReference = "";
 let similarityComparison;
+let similarityRecords = [];
 
-function similarityPosition(row) {
+function similarityPosition(row,bio = athlete(row)) {
   const manual = manualPositionGroups[scout(row).position];
   if (manual) return manual;
-  const group = athlete(row).position?.toUpperCase();
-  if (["GK","G"].includes(group) || (!group && row.saves > 0)) return "G";
+  const group = bio.position?.toUpperCase();
+  if (["GK","G"].includes(group) || bio.positionsDetailed?.includes("GK") || (!group && row.saves > 0)) return "G";
   return Object.hasOwn(positionLabels,group) ? group : null;
 }
 
@@ -78,74 +79,105 @@ function similarityRanking(reference,candidates,metricKeys) {
   return {axes,results};
 }
 
-function similarityPlayers() {
-  return base.results.filter(row=>!hiddenPlayers.has(row.player.id));
+function similarityRecordPosition(record) {
+  return similarityPosition(record.row,{...record.bio,...storedProfiles.get(record.row.player.id)});
 }
 
-function renderSimilarityChoices(players,reference) {
+function similarityLabel({row,entry}) {
+  return row.player.name + " · " + row.team.name + " · " + globalEntryLabel(entry);
+}
+
+function similarityPlayerButton(record) {
+  return flag(globalBiography(record).nationality) + '<button type="button" class="player" data-similar-detail="' +
+    h(record.key) + '">' + h(record.row.player.name) + '</button>';
+}
+
+function renderSimilarityChoices() {
+  if (globalLoading) return;
   const query = normalized($("similar-search").value.trim());
-  const options = players.filter(row=>!query || (normalized(row.player.name+" "+row.team.name).includes(query) ||
-    String(row.player.id).includes(query)) || row === reference);
-  options.sort((a,b)=>a.player.name.localeCompare(b.player.name,"pt-BR") || a.team.name.localeCompare(b.team.name,"pt-BR"));
-  $("similar-player").innerHTML = '<option value="">Escolha um jogador</option>' + options.map(row=>
-    '<option value="' + playerKey(row) + '">' + h(row.player.name + " · " + row.team.name) + '</option>').join("");
-  $("similar-player").value = reference ? playerKey(reference) : "";
+  const matches = query ? similarityRecords.filter(record=>normalized(similarityLabel(record)).includes(query) ||
+    String(record.row.player.id).includes(query)).sort((a,b)=>globalSort.compare(similarityLabel(a),similarityLabel(b))) : [];
+  const options = matches.slice(0,100);
+  const reference = globalByKey.get(similarityReference);
+  if (reference && similarityRecords.includes(reference) && !options.includes(reference)) options.unshift(reference);
+  globalOptionList("similar-player",[["",query ? "Escolha um jogador" : "Busque um jogador acima"],
+    ...options.map(record=>[record.key,similarityLabel(record)])]);
+  $("similar-player").value = options.includes(reference) ? similarityReference : "";
+  $("similar-player").disabled = !options.length;
+  $("similar-search-status").textContent = "A busca inclui todas as ligas e temporadas do catálogo." +
+    (query && !matches.length ? " Nenhum jogador encontrado." : matches.length > 100 ? " Refine a busca para ver mais resultados." : "");
 }
 
 function renderSimilarity() {
-  const players = similarityPlayers();
-  const reference = players.find(row=>playerKey(row) === similarityReference);
-  renderSimilarityChoices(players,reference);
-  $("similar-reference").hidden = !reference;
+  refreshGlobalIndexes();
+  $("similar-reference").hidden = true;
   $("similar-metrics").textContent = "";
   $("similar-chart").innerHTML = "";
   $("similar-breakdown").hidden = true;
+  $("similar-retry").hidden = globalLoading || !globalFailed.length;
   const samePosition = $("similar-position");
-  const group = reference && similarityPosition(reference);
+  if (globalLoading) {
+    $("similar-player").disabled = true;
+    samePosition.disabled = true;
+    $("similar-message").textContent = "Carregando os índices das ligas…";
+    return;
+  }
+  const hiddenByBase = new Map();
+  similarityRecords = globalRecords.filter(record=>!globalRecordHidden(record,hiddenByBase));
+  const record = globalByKey.get(similarityReference);
+  const reference = record && similarityRecords.includes(record) ? record : null;
+  renderSimilarityChoices();
+  $("similar-reference").hidden = !reference;
+  const group = reference && similarityRecordPosition(reference);
   samePosition.disabled = !group;
   $("similar-position-label").textContent = group ? "Mesmo grupo de posição · " + positionLabels[group] : "Mesmo grupo de posição";
+  const unavailable = globalFailed.length ? " " + number.format(globalFailed.length) + " bases indisponíveis." : "";
   if (!reference) {
-    $("similar-message").textContent = "Escolha o jogador de referência para ver os mais próximos.";
+    $("similar-message").textContent = "Escolha o jogador de referência para ver os mais próximos." + unavailable;
     return;
   }
-  $("similar-reference").innerHTML = '<div class="similar-reference">' + portrait(reference) + '<div><strong>' +
-    playerButton(reference) + '</strong><span class="sub">' + h(reference.team.name) + ' · ' +
-    number.format(reference.minutesPlayed) + ' min</span></div></div>';
+  const activeRow = reference.entry.id === activeBaseId && rows.get(playerKey(reference.row));
+  $("similar-reference").innerHTML = '<div class="similar-reference">' + portrait(activeRow || reference.row) + '<div><strong>' +
+    similarityPlayerButton(reference) + '</strong><span class="sub">' + h(reference.row.team.name + " · " + globalEntryLabel(reference.entry)) +
+    ' · ' + number.format(reference.row.minutesPlayed) + ' min</span></div></div>';
   const minimum = Math.max(0,$("similar-minutes").valueAsNumber || 0);
   const lens = $("similar-profile").value;
-  const pool = players.filter(row=>row.player.id !== reference.player.id && row.minutesPlayed >= minimum &&
-    (!(group && samePosition.checked) || similarityPosition(row) === group) &&
-    (lens === "goalkeeper" ? similarityPosition(row) === "G" : similarityPosition(row) !== "G"));
-  const {axes,results} = similarityRanking(reference,pool,similarityProfiles[lens].metrics);
+  const pool = similarityRecords.filter(candidate=>{
+    if (candidate.row.player.id === reference.row.player.id || candidate.row.minutesPlayed < minimum) return false;
+    const position = similarityRecordPosition(candidate);
+    return (!(group && samePosition.checked) || position === group) && (position === "G") === (lens === "goalkeeper");
+  });
+  const poolByRow = new Map(pool.map(candidate=>[candidate.row,candidate]));
+  const {axes,results} = similarityRanking(reference.row,[...poolByRow.keys()],similarityProfiles[lens].metrics);
   if (!results.length) {
-    $("similar-message").textContent = pool.length ? "A amostra não tem métricas suficientes em comum para este perfil." :
-      "Nenhum candidato atende a estes filtros.";
+    $("similar-message").textContent = (pool.length ? "A amostra não tem métricas suficientes em comum para este perfil." :
+      "Nenhum candidato atende a estes filtros.") + unavailable;
     return;
   }
-  const shown = Math.min(10,results.length);
-  $("similar-message").textContent = "Exibindo " + shown + " de " + number.format(results.length) + " jogadores com dados suficientes.";
+  const top = results.slice(0,10);
+  $("similar-message").textContent = "Exibindo " + top.length + " de " + number.format(results.length) + " jogadores com dados suficientes." + unavailable;
   $("similar-metrics").textContent = "Métricas usadas: " + axes.map(axis=>metricLabel(axis.key,"rate")).join(", ") + ".";
-  $("similar-chart").innerHTML = results.slice(0,shown).map(({row,shared,score},index)=>
-    '<li class="similar-result"><span class="similar-rank">' + (index+1) + '</span><div class="similar-person">' +
-    playerButton(row) + '<span class="sub">' + h(row.team.name) + ' · ' + number.format(row.minutesPlayed) + ' min</span></div>' +
-    '<div class="similar-score"><div class="similar-track" aria-hidden="true"><span style="--score:' + Math.max(0,score).toFixed(2) +
-    '%"></span></div><span class="sub">' + shared + '/' + axes.length + ' métricas</span></div><strong class="similar-value">' +
-    decimal.format(score) + '<small>/100</small></strong><button type="button" class="btn" data-similar-compare="' + playerKey(row) +
-    '" aria-label="Comparar com ' + h(row.player.name) + '">Comparar</button></li>').join("");
-  const candidates = results.slice(0,shown).map(result=>result.row);
-  const select = $("similar-candidate");
-  const previous = similarityComparison?.reference === reference ? select.value : "";
+  $("similar-chart").innerHTML = top.map(({row,shared,score},index)=>{
+    const candidate = poolByRow.get(row);
+    return '<li class="similar-result"><span class="similar-rank">' + (index+1) + '</span><div class="similar-person">' +
+      similarityPlayerButton(candidate) + '<span class="sub">' + h(row.team.name + " · " + globalEntryLabel(candidate.entry)) + ' · ' +
+      number.format(row.minutesPlayed) + ' min</span></div><div class="similar-score"><div class="similar-track" aria-hidden="true"><span style="--score:' +
+      Math.max(0,score).toFixed(2) + '%"></span></div><span class="sub">' + shared + '/' + axes.length +
+      ' métricas</span></div><strong class="similar-value">' + decimal.format(score) + '<small>/100</small></strong>' +
+      '<button type="button" class="btn" data-similar-compare="' + h(candidate.key) +
+      '" aria-label="Comparar com ' + h(row.player.name) + '">Comparar</button></li>';
+  }).join("");
+  const candidates = top.map(({row})=>poolByRow.get(row));
+  if (similarityComparison?.reference.key !== reference.key) $("similar-candidate").value = "";
   similarityComparison = {reference,axes,candidates};
-  select.innerHTML = candidates.map(row=>'<option value="' + playerKey(row) + '">' +
-    h(row.player.name + " · " + row.team.name) + "</option>").join("");
-  if (candidates.some(row=>playerKey(row) === previous)) select.value = previous;
+  globalOptionList("similar-candidate",candidates.map(candidate=>[candidate.key,similarityLabel(candidate)]));
   $("similar-breakdown").hidden = false;
   renderSimilarityBreakdown();
 }
 
 function renderSimilarityBreakdown() {
-  const {reference,axes,candidates} = similarityComparison;
-  const candidate = candidates.find(row=>playerKey(row) === $("similar-candidate").value);
+  const {reference:{row:reference},axes,candidates} = similarityComparison;
+  const candidate = candidates.find(item=>item.key === $("similar-candidate").value)?.row;
   if (!candidate) return;
   const markers = (row, style) => '<span class="similar-key ' + style + '">' + h(row.player.name) + '</span>';
   const metrics = axes.map(({key,values,target})=>{
@@ -168,7 +200,7 @@ function renderSimilarityBreakdown() {
 
 function startSimilarity(row) {
   if (!row || hiddenPlayers.has(row.player.id)) return;
-  similarityReference = playerKey(row);
+  similarityReference = globalRecordKey(base,row);
   $("similar-search").value = "";
   $("similar-position").checked = false;
   const group = similarityPosition(row);
@@ -184,22 +216,32 @@ $("similar-profile").innerHTML = Object.entries(similarityProfiles)
   .map(([key,value])=>'<option value="' + key + '">' + h(value.label) + '</option>').join("");
 $("similar-player").addEventListener("change",event=>{
   similarityReference = event.target.value;
-  const row = rows.get(similarityReference);
-  if (row) {
-    if (similarityPosition(row) === "G") $("similar-profile").value = "goalkeeper";
+  const record = globalByKey.get(similarityReference);
+  if (record) {
+    if (similarityRecordPosition(record) === "G") $("similar-profile").value = "goalkeeper";
     else if ($("similar-profile").value === "goalkeeper") $("similar-profile").value = "overview";
   }
   renderSimilarity();
 });
-$("similar-search").addEventListener("input",renderSimilarity);
+$("similar-search").addEventListener("input",renderSimilarityChoices);
 for (const id of ["similar-profile","similar-minutes","similar-position"]) $(id).addEventListener("input",renderSimilarity);
 $("similar-candidate").addEventListener("change",renderSimilarityBreakdown);
+$("similar-retry").addEventListener("click",()=>retryGlobalIndexes());
 
-$("similar-chart").addEventListener("click",event=>{
-  const candidate = event.target.closest("button[data-similar-compare]")?.dataset.similarCompare;
-  if (!candidate || !rows.has(candidate) || !rows.has(similarityReference)) return;
-  selection = [similarityReference,candidate,...selection.filter(key=>key !== candidate && key !== similarityReference)].slice(0,4);
+$("similar").addEventListener("click",event=>{
+  const detail = event.target.closest("[data-similar-detail]")?.dataset.similarDetail;
+  if (detail) showGlobalDetail(detail,true);
+  const candidate = globalByKey.get(event.target.closest("[data-similar-compare]")?.dataset.similarCompare);
+  const reference = globalByKey.get(similarityReference);
+  if (!candidate || !reference || globalLoading) return;
   const lens = $("similar-profile").value;
+  if (candidate.entry.id !== activeBaseId || reference.entry.id !== activeBaseId) {
+    showGlobalComparison([reference,candidate],similarityProfiles[lens].metrics[0]);
+    return;
+  }
+  const referenceKey = playerKey(reference.row);
+  const candidateKey = playerKey(candidate.row);
+  selection = [referenceKey,candidateKey,...selection.filter(key=>key !== candidateKey && key !== referenceKey)].slice(0,4);
   if (profile !== lens) selectProfile(lens);
   setView("compare");
   $("compare").querySelector("h2").focus();

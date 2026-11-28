@@ -28,7 +28,7 @@ O HTML carrega o estilo em `scout90.css` e arquivos JavaScript por responsabilid
 
 ## Jogadores semelhantes
 
-Abra **Semelhantes** ou clique em **Encontrar semelhantes** na ficha de um jogador. O gráfico lista até dez candidatos da competição e temporada ativas. A pontuação usa a distância entre percentis no perfil selecionado e reduz a nota se faltarem métricas do candidato. Use **Comparar** para abrir os dois jogadores lado a lado.
+Abra **Semelhantes** e busque a referência por nome, clube ou ID. O gráfico considera todas as ligas e temporadas do catálogo e lista até dez candidatos com clube, competição e temporada de cada recorte. A pontuação usa a distância entre percentis no perfil selecionado e reduz a nota se faltarem métricas do candidato. Use **Comparar** para abrir os dois jogadores lado a lado, inclusive entre ligas diferentes.
 
 Em **Comparação por métrica**, selecione um dos candidatos para ver os valores e percentis que entraram na nota.
 

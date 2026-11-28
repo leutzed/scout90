@@ -9,8 +9,12 @@ const searchSourceFields = [
   "minutesPlayed","appearances","goals","assists","penaltyGoals","expectedGoals","totalShots","shotsOnTarget",
   "keyPasses","bigChancesCreated","accurateFinalThirdPasses","totalPasses","accuratePassesPercentage",
   "successfulDribbles","accurateCrosses","tackles","interceptions","clearances","aerialDuelsWon",
-  "aerialDuelsWonPercentage","saves","rating"
+  "aerialDuelsWonPercentage","saves","rating",
+  "totalDuelsWon","totalDuelsWonPercentage","bigChancesMissed","accurateOppositionHalfPasses","accurateCrossesPercentage",
+  "blockedShots","groundDuelsWon","savedShotsFromInsideTheBox","goalsConcededInsideTheBox","goalsConcededOutsideTheBox",
+  "highClaims","punches","accurateLongBalls","cleanSheet"
 ];
+const searchIndexVersion = 2;
 
 function searchIndexPath(path) {
   return path === "brasileirao-serie-a-2026.json" ? "indice-brasileirao-serie-a-2026.json" :
@@ -32,7 +36,7 @@ function buildSearchIndex(record) {
     teams[team.id] = team.name;
     return [player.id,team.id,...searchSourceFields.map(key=>Number.isFinite(row[key]) ? row[key] : null)];
   });
-  return {version:1,competition:record.competition,season:record.season,players,teams,lines};
+  return {version:searchIndexVersion,competition:record.competition,season:record.season,players,teams,lines};
 }
 
 if (typeof module !== "undefined") module.exports = {buildSearchIndex,searchIndexPath};

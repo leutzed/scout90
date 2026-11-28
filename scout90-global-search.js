@@ -44,8 +44,12 @@ function globalEntryLabel(entry) {
   return entry.competition + " · " + entry.season;
 }
 
+function globalRecordKey(entry,row) {
+  return JSON.stringify([entry.id,row.player.id,row.team.id]);
+}
+
 function decodeGlobalIndex(index,entry) {
-  if (index?.version !== 1 || baseId(index.competition ?? "",index.season ?? "") !== entry.id ||
+  if (index?.version !== searchIndexVersion || baseId(index.competition ?? "",index.season ?? "") !== entry.id ||
       !Array.isArray(index.lines) || !index.players || !index.teams) {
     throw new Error("Índice incompatível com a competição.");
   }
@@ -66,7 +70,7 @@ function decodeGlobalIndex(index,entry) {
     }
     const row = {player:{id,name},team:{id:club,name:clubName}};
     searchSourceFields.forEach((field,i)=>row[field] = values[i]);
-    records.push({row,entry,key:JSON.stringify([entry.id,id,club]),bio:profiles.get(id),name:normalized(name),
+    records.push({row,entry,key:globalRecordKey(entry,row),bio:profiles.get(id),name:normalized(name),
       date:exploreSeasonDate(entry.season)});
   }
   return records;
@@ -107,26 +111,48 @@ function indexGlobalRecords(results,entries) {
   for (const key of globalPicked) if (!globalByKey.has(key)) globalPicked.delete(key);
 }
 
-function renderGlobalSearch() {
+function refreshGlobalIndexes() {
   const entries = [...library.values()];
-  if (entries.length === globalInputs.length && entries.every((entry,index)=>entry === globalInputs[index])) {
-    if (!globalLoading) applyGlobalFilters(false);
-    return;
-  }
+  if (entries.length === globalInputs.length && entries.every((entry,index)=>entry === globalInputs[index])) return;
   globalInputs = entries;
   globalLoading = true;
   const request = ++globalLoad;
-  $("global-status").textContent = "Carregando índices de busca…";
-  $("global-retry").hidden = true;
-  $("global-table").setAttribute("aria-busy","true");
-  refreshGlobalActions();
   Promise.allSettled(entries.map(loadGlobalIndex)).then(results=>{
     if (request !== globalLoad) return;
     globalLoading = false;
     $("global-table").removeAttribute("aria-busy");
     indexGlobalRecords(results,entries);
     if (view === "global-search") applyGlobalFilters();
+    if (view === "similar") renderSimilarity();
   });
+}
+
+function renderGlobalSearch() {
+  refreshGlobalIndexes();
+  if (!globalLoading) {
+    applyGlobalFilters(false);
+    return;
+  }
+  $("global-status").textContent = "Carregando índices de busca…";
+  $("global-retry").hidden = true;
+  $("global-table").setAttribute("aria-busy","true");
+  refreshGlobalActions();
+}
+
+function retryGlobalIndexes() {
+  for (const entry of globalFailed) globalIndexCache.delete(entry);
+  globalInputs = [];
+  render();
+}
+
+function globalRecordHidden(record,hiddenByBase) {
+  const {entry,row} = record;
+  if (globalHidden.has(row.player.id)) return true;
+  if (!hiddenByBase.has(entry.id)) {
+    const storageKey = entry.id === originalBaseId || entry.legacyLabels ? originalHiddenKey : originalHiddenKey + "." + entry.id;
+    hiddenByBase.set(entry.id,entry.id === activeBaseId ? hiddenPlayers : new Set(readLocal(storageKey,[])));
+  }
+  return hiddenByBase.get(entry.id).has(row.player.id);
 }
 
 function globalBiography(record) {
@@ -190,12 +216,7 @@ function applyGlobalFilters(resetScroll = true) {
     const {entry,row} = record;
     if (season === "latest" && byCompetition.get(baseLabelKey(entry.competition)) !== entry) continue;
     if (season.startsWith("season:") && entry.season !== season.slice(7)) continue;
-    if (globalHidden.has(row.player.id)) continue;
-    if (!hiddenByBase.has(entry.id)) {
-      const storageKey = entry.id === originalBaseId || entry.legacyLabels ? originalHiddenKey : originalHiddenKey + "." + entry.id;
-      hiddenByBase.set(entry.id,new Set(readLocal(storageKey,[])));
-    }
-    if (hiddenByBase.get(entry.id).has(row.player.id)) continue;
+    if (globalRecordHidden(record,hiddenByBase)) continue;
     const bio = globalBiography(record);
     const position = globalPosition(record,bio);
     if (bio.nationality) countries.add(bio.nationality);
@@ -389,9 +410,7 @@ function drawGlobalBars() {
   }
 }
 
-async function showGlobalComparison() {
-  if ($("global-compare-button").disabled) return;
-  const chosen = [...globalPicked].map(key=>globalByKey.get(key));
+async function showGlobalComparison(chosen,preferredMetric = "goals") {
   const dialog = $("global-compare-dialog");
   const request = ++globalCompareRequest;
   const status = $("global-compare-status");
@@ -409,7 +428,8 @@ async function showGlobalComparison() {
   const metrics = globalDetailedMetrics.filter(key=>globalComparison.some(({row})=>Number.isFinite(measurement(row,key,"rate"))));
   status.textContent = "Cada coluna representa um clube, competição e temporada. Contagens de ações são exibidas por 90 minutos." +
     (globalComparison.length < chosen.length ? " Alguns recortes não carregaram." : "");
-  globalOptionList("global-chart-metric",metrics.map(key=>[key,metricLabel(key,"rate")]),metrics.includes("goals") ? "goals" : metrics[0]);
+  globalOptionList("global-chart-metric",metrics.map(key=>[key,metricLabel(key,"rate")]),
+    metrics.includes(preferredMetric) ? preferredMetric : metrics[0]);
   const header = '<thead><tr><th scope="col">Métrica</th>' + globalComparison.map(({record,row})=>'<th scope="col">' +
     h(row.player.name) + '<span class="sub">' + h(row.team.name + " · " + globalEntryLabel(record.entry)) + '</span></th>').join("") +
     '</tr></thead>';
@@ -435,11 +455,7 @@ $("global-reset").addEventListener("click",()=>{
   $("global-metric").value = "min";
   applyGlobalFilters();
 });
-$("global-retry").addEventListener("click",()=>{
-  for (const entry of globalFailed) globalIndexCache.delete(entry);
-  globalInputs = [];
-  renderGlobalSearch();
-});
+$("global-retry").addEventListener("click",retryGlobalIndexes);
 $("global-scroll").addEventListener("scroll",()=>{
   if (globalScrollFrame) return;
   globalScrollFrame = requestAnimationFrame(()=>{
@@ -515,6 +531,8 @@ $("global-open-league").addEventListener("click",async()=>{
     notice("A base deste recorte não carregou.");
   }
 });
-$("global-compare-button").addEventListener("click",showGlobalComparison);
+$("global-compare-button").addEventListener("click",()=>{
+  if (!$("global-compare-button").disabled) showGlobalComparison([...globalPicked].map(key=>globalByKey.get(key)));
+});
 $("global-chart-metric").addEventListener("change",drawGlobalBars);
 new ResizeObserver(drawGlobalBars).observe($("global-bars"));
