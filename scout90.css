@@ -204,6 +204,7 @@ td.heat.highlight{font-weight:800}
 .similar-point.candidate{top:13px}
 
 .global-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));align-items:end;gap:10px}
+.global-scope+.global-filters{margin-top:10px}
 .global-extra{margin:12px 0;color:var(--muted);font-size:14px}
 .global-extra[open]>.global-filters{margin-top:9px}
 .global-extra summary{cursor:pointer;font-weight:650;max-width:max-content}
@@ -231,6 +232,6 @@ td.heat.highlight{font-weight:800}
 .global-dialog .table-scroll thead th{position:sticky;top:0}
 @media(max-width:620px){
   .global-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .global-filters:has(#global-query)>label:nth-child(-n+3),.global-order>label:first-child{grid-column:1/-1}
+  .global-filters>label:has(#global-query,#global-competition,#global-season),.global-order>label:first-child{grid-column:1/-1}
   #global-table .global-col-player{width:190px}
 }

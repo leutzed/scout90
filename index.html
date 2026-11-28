@@ -73,10 +73,14 @@
 <section class="workspace" id="global-search" hidden>
 <div class="section-head"><h2>Todas as ligas</h2></div>
 <div class="panel section-card">
-<div class="global-filters">
-<label>Buscar jogador<input id="global-query" type="search" placeholder="Nome ou ID" autocomplete="off"></label>
+<div class="global-filters global-scope">
+<label>Continente da liga<select id="global-continent"></select></label>
+<label>País da liga<select id="global-league-country"></select></label>
 <label>Competição<select id="global-competition"></select></label>
 <label>Temporada<select id="global-season"></select></label>
+</div>
+<div class="global-filters">
+<label>Buscar jogador<input id="global-query" type="search" placeholder="Nome ou ID" autocomplete="off"></label>
 <label>Posição ou função<select id="global-position"></select></label>
 <label>Minutos mínimos<input id="global-minutes" type="number" min="0" step="1" value="900"></label>
 </div>
@@ -210,6 +214,7 @@
 <label class="full">Arquivos JSON ou TXT<input type="file" required multiple id="files" accept=".json,.txt"></label>
 <label>Competição<input id="competition" maxlength="100" placeholder="Ex.: Brasileirão Série B"></label>
 <label>Temporada<input id="season" maxlength="50" placeholder="Ex.: 2026 ou 2025/26"></label>
+<label class="full">País da competição<select id="import-league-country"></select></label>
 </div>
 <div id="publish-option" hidden>
 <label class="replace-label"><input type="checkbox" id="publish-github"> Salvar também no GitHub</label>

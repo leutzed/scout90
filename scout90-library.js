@@ -75,6 +75,11 @@ async function loadFiles(files) {
 const githubRepo = "leutzed/scout90";
 const canPublish = location.origin === "https://leutzed.github.io" && location.pathname.startsWith("/scout90/");
 const catalogFile = "campeonatos.json";
+const leagueContinents = {
+  "south-america":{label:"América do Sul",countries:"ar bo br cl co ec py pe uy ve".split(" ")},
+  europe:{label:"Europa",countries:("al ad at be ba bg by ch cy cz de dk ee es fi fo fr gb-eng gb-nir gb-sct gb-wls " +
+    "ge gi gr hr hu ie is it li lt lu lv md me mk mt nl no pl pt ro rs ru se si sk sm tr ua xk").split(" ")}
+};
 
 const baseLabelKey = value => normalized(value.trim()).replace(/\s+/g," ");
 
@@ -168,6 +173,7 @@ function portableBase(record) {
     version:1,
     competition:record.competition,
     season:record.season,
+    ...(record.country ? {country:record.country} : {}),
     sourceParts:record.sourceParts ?? null,
     results:record.results
   };
@@ -199,7 +205,7 @@ async function initializeLibrary() {
   if (original.status === "fulfilled") {
     const record = original.value;
     originalBaseId = baseId(record.competition,record.season);
-    library.set(originalBaseId,{...record,id:originalBaseId,original:true});
+    library.set(originalBaseId,{...record,id:originalBaseId,original:true,country:profileCountry(record.country) || "br"});
   }
   let storageFailed = storage.status === "rejected";
   if (!storageFailed) {
@@ -222,8 +228,12 @@ async function initializeLibrary() {
     for (const entry of catalog.value) {
       const id = baseId(entry.competition,entry.season);
       const stored = library.get(id);
-      if (stored?.original && entry.path === "brasileirao-serie-a-2026.json") continue;
-      if (!stored || stored.original || stored.published) library.set(id,{...entry,id,remote:true});
+      const country = profileCountry(entry.country);
+      if (!stored || (stored.original && entry.path !== "brasileirao-serie-a-2026.json") || stored.published) {
+        library.set(id,{...entry,id,country,remote:true});
+      } else if (country && (!stored.country || stored.original)) {
+        library.set(id,{...stored,country});
+      }
     }
   }
   const legacy = readLocal(baseKey,null);
@@ -271,7 +281,7 @@ async function selectBase(id) {
   refreshLibrary();
   try {
     const data = await downloadPublished(entry);
-    library.set(id,{...data,id,published:true});
+    library.set(id,{...data,id,published:true,country:entry.country || profileCountry(data.country)});
     activateBase(id);
   } catch (error) {
     $("library-status").textContent = error.message;
@@ -296,6 +306,11 @@ $("publish-github").addEventListener("change",event => {
 });
 $("import-dialog").addEventListener("close",() => { $("github-token").value = ""; });
 $("export-dataset").addEventListener("click",downloadDataset);
+const importCountryOptions = codes => codes.filter(code=>profileCountry(code)).map(code=>[code,countryName(code)])
+  .sort((a,b)=>a[1].localeCompare(b[1],"pt-BR")).map(([code,label])=>'<option value="' + code + '">' + h(label) + '</option>').join("");
+$("import-league-country").innerHTML = '<option value="">Usar país cadastrado, se houver</option>' +
+  [...Object.values(leagueContinents),{label:"Outros",countries:["mx"]}].map(({label,countries})=>
+    '<optgroup label="' + h(label) + '">' + importCountryOptions(countries) + '</optgroup>').join("");
 $("open-import").addEventListener("click",() => {
   $("import-form").reset();
   $("publish-fields").hidden = true;
@@ -332,7 +347,10 @@ $("import-form").addEventListener("submit",async event => {
     }
     const originalParts = batch.metadata?.sourceParts;
     const sourceParts = batch.metadata ? (Number.isSafeInteger(originalParts) && originalParts > 0 ? originalParts : null) : batch.parts;
-    const record = {id,competition,season,sourceParts,results:batch.results};
+    const country = $("import-league-country").value || profileCountry(batch.metadata?.country) ||
+      profileCountry(library.get(id)?.country) ||
+      [...library.values()].find(item=>item.country && baseLabelKey(item.competition) === baseLabelKey(competition))?.country;
+    const record = {id,competition,season,sourceParts,results:batch.results,...(country ? {country} : {})};
     let published;
     if (canPublish && $("publish-github").checked) {
       if (batch.metadata) throw new Error("Selecione os arquivos originais da exportação para publicar o conjunto completo.");
@@ -341,6 +359,7 @@ $("import-form").addEventListener("submit",async event => {
       try {
         published = await publishCompetition(record,originals,token,replacing,status => $("import-status").textContent = status);
         record.published = true;
+        if (published.entry.country) record.country = published.entry.country;
         $("github-token").value = "";
       } catch (error) {
         if (error instanceof ExistingRemoteBase) {

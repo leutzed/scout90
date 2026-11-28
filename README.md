@@ -40,4 +40,6 @@ Marque as caixas de seleção no ranking e clique em **Ver mapa de calor** para 
 
 A busca global usa um índice compacto por competição e temporada. O padrão é a temporada mais recente disponível de cada liga. A tabela preserva os registros por clube e indica a competição e a temporada. Abra um jogador para navegar pelos recortes do mesmo ID ou marque de dois a quatro registros para comparar as estatísticas completas.
 
+Na aba **Todas as ligas**, os filtros de continente e país restringem as competições disponíveis. Para classificar novas bases, escolha **País da competição** na importação ou informe `country` no catálogo ao publicar direto pelo Git. O filtro de nacionalidade do jogador fica em **Mais filtros**.
+
 A importação pela interface publica índice, consolidado, partes originais e catálogo no mesmo commit. Se você alterar estatísticas ou fichas diretamente pelo Git, rode `node scripts/update-search-index.cjs` antes de publicar e inclua os índices alterados e `campeonatos.json` no commit. O navegador consulta o consolidado individual quando uma entrada ainda não tem índice.

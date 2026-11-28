@@ -6,7 +6,7 @@ const globalPicked = new Set();
 const globalHiddenKey = "scout90.global-hidden.v1";
 const globalHidden = new Set(readLocal(globalHiddenKey,[]));
 const globalRowHeight = 60;
-const globalFilterIds = ["global-query","global-competition","global-season","global-position","global-minutes",
+const globalFilterIds = ["global-query","global-continent","global-league-country","global-competition","global-season","global-position","global-minutes",
   "global-club","global-country","global-foot","global-min-age","global-max-age","global-birth-from","global-birth-to",
   "global-min-height","global-max-height","global-metric","global-threshold","global-order"];
 const globalSort = new Intl.Collator("pt-BR",{numeric:true,sensitivity:"base"});
@@ -150,15 +150,31 @@ function globalPosition(record,bio) {
 
 function applyGlobalFilters(resetScroll = true) {
   if (globalLoading) return;
-  const byCompetition = new Map();
+  const countriesByCompetition = new Map();
   for (const entry of globalInputs) {
+    const country = profileCountry(entry.country);
+    if (country) countriesByCompetition.set(baseLabelKey(entry.competition),country);
+  }
+  const leagueCountry = entry => profileCountry(entry.country) || countriesByCompetition.get(baseLabelKey(entry.competition));
+  const continent = globalOptionList("global-continent",[["","Todos os continentes"],...Object.entries(leagueContinents)
+    .map(([key,{label}])=>[key,label])]);
+  const continentCountries = new Set(leagueContinents[continent]?.countries);
+  const continentEntries = continent ? globalInputs.filter(entry=>continentCountries.has(leagueCountry(entry))) : globalInputs;
+  const leagueCountries = [...new Set(continentEntries.map(leagueCountry).filter(Boolean))]
+    .map(code=>[code,countryName(code)]).sort((a,b)=>globalSort.compare(a[1],b[1]));
+  const selectedCountry = globalOptionList("global-league-country",[["","Todos os países"],...leagueCountries]);
+  const eligibleEntries = selectedCountry ? continentEntries.filter(entry=>leagueCountry(entry) === selectedCountry) : continentEntries;
+  const eligibleSet = new Set(eligibleEntries);
+  const byCompetition = new Map();
+  for (const entry of eligibleEntries) {
     const key = baseLabelKey(entry.competition);
     const prior = byCompetition.get(key);
     if (!prior || globalSort.compare(entry.season,prior.season) > 0) byCompetition.set(key,entry);
   }
   const competition = globalOptionList("global-competition",[["","Todas as competições"],...[...byCompetition]
     .map(([key,entry])=>[key,entry.competition]).sort((a,b)=>globalSort.compare(a[1],b[1]))]);
-  const available = globalRecords.filter(record=>!competition || baseLabelKey(record.entry.competition) === competition);
+  const available = globalRecords.filter(({entry})=>eligibleSet.has(entry) &&
+    (!competition || baseLabelKey(entry.competition) === competition));
   const seasonLabels = [...new Set(available.map(record=>record.entry.season))].sort((a,b)=>globalSort.compare(b,a));
   const season = globalOptionList("global-season",[["latest","Mais recente de cada liga"],["all","Todas as temporadas"],
     ...seasonLabels.map(label=>["season:"+label,label])]);

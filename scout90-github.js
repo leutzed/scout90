@@ -113,11 +113,14 @@ async function publishCompetition(record,originals,token,replace,progress) {
     attachments.push({path,name:file.name});
   }
   const path = folder + "/consolidado.json";
+  const country = profileCountry(record.country) || profileCountry(existing?.country) ||
+    profileCountry(catalog.competitions.find(item=>item.country &&
+      baseLabelKey(item.competition) === baseLabelKey(record.competition))?.country);
   progress("Enviando o consolidado e o índice de busca…");
-  await upload(path,encoder.encode(JSON.stringify(portableBase(record))+"\n"));
+  await upload(path,encoder.encode(JSON.stringify(portableBase({...record,country}))+"\n"));
   const search = searchIndexPath(path);
   await upload(search,encoder.encode(JSON.stringify(buildSearchIndex(record))+"\n"));
-  const entry = {competition:record.competition,season:record.season,path,search,originals:attachments};
+  const entry = {competition:record.competition,season:record.season,path,search,originals:attachments,...(country ? {country} : {})};
   const next = {...catalog,competitions:[...catalog.competitions.filter(item=>!sameCompetition(item)),entry]};
   await upload(catalogFile,encoder.encode(JSON.stringify(next,null,2)+"\n"));
   const newTree = await api("/git/trees",{method:"POST",body:{base_tree:head.tree.sha,tree}});
