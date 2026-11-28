@@ -217,8 +217,8 @@ function datasetKey(data) {
   for (let index = 0; index < text.length; index++) hash = Math.imul(hash ^ text.charCodeAt(index), 16777619);
   return canonical.length + "-" + (hash >>> 0).toString(16);
 }
-const positionsOptions = label => '<option value="">' + h(label) + "</option>" +
-  positions.map(position => '<option>' + h(position) + '</option>').join("");
+const positionsOptions = (label, choices = positions) => '<option value="">' + h(label) + "</option>" +
+  choices.map(position => '<option>' + h(position) + '</option>').join("");
 const aerialWinRate = row => {
   const wins = row.aerialDuelsWon;
   const pct = row.aerialDuelsWonPercentage;

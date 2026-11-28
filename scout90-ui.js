@@ -42,12 +42,14 @@ function renderControls() {
 
 function filtered() {
   const club = $("team").value;
-  const position = profile === "goalkeeper" ? "Goleiro" : $("position").value;
+  const goalkeeper = profile === "goalkeeper";
+  const position = goalkeeper ? "" : $("position").value;
   const minimum = Math.max(0, Number($("minutes").value) || 0);
   const budget = $("budget").valueAsNumber;
   const query = normalized($("search").value.trim());
   const matchesProfile = profilePredicates();
   benchmark = base.results.filter(row => !hiddenPlayers.has(row.player.id) && row.minutesPlayed >= minimum &&
+    positionMatches(row,"Goleiro") === goalkeeper &&
     (!club || String(row.team.id) === club) && (!position || positionMatches(row,position)) && matchesProfile(row) &&
     (!Number.isFinite(budget) || (financial(row).salary != null && financial(row).salary <= budget)));
   return benchmark.filter(row => !query || normalized(row.player.name).includes(query) || String(row.player.id).includes(query))
@@ -424,7 +426,7 @@ document.addEventListener("click", event => {
   if (data.close) $(data.close).close();
 });
 
-$("position").innerHTML = positionsOptions("Todas as posições");
+$("position").innerHTML = positionsOptions("Todas as posições",positions.filter(position=>position !== "Goleiro"));
 $("detail-position").innerHTML = positionsOptions("Sem posição cadastrada");
 for (const id of ["search","minutes","budget"]) $(id).addEventListener("input", render);
 for (const id of ["team","position"]) $(id).addEventListener("change", render);
