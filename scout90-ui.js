@@ -31,23 +31,45 @@ function xgCoverage() {
 }
 
 function renderControls() {
-  $("profiles").innerHTML = Object.entries(profiles).map(([key,value]) =>
-    '<button type="button" data-profile="' + key + '" aria-pressed="' + (key === profile) + '">' + h(value.label) + '</button>').join("");
+  const available = new Set(rankingProfileKeys.filter(key=>{
+    const roles = profiles[key].roles;
+    return !roles || base.results.some(row=>roles.some(role=>positionMatches(row,role)));
+  }));
+  if (!available.has(rankingProfile)) {
+    if (profile === rankingProfile) {
+      profile = "overview";
+      order = {key:"min",asc:false};
+    }
+    rankingProfile = "overview";
+  }
+  $("profiles").innerHTML = rankingProfileKeys.map(key =>
+    '<button type="button" data-profile="' + key + '" aria-pressed="' + (key === rankingProfile) + '"' +
+    (available.has(key) ? "" : " disabled") + '>' + h(profiles[key].label) + '</button>').join("");
+  const roles = profiles[rankingProfile].roles;
+  const position = $("position");
+  const previousPosition = position.value;
+  const options = roles || positions;
+  $("ranking-position-filter").hidden = options.length === 1;
+  position.innerHTML = positionsOptions(roles ? "Todas da aba" : "Todas as posições",options);
+  if (options.length > 1 && options.includes(previousPosition)) position.value = previousPosition;
   $("unit").innerHTML = Object.entries({rate:"Por 90",count:"Totais"}).map(([key,value]) =>
     '<button type="button" data-unit="' + key + '" aria-pressed="' + (key === unit) + '">' + value + '</button>').join("");
-  const coverage = profile === "finishing" ? xgCoverage() : "";
-  $("profile-note").textContent = [profiles[profile].note,coverage].filter(Boolean).join(" ");
-  $("budget-filter").hidden = profile !== "finance";
+  const coverage = profiles[profile].cols.includes("xg") ? xgCoverage() : "";
+  const positionsNote = base.results.length && available.size < rankingProfileKeys.length ?
+    "Abas desativadas precisam de jogadores com a posição identificada na ficha." : "";
+  $("profile-note").textContent = [profiles[profile].note,coverage,positionsNote].filter(Boolean).join(" ");
 }
 
 function filtered() {
   const club = $("team").value;
   const position = $("position").value;
   const minimum = Math.max(0, Number($("minutes").value) || 0);
+  const budget = $("budget").valueAsNumber;
   const query = normalized($("search").value.trim());
   const matchesProfile = profilePredicates();
   benchmark = base.results.filter(row => !hiddenPlayers.has(row.player.id) && row.minutesPlayed >= minimum &&
-    (!club || String(row.team.id) === club) && (!position || scout(row).position === position) && profileMatch(row) && matchesProfile(row));
+    (!club || String(row.team.id) === club) && (!position || positionMatches(row,position)) && profileMatch(row) && matchesProfile(row) &&
+    (!Number.isFinite(budget) || (financial(row).salary != null && financial(row).salary <= budget)));
   return benchmark.filter(row => !query || normalized(row.player.name).includes(query) || String(row.player.id).includes(query))
     .sort((first, second) => {
       const a = measurement(first, order.key);
@@ -113,9 +135,10 @@ function statCell(row,key,scales) {
 }
 
 function renderRanking() {
+  const columns = ["min", ...activeColumns()];
+  if (!columns.includes(order.key)) order = {key:"min",asc:false};
   lastResults = filtered();
   const total = lastResults.length;
-  const columns = ["min", ...activeColumns()];
   const scales = heatScales(columns);
   const header = '<thead><tr><th scope="col" class="identity"><div class="bulk-header"><input type="checkbox" class="pick-player" id="pick-all" aria-label="Selecionar todos os jogadores do filtro" title="Selecionar todos os jogadores do filtro">Jogador e ações</div></th>' +
     columns.map(sortHead).join("") + '</tr></thead>';
@@ -131,7 +154,8 @@ function renderRanking() {
       '" title="' + h(label) + '" aria-label="' + h(label) + '">×</button></div></div></td>' +
       columns.map(key => statCell(row,key,scales)).join("") + '</tr>';
   }).join("");
-  const empty = profile === "finance" ? "Nenhum jogador com dados financeiros para estes filtros. Cadastre valores pela ficha no ranking." :
+  const positional = profiles[profile].roles || $("position").value;
+  const empty = positional ? "Nenhum jogador nesta posição para os filtros atuais. As posições vêm das fichas importadas ou da classificação manual." :
     "Nenhum jogador para estes filtros.";
   $("ranking-table").innerHTML = header + "<tbody>" + (content || '<tr><td class="empty" colspan="' + (columns.length + 1) + '">' +
     h(empty) + '</td></tr>') + "</tbody>";
@@ -251,7 +275,11 @@ function render() {
   $("shortlist-counter").textContent = Object.keys(info.shortlist).length || "";
   renderHidden();
   $("open-charts").hidden = !selection.length;
-  if (view === "ranking" || view === "compare") renderRanking();
+  if (view === "ranking" || view === "compare") {
+    $("budget-filter").hidden = !base.results.some(row=>financial(row).salary != null);
+    if ($("budget-filter").hidden) $("budget").value = "";
+    renderRanking();
+  }
   if (view === "compare") renderCompare();
   if (view === "shortlist") renderShortlist();
   if (view === "similar") renderSimilarity();
@@ -267,12 +295,13 @@ function setView(next) {
     if (current) button.setAttribute("aria-current","page");
     else button.removeAttribute("aria-current");
   });
-  render();
+  if (next === "ranking" && profile !== rankingProfile) selectProfile(rankingProfile);
+  else render();
 }
 
 function selectProfile(key) {
   profile = key;
-  order = {key:key === "overview" ? "min" : activeColumns()[0] || "min",asc:key === "finance"};
+  order = {key:key === "overview" ? "min" : profiles[key].cols[0] || "min",asc:false};
   renderControls();
   render();
 }
@@ -322,8 +351,10 @@ function toggleCompare(key) {
 }
 
 function renderColumns() {
-  $("column-options").innerHTML = Object.entries(fields).filter(([key]) => key !== "min").map(([key,value]) =>
-    '<label><input type="checkbox" data-column="' + key + '"' + (activeColumns().includes(key) ? " checked" : "") +
+  const available = new Set(availableFinanceColumns());
+  const selected = new Set(activeColumns());
+  $("column-options").innerHTML = Object.entries(fields).filter(([key]) => key !== "min" && (!financeColumns.includes(key) || available.has(key)))
+    .map(([key,value]) => '<label><input type="checkbox" data-column="' + key + '"' + (selected.has(key) ? " checked" : "") +
     '>' + h(value[0]) + '</label>').join("");
 }
 
@@ -372,6 +403,7 @@ document.addEventListener("click", event => {
   const data = button.dataset;
   if (data.view) setView(data.view);
   if (data.profile) {
+    rankingProfile = data.profile;
     selectProfile(data.profile);
     $("profiles").querySelector('[aria-pressed="true"]').focus();
   }
@@ -412,7 +444,6 @@ document.addEventListener("click", event => {
   if (data.close) $(data.close).close();
 });
 
-$("position").innerHTML = positionsOptions("Todas as posições");
 $("detail-position").innerHTML = positionsOptions("Sem posição cadastrada");
 for (const id of ["search","minutes","budget"]) $(id).addEventListener("input", render);
 for (const id of ["team","position"]) $(id).addEventListener("change", render);
@@ -518,6 +549,7 @@ $("player-form").addEventListener("submit", event => {
     value:parseInput("detail-value"),contract:$("detail-contract").value,periodCosts};
   if (persist(metaKey,info)) notice("Ficha atualizada.");
   $("player-dialog").close();
+  renderControls();
   render();
 });
 

@@ -172,8 +172,9 @@ function startSimilarity(row) {
   $("similar-search").value = "";
   $("similar-position").checked = false;
   const group = similarityPosition(row);
+  const lens = profiles[profile].lens || profile;
   $("similar-profile").value = group === "G" ? "goalkeeper" :
-    Object.hasOwn(similarityProfiles,profile) && profile !== "goalkeeper" ? profile : "overview";
+    Object.hasOwn(similarityProfiles,lens) && lens !== "goalkeeper" ? lens : "overview";
   $("player-dialog").close();
   setView("similar");
   $("similar-title").focus();

@@ -26,6 +26,7 @@ let info = readLocal(metaKey, {scouts:{},finance:{},shortlist:{}});
 let rows = new Map();
 let view = "ranking";
 let profile = "overview";
+let rankingProfile = "overview";
 let unit = "rate";
 let order = {key:"min",asc:false};
 const custom = new Map();

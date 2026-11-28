@@ -20,6 +20,8 @@ Os filtros aceitam nacionalidade, intervalo de nascimento, pé preferido e altur
 
 ## Métricas derivadas e estrutura
 
+O ranking oferece Visão geral, Goleiros, Zagueiros, Laterais, Volantes, Box-to-Box, Armadores e Avançados. As abas usam a posição informada na ficha ou cadastrada manualmente. Meia central é a aproximação para Box-to-Box. Valor de mercado, contrato, salários cadastrados e custos aparecem nas colunas quando disponíveis. O custo por ação usa o gasto salarial informado para o recorte da competição.
+
 O ranking calcula participações em gols, minutos por ação, diferença entre gols e xG e métricas de goleiros e custos conforme a cobertura de cada base. O xG sem pênalti desconta 0,79 por cobrança e tem piso zero. As contagens estimadas de cruzamentos, dribles, bolas longas e duelos ficam disponíveis quando o percentual arredondado permite identificar um único total. Campos sem dados ou razões sem denominador aparecem como —.
 
 O HTML carrega o estilo em `scout90.css` e arquivos JavaScript por responsabilidade: estado, perfis, métricas, gráficos, interface, biblioteca de competições e publicação no GitHub. As bandeiras estão em um arquivo de dados separado.

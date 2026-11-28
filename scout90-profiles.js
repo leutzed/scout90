@@ -273,6 +273,7 @@ $("profile-import-form").addEventListener("submit",async event=>{
       for (const [id,profile] of profiles) storedProfiles.set(id,{...storedProfiles.get(id),...profile});
     }
     refreshProfileFilters();
+    renderControls();
     render();
     $("profile-import-dialog").close();
     const ids = new Set(base.results.map(row=>row.player.id));

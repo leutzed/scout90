@@ -57,8 +57,7 @@ const profiles = {
   wings:{label:"Jogo pelos lados", cols:["cross","crossPct","dribbles","key","tackles"], note:"Use a posição cadastrada para restringir a busca. As tentativas estimadas são recuperadas quando a taxa arredondada permite identificar uma única contagem."},
   recovery:{label:"Recuperação", cols:["tackles","intercept","clearances","blocks","passPct"], note:"Compare ações defensivas por 90 com acerto de passe. O volume depende também do contexto de jogo."},
   aerial:{label:"Defesa aérea", cols:["aerial","aerialPct","clearances","intercept"], note:"As contagens estimadas são recuperadas quando a taxa arredondada permite identificar um único total. A taxa de vitória exige uma estimativa de ao menos 10 duelos."},
-  goalkeeper:{label:"Goleiros", cols:["saves","inside","clean","claims","passPct"], note:"Inclui goleiros cadastrados, identificados pelo perfil ou com defesas registradas. As bolas enfrentadas são a soma de defesas e gols sofridos dentro e fora da área."},
-  finance:{label:"Custos", cols:["annual","salary","value","contributionCost","saveCost"], note:"Cadastre valores na ficha do jogador. Salário anualizado é o mensal × 12. Os custos por ação usam o gasto salarial no recorte. O valor de mercado da fonte mantém a moeda original e a ordenação agrupa moedas."}
+  goalkeeper:{label:"Goleiros", cols:["saves","inside","clean","claims","passPct"], note:"As bolas no alvo enfrentadas são a soma de defesas e gols sofridos dentro e fora da área.",roles:["Goleiro"]}
 };
 Object.assign(fields,{
   nationality:["Nacionalidade","text"],birthDate:["Nascimento","date"],
@@ -72,8 +71,7 @@ const profileExtras = {
   wings:["dribblePct","finalThird","oppHalf","chances","assists","fouled","possessionLost","dispossessed","passPct","intercept"],
   recovery:["outfielderBlocks","dribbledPast","ground","groundPct","duels","duelsPct","fouls","yellows","reds","penaltyConceded","ownGoals","errorsGoal","errorsShot"],
   aerial:["duels","duelsPct","headerGoals"],
-  goalkeeper:["outside","punches","notClaimed","runs","successRuns","runsPct","concededInside","concededOutside","faced","savedPen","savesPct","longBalls","longPct","errorsGoal","errorsShot"],
-  finance:["observedCost","contract"]
+  goalkeeper:["outside","punches","notClaimed","runs","successRuns","runsPct","concededInside","concededOutside","faced","savedPen","savesPct","longBalls","longPct","errorsGoal","errorsShot"]
 };
 for (const [id,keys] of Object.entries(profileExtras)) profiles[id].cols.push(...keys);
 
@@ -159,12 +157,49 @@ const extraMoneyballColumns = {
   wings:["crossesAttempted","dribblesAttempted","minutesPerPossessionLoss"],
   recovery:["allDuelAttempts","allDuelLosses","totalCards"],
   aerial:["airAttempts","airLosses","allDuelAttempts","allDuelLosses"],
-  goalkeeper:["savesPerGame","goalsConceded","minutesPerConceded","shotsFaced","saveRate","cleanRate","longBallsAttempted","concededPerGame","facedPerConceded"],
-  finance:["costPerGoal","costPerAssist","profileMarketValue","profileContract"]
+  goalkeeper:["savesPerGame","goalsConceded","minutesPerConceded","shotsFaced","saveRate","cleanRate","longBallsAttempted","concededPerGame","facedPerConceded"]
 };
 
 for (const [key,[field]] of Object.entries(moneyballMetrics)) fields[key] = field;
 for (const [name,columns] of Object.entries(extraMoneyballColumns)) profiles[name].cols.push(...columns);
+const playingTime = ["appearances","starts","minutesPerGame","rating"];
+const passMetrics = ["passes","accurate","passPct","wrongPasses","key"];
+const defensiveMetrics = ["tackles","intercept","clearances","blocks","outfielderBlocks","dribbledPast","errorsGoal"];
+const aerialMetrics = ["aerial","aerialPct","airAttempts","airLosses"];
+const attackOutput = ["goals","assists","contributions","nonPen","xg","npxg"];
+const widePlay = ["cross","crossesAttempted","crossPct","dribbles","dribblesAttempted","dribblePct"];
+const chanceCreation = ["key","chances","minutesPerKey","minutesPerChance","finalThird","assists","preAssist"];
+const rankingProfileKeys = ["overview","goalkeeper","centerback","fullback","holding","boxToBox","playmaker","forward"];
+profiles.overview.cols = [...playingTime,...attackOutput,"shots","shotsOn","shotAccuracy","goalsOverXg",
+  "key","chances","accurate","passPct","dribbles","tackles","intercept","aerial","aerialPct","possessionLost","fouls","totalCards"];
+profiles.overview.note = "Minutagem, produção ofensiva, passe e defesa no mesmo recorte.";
+profiles.goalkeeper.cols.push(...playingTime,...passMetrics);
+Object.assign(profiles,{
+  centerback:{label:"Zagueiros",roles:["Zagueiro"],lens:"aerial",note:"Jogo aéreo, interceptações, bloqueios, alívios e passe.",
+    cols:[...aerialMetrics,...defensiveMetrics,...passMetrics,"ground","duelsPct","possessionLost","fouls","totalCards",...playingTime]},
+  fullback:{label:"Laterais",roles:["Lateral"],lens:"wings",note:"Cruzamentos, criação de chances e ações defensivas pelos lados.",
+    cols:[...widePlay,...chanceCreation,...defensiveMetrics,...aerialMetrics,...attackOutput,...passMetrics,"fouls","possessionLost",...playingTime]},
+  holding:{label:"Volantes",roles:["Volante"],lens:"recovery",note:"Desarmes, interceptações, duelos e circulação de bola.",
+    cols:[...defensiveMetrics,"ground","duels","duelsPct",...aerialMetrics,...passMetrics,"longBalls","finalThird","possessionLost","fouls","totalCards",...attackOutput,...playingTime]},
+  boxToBox:{label:"Box-to-Box",roles:["Box-to-Box"],note:"Usa a classificação manual ou a posição de meia central como aproximação. Reúne ações de ataque e defesa.",
+    cols:["duels","duelsPct",...defensiveMetrics,...passMetrics,...chanceCreation,...attackOutput,"dribbles","possessionLost","fouls",...playingTime]},
+  playmaker:{label:"Armadores",roles:["Armador"],lens:"creation",note:"Passes-chave, grandes chances criadas e contribuição ofensiva.",
+    cols:[...chanceCreation,...attackOutput,...passMetrics,"oppHalf",...widePlay,"shots","shotsOn","possessionLost",...playingTime]},
+  forward:{label:"Avançados",roles:["Avançado","Ponta"],lens:"finishing",note:"Inclui centroavantes e pontas. O xG sem pênalti segue a estimativa da planilha quando a base oferece os insumos.",
+    cols:[...attackOutput,"goalsOverXg","nonPenaltyOverXg","shots","shotsOn","shotAccuracy","goalPct","xgPerShot",
+      "minutesPerGoal","minutesPerContribution","minutesPerShot","shotsPerGoal","shotsOnPerGoal","offsides","insideGoals",
+      "outsideGoals","penaltyAttempts","penaltyGoals","penaltyPct",...aerialMetrics,...chanceCreation,...widePlay,...playingTime]}
+});
+const commonFinanceColumns = ["profileMarketValue","profileContract","value","contract","salary","annual","observedCost"];
+const financeActionsByProfile = {
+  goalkeeper:["saveCost"],fullback:["contributionCost"],
+  playmaker:["costPerGoal","costPerAssist","contributionCost"],forward:["costPerGoal","costPerAssist","contributionCost"]
+};
+const financeColumns = [...new Set([...commonFinanceColumns,...Object.values(financeActionsByProfile).flat()])];
+const positionCodes = {
+  Goleiro:["GK","G"],Zagueiro:["DC","CB"],Lateral:["DL","DR","LB","RB","LWB","RWB"],Volante:["DM","CDM"],
+  "Box-to-Box":["MC","CM"],Armador:["AM","CAM","AMC"],Ponta:["LW","RW"],Avançado:["ST","CF","F"]
+};
 const decimalRates = new Set(["xg","goalsOverXg","npxg","nonPenaltyOverXg"]);
 
 
@@ -182,8 +217,8 @@ function datasetKey(data) {
   for (let index = 0; index < text.length; index++) hash = Math.imul(hash ^ text.charCodeAt(index), 16777619);
   return canonical.length + "-" + (hash >>> 0).toString(16);
 }
-const positionsOptions = label => '<option value="">' + h(label) + "</option>" +
-  positions.map(position => '<option>' + h(position) + '</option>').join("");
+const positionsOptions = (label, options = positions) => '<option value="">' + h(label) + "</option>" +
+  options.map(position => '<option>' + h(position) + '</option>').join("");
 const aerialWinRate = row => {
   const wins = row.aerialDuelsWon;
   const pct = row.aerialDuelsWonPercentage;
@@ -228,7 +263,7 @@ function raw(row, key) {
 }
 
 function measurement(row, key, mode = unit) {
-  const value = raw(row, key);
+  const value = raw(row, key) ?? null;
   if (value === null || fields[key][1] !== "rate" || mode !== "rate") return value;
   return row.minutesPlayed > 0 ? value * 90 / row.minutesPlayed : null;
 }
@@ -254,22 +289,30 @@ function cell(row, key, mode = unit) {
   return formatted(value, key, mode);
 }
 
+function availableFinanceColumns() {
+  return financeColumns.filter(key=>base.results.some(row=>raw(row,key) != null));
+}
+
 function activeColumns() {
-  return custom.get(profile) || [...profiles[profile].cols,...profileColumns];
+  const finance = availableFinanceColumns();
+  if (custom.has(profile)) return custom.get(profile).filter(key=>!financeColumns.includes(key) || finance.includes(key));
+  const roleFinance = [...commonFinanceColumns,...(financeActionsByProfile[profile] || [])];
+  const metrics = profiles[profile].cols;
+  return [...new Set([...metrics.slice(0,5),...roleFinance.filter(key=>finance.includes(key)),
+    ...metrics.slice(5),...profileColumns])];
+}
+
+function positionMatches(row,position) {
+  const manual = scout(row).position;
+  if (manual) return manual === position;
+  const data = athlete(row);
+  const codes = positionCodes[position];
+  if (codes?.includes(data.position?.toUpperCase()) && (position !== "Avançado" || !data.positionsDetailed?.length)) return true;
+  return codes?.some(code=>data.positionsDetailed?.some(role=>code === role.toUpperCase())) ||
+    (position === "Goleiro" && !data.position && !data.positionsDetailed?.length && row.saves > 0);
 }
 
 function profileMatch(row) {
-  if (profile === "goalkeeper") {
-    const position = scout(row).position;
-    return position ? position === "Goleiro" : athlete(row).position === "G" || athlete(row).position === "GK" || row.saves > 0;
-  }
-  if (profile === "finance") {
-    const detail = financial(row);
-    const published = athlete(row);
-    const hasData = detail.salary != null || detail.value != null || detail.contract || periodCost(row) != null ||
-      published.marketValue || published.contractUntil;
-    const budget = $("budget").valueAsNumber;
-    return hasData && (Number.isNaN(budget) || (detail.salary != null && detail.salary <= budget));
-  }
-  return true;
+  const {roles} = profiles[profile];
+  return !roles || roles.some(role=>positionMatches(row,role));
 }

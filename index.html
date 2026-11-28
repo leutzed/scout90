@@ -38,11 +38,11 @@
 </header>
 <section class="workspace" id="ranking">
 <div class="section-head"><h2>Ranking de desempenho</h2></div>
-<div id="profiles" class="tabs" aria-label="Perfis de busca"></div>
+<div id="profiles" class="tabs" role="group" aria-label="Análise por posição"></div>
 <div class="panel filters">
 <label>Buscar jogador<input id="search" type="search" placeholder="Nome ou ID" autocomplete="off"></label>
 <label>Clube<select id="team"></select></label>
-<label>Posição cadastrada<select id="position"></select></label>
+<label id="ranking-position-filter">Posição ou função<select id="position"></select></label>
 <label>Minutos mínimos<input id="minutes" type="number" min="0" max="100000" step="1" value="900"></label>
 <div><span class="muted unit-label">Unidade</span><div class="switch" id="unit" aria-label="Unidade das métricas"></div></div>
 <label id="budget-filter" hidden>Teto salarial mensal (R$)<input id="budget" type="number" min="0" step=".01" placeholder="Sem teto"></label>
