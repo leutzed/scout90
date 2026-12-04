@@ -34,10 +34,11 @@ function renderControls() {
   $("profiles").innerHTML = rankingProfileKeys.map(key =>
     '<button type="button" data-profile="' + key + '" aria-pressed="' + (key === rankingProfile) + '">' + h(profiles[key].label) + '</button>').join("");
   $("ranking-position-filter").hidden = rankingProfile === "goalkeeper";
-  $("unit").innerHTML = Object.entries({rate:"Por 90",count:"Totais"}).map(([key,value]) =>
+  $("unit").innerHTML = Object.entries({rate:"Por 90",count:"Totais",percent:"Só %"}).map(([key,value]) =>
     '<button type="button" data-unit="' + key + '" aria-pressed="' + (key === unit) + '">' + value + '</button>').join("");
-  const coverage = profiles[profile].cols.includes("xg") ? xgCoverage() : "";
-  $("profile-note").textContent = [profiles[profile].note,coverage].filter(Boolean).join(" ");
+  const coverage = unit !== "percent" && profiles[profile].cols.includes("xg") ? xgCoverage() : "";
+  const rateNote = unit === "percent" ? "O traço indica dado ausente ou nenhuma tentativa. Desarmes precisam de acertos e tentativas explícitos." : "";
+  $("profile-note").textContent = [profiles[profile].note,coverage,rateNote].filter(Boolean).join(" ");
 }
 
 function filtered() {
@@ -334,7 +335,7 @@ function toggleCompare(key) {
 
 function renderColumns() {
   const available = new Set(availableFinanceColumns());
-  const selected = new Set(activeColumns());
+  const selected = new Set(activeColumns(true));
   $("column-options").innerHTML = Object.entries(fields).filter(([key]) => key !== "min" && (!financeColumns.includes(key) || available.has(key)))
     .map(([key,value]) => '<label><input type="checkbox" data-column="' + key + '"' + (selected.has(key) ? " checked" : "") +
     '>' + h(value[0]) + '</label>').join("");
@@ -541,7 +542,7 @@ $("open-columns").addEventListener("click", () => {
 });
 $("column-options").addEventListener("change", event => {
   const key = event.target.dataset.column;
-  const current = activeColumns();
+  const current = activeColumns(true);
   const columns = event.target.checked ? [...current,key] : current.filter(column => column !== key);
   custom.set(profile, columns);
   if (order.key !== "min" && !columns.includes(order.key)) order = {key:"min",asc:false};
