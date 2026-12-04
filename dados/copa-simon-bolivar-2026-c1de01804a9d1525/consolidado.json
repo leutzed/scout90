@@ -715,6 +715,23 @@
             "ar": "ف. روكا",
             "ru": "Р. Фердди"
           }
+        },
+        "profile": {
+          "birthDate": "2000-03-24",
+          "heightCm": 179,
+          "country": {
+            "alpha2": "BO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q39701258",
+          "fetchedAt": "2026-12-04T01:47:01.178Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q39701258",
+            "heightCm": "https://www.wikidata.org/wiki/Q39701258",
+            "country": "https://www.wikidata.org/wiki/Q39701258",
+            "countryBasis": "citizenship"
+          },
+          "id": 877530,
+          "name": "Ferddy Roca"
         }
       },
       "team": {
@@ -9833,6 +9850,23 @@
             "ar": "إ. أورفانو",
             "ru": "Э. Орфано"
           }
+        },
+        "profile": {
+          "birthDate": "1992-01-13",
+          "heightCm": 172,
+          "country": {
+            "alpha2": "AR"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q5849114",
+          "fetchedAt": "2026-12-04T01:45:57.488Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q5849114",
+            "heightCm": "https://www.wikidata.org/wiki/Q5849114",
+            "country": "https://www.wikidata.org/wiki/Q5849114",
+            "countryBasis": "citizenship"
+          },
+          "id": 223728,
+          "name": "Esteban Orfano"
         }
       },
       "team": {
@@ -10697,6 +10731,21 @@
             "ar": "ع. سيليس",
             "ru": "О. Силес"
           }
+        },
+        "profile": {
+          "birthDate": "1992-11-15",
+          "country": {
+            "alpha2": "BO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q62759530",
+          "fetchedAt": "2026-12-04T01:47:41.392Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q62759530",
+            "country": "https://www.wikidata.org/wiki/Q62759530",
+            "countryBasis": "sporting national association"
+          },
+          "id": 975109,
+          "name": "Omar Siles"
         }
       },
       "team": {
@@ -19270,6 +19319,23 @@
             "ar": "ر. دوريجو",
             "ru": "Р. Доррего"
           }
+        },
+        "profile": {
+          "birthDate": "1995-02-01",
+          "heightCm": 173,
+          "country": {
+            "alpha2": "UY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q61996637",
+          "fetchedAt": "2026-12-04T01:48:07.439Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q61996637",
+            "heightCm": "https://www.wikidata.org/wiki/Q61996637",
+            "country": "https://www.wikidata.org/wiki/Q61996637",
+            "countryBasis": "citizenship"
+          },
+          "id": 1017913,
+          "name": "Richard Dorrego"
         }
       },
       "team": {
@@ -20378,6 +20444,21 @@
             "ar": "ن. سيسنيروس",
             "ru": "Н. Сиснерос"
           }
+        },
+        "profile": {
+          "birthDate": "1998-02-17",
+          "country": {
+            "alpha2": "AR"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q20994216",
+          "fetchedAt": "2026-12-04T01:47:10.834Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q20994216",
+            "country": "https://www.wikidata.org/wiki/Q20994216",
+            "countryBasis": "citizenship"
+          },
+          "id": 893508,
+          "name": "Nahuel Cisneros"
         }
       },
       "team": {
@@ -27362,6 +27443,21 @@
             "ar": "أ. ميدينا",
             "ru": "А. Медина"
           }
+        },
+        "profile": {
+          "birthDate": "1996-09-13",
+          "country": {
+            "alpha2": "BO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q115662631",
+          "fetchedAt": "2026-12-04T01:47:28.322Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q115662631",
+            "country": "https://www.wikidata.org/wiki/Q115662631",
+            "countryBasis": "citizenship"
+          },
+          "id": 931395,
+          "name": "Alejandro Medina"
         }
       },
       "team": {
@@ -28345,6 +28441,23 @@
             "ar": "ب. أرانيو",
             "ru": "П. Арано"
           }
+        },
+        "profile": {
+          "birthDate": "1995-02-23",
+          "heightCm": 187,
+          "country": {
+            "alpha2": "BO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q20090136",
+          "fetchedAt": "2026-12-04T01:47:28.322Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q20090136",
+            "heightCm": "https://www.wikidata.org/wiki/Q20090136",
+            "country": "https://www.wikidata.org/wiki/Q20090136",
+            "countryBasis": "citizenship"
+          },
+          "id": 931429,
+          "name": "Paul Arano"
         }
       },
       "team": {
@@ -42353,6 +42466,23 @@
             "ar": "خ. ماريمن",
             "ru": "Х. Маримон"
           }
+        },
+        "profile": {
+          "birthDate": "1998-09-09",
+          "heightCm": 185,
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q20994188",
+          "fetchedAt": "2026-12-04T01:46:38.869Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q20994188",
+            "heightCm": "https://www.wikidata.org/wiki/Q20994188",
+            "country": "https://www.wikidata.org/wiki/Q20994188",
+            "countryBasis": "citizenship"
+          },
+          "id": 822097,
+          "name": "Jesús Marimón"
         }
       },
       "team": {
@@ -47229,6 +47359,23 @@
             "ar": "ل. سالدياس",
             "ru": "Л. Сальдияс"
           }
+        },
+        "profile": {
+          "birthDate": "1997-02-27",
+          "heightCm": 170,
+          "country": {
+            "alpha2": "BO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q100266616",
+          "fetchedAt": "2026-12-04T01:47:10.834Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q100266616",
+            "heightCm": "https://www.wikidata.org/wiki/Q100266616",
+            "country": "https://www.wikidata.org/wiki/Q100266616",
+            "countryBasis": "citizenship"
+          },
+          "id": 893093,
+          "name": "Luis Fernando Saldías"
         }
       },
       "team": {
@@ -47477,6 +47624,21 @@
             "ar": "و. ينكلان",
             "ru": "У. Инклан"
           }
+        },
+        "profile": {
+          "birthDate": "1996-11-11",
+          "country": {
+            "alpha2": "BO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q60841943",
+          "fetchedAt": "2026-12-04T01:47:57.323Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q60841943",
+            "country": "https://www.wikidata.org/wiki/Q60841943",
+            "countryBasis": "citizenship"
+          },
+          "id": 1000386,
+          "name": "Walter Emilio Antelo Ynclan"
         }
       },
       "team": {
@@ -49329,6 +49491,21 @@
             "ar": "خ. أريدوندو",
             "ru": "Х. Арредондо"
           }
+        },
+        "profile": {
+          "birthDate": "1992-01-13",
+          "country": {
+            "alpha2": "BO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q47494098",
+          "fetchedAt": "2026-12-04T01:46:34.675Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q47494098",
+            "country": "https://www.wikidata.org/wiki/Q47494098",
+            "countryBasis": "citizenship"
+          },
+          "id": 805339,
+          "name": "Jorge Leonardo Toco Arredondo"
         }
       },
       "team": {
@@ -58040,6 +58217,23 @@
             "hi": "जे. रोजास",
             "ru": "Х. Игуаро"
           }
+        },
+        "profile": {
+          "birthDate": "1996-01-14",
+          "heightCm": 185,
+          "country": {
+            "alpha2": "BO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q64576649",
+          "fetchedAt": "2026-12-04T01:46:34.675Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q64576649",
+            "heightCm": "https://www.wikidata.org/wiki/Q64576649",
+            "country": "https://www.wikidata.org/wiki/Q64576649",
+            "countryBasis": "citizenship"
+          },
+          "id": 805225,
+          "name": "Javier Rojas Iguaro"
         }
       },
       "team": {

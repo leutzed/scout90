@@ -98,6 +98,37 @@
             "ar": "ك. سيرفين",
             "ru": "К. Сервин"
           }
+        },
+        "profile": {
+          "name": "Carlos Servín",
+          "shortName": "C. Servín",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ],
+          "heightCm": 181,
+          "birthDate": "1987-05-24",
+          "preferredFoot": "Right",
+          "country": {
+            "alpha2": "PY",
+            "alpha3": "PRY",
+            "name": "Paraguay",
+            "slug": "paraguay"
+          },
+          "currentTeam": {
+            "id": 36438,
+            "name": "Rubio Ñu"
+          },
+          "shirtNumber": 22,
+          "contractUntil": "2026-12-31",
+          "marketValue": {
+            "value": 27000,
+            "currency": "EUR"
+          },
+          "sourceUrl": "https://www.sofascore.com/api/v1/player/199978",
+          "fetchedAt": "2026-11-27T22:19:14.960Z",
+          "photoUrl": "https://img.sofascore.com/api/v1/player/199978/image",
+          "id": 199978
         }
       },
       "team": {
@@ -462,6 +493,21 @@
             "ar": "خ. كولمان",
             "ru": "Х. Колман"
           }
+        },
+        "profile": {
+          "birthDate": "1997-12-12",
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q39285027",
+          "fetchedAt": "2026-12-04T01:46:34.675Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q39285027",
+            "country": "https://www.wikidata.org/wiki/Q39285027",
+            "countryBasis": "citizenship"
+          },
+          "id": 805232,
+          "name": "Jorge Colman"
         }
       },
       "team": {
@@ -590,6 +636,22 @@
             "hi": "डी. रुइज़",
             "ru": "Д. Руис"
           }
+        },
+        "profile": {
+          "birthDate": "2001-07-30",
+          "heightCm": 171,
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q105611692",
+          "fetchedAt": "2026-12-04T01:48:24.964Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q105611692",
+            "heightCm": "https://www.wikidata.org/wiki/Q105611692",
+            "country": "https://www.wikidata.org/wiki/Q105611692"
+          },
+          "id": 1098305,
+          "name": "Daniel Ruiz"
         }
       },
       "team": {
@@ -711,6 +773,21 @@
             "ar": "أ. بينيتز",
             "ru": "О. Бенитес"
           }
+        },
+        "profile": {
+          "birthDate": "1998-07-10",
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q47453819",
+          "fetchedAt": "2026-12-04T01:46:38.869Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q47453819",
+            "country": "https://www.wikidata.org/wiki/Q47453819",
+            "countryBasis": "citizenship"
+          },
+          "id": 822811,
+          "name": "Oscar Benitez"
         }
       },
       "team": {
@@ -1080,6 +1157,37 @@
             "ar": "م. غونزاليس",
             "ru": "М. Гонсалес"
           }
+        },
+        "profile": {
+          "name": "Marcelo Gonzalez",
+          "shortName": "M. González",
+          "position": "M",
+          "positionsDetailed": [
+            "MR"
+          ],
+          "heightCm": 171,
+          "birthDate": "1996-05-27",
+          "preferredFoot": "Right",
+          "country": {
+            "alpha2": "PY",
+            "alpha3": "PRY",
+            "name": "Paraguay",
+            "slug": "paraguay"
+          },
+          "currentTeam": {
+            "id": 5992,
+            "name": "CS 2 de Mayo"
+          },
+          "shirtNumber": 40,
+          "contractUntil": "2026-12-31",
+          "marketValue": {
+            "value": 94000,
+            "currency": "EUR"
+          },
+          "sourceUrl": "https://www.sofascore.com/api/v1/player/924350",
+          "fetchedAt": "2026-11-27T22:16:38.792Z",
+          "photoUrl": "https://img.sofascore.com/api/v1/player/924350/image",
+          "id": 924350
         }
       },
       "team": {
@@ -1568,6 +1676,21 @@
             "ar": "م. ريفيروس",
             "ru": "М. Риверос"
           }
+        },
+        "profile": {
+          "birthDate": "1988-09-04",
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q3846658",
+          "fetchedAt": "2026-12-04T01:46:34.675Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q3846658",
+            "country": "https://www.wikidata.org/wiki/Q3846658",
+            "countryBasis": "citizenship"
+          },
+          "id": 805467,
+          "name": "Marcos Riveros"
         }
       },
       "team": {
@@ -2186,6 +2309,37 @@
             "ar": "آ. غوميز",
             "ru": "А. Гомес"
           }
+        },
+        "profile": {
+          "name": "Alan Gomez",
+          "shortName": "A. Gomez",
+          "position": "M",
+          "positionsDetailed": [
+            "MR"
+          ],
+          "heightCm": 174,
+          "birthDate": "2002-08-29",
+          "preferredFoot": "Right",
+          "country": {
+            "alpha2": "PY",
+            "alpha3": "PRY",
+            "name": "Paraguay",
+            "slug": "paraguay"
+          },
+          "currentTeam": {
+            "id": 5992,
+            "name": "CS 2 de Mayo"
+          },
+          "shirtNumber": 10,
+          "contractUntil": "2026-12-31",
+          "marketValue": {
+            "value": 195000,
+            "currency": "EUR"
+          },
+          "sourceUrl": "https://www.sofascore.com/api/v1/player/1468225",
+          "fetchedAt": "2026-11-27T22:13:31.597Z",
+          "photoUrl": "https://img.sofascore.com/api/v1/player/1468225/image",
+          "id": 1468225
         }
       },
       "team": {
@@ -2430,6 +2584,21 @@
             "ar": "ب. ميدينا",
             "ru": "Б. Медина"
           }
+        },
+        "profile": {
+          "birthDate": "1988-01-14",
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q5726845",
+          "fetchedAt": "2026-12-04T01:45:40.155Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q5726845",
+            "country": "https://www.wikidata.org/wiki/Q5726845",
+            "countryBasis": "sporting national association"
+          },
+          "id": 34367,
+          "name": "Bernardo Medina"
         }
       },
       "team": {
@@ -4154,6 +4323,37 @@
             "ar": "ب. أراندا",
             "ru": "П. Аранда"
           }
+        },
+        "profile": {
+          "name": "Pablo Aranda",
+          "shortName": "P. Aranda",
+          "position": "D",
+          "positionsDetailed": [
+            "DR"
+          ],
+          "heightCm": 183,
+          "birthDate": "2001-05-15",
+          "preferredFoot": "Right",
+          "country": {
+            "alpha2": "AR",
+            "alpha3": "ARG",
+            "name": "Argentina",
+            "slug": "argentina"
+          },
+          "currentTeam": {
+            "id": 323510,
+            "name": "Sportivo Ameliano"
+          },
+          "shirtNumber": 4,
+          "contractUntil": "2026-12-31",
+          "marketValue": {
+            "value": 93000,
+            "currency": "EUR"
+          },
+          "sourceUrl": "https://www.sofascore.com/api/v1/player/1086342",
+          "fetchedAt": "2026-11-27T22:12:55.260Z",
+          "photoUrl": "https://img.sofascore.com/api/v1/player/1086342/image",
+          "id": 1086342
         }
       },
       "team": {
@@ -4769,6 +4969,21 @@
             "ar": "أ. ماتشوك",
             "ru": "А. Мачука"
           }
+        },
+        "profile": {
+          "birthDate": "1999-02-23",
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q50105166",
+          "fetchedAt": "2026-12-04T01:47:01.178Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q50105166",
+            "country": "https://www.wikidata.org/wiki/Q50105166",
+            "countryBasis": "citizenship"
+          },
+          "id": 875134,
+          "name": "Alejandro Machuca"
         }
       },
       "team": {
@@ -5137,6 +5352,22 @@
             "ar": "د. فالديز",
             "ru": "Д. Вальдес"
           }
+        },
+        "profile": {
+          "birthDate": "1993-11-14",
+          "heightCm": 181,
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q62921799",
+          "fetchedAt": "2026-12-04T01:47:53.402Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q62921799",
+            "heightCm": "https://www.wikidata.org/wiki/Q62921799",
+            "country": "https://www.wikidata.org/wiki/Q62921799"
+          },
+          "id": 989044,
+          "name": "Diego Valdez"
         }
       },
       "team": {
@@ -7712,6 +7943,37 @@
             "ar": "ف. أراجون",
             "ru": "Ф. Арагон"
           }
+        },
+        "profile": {
+          "name": "Franco Aragón",
+          "shortName": "F. Aragón",
+          "position": "M",
+          "positionsDetailed": [
+            "MC"
+          ],
+          "heightCm": 175,
+          "birthDate": "1994-05-04",
+          "preferredFoot": "Right",
+          "country": {
+            "alpha2": "AR",
+            "alpha3": "ARG",
+            "name": "Argentina",
+            "slug": "argentina"
+          },
+          "currentTeam": {
+            "id": 90972,
+            "name": "Sportivo San Lorenzo"
+          },
+          "shirtNumber": 32,
+          "contractUntil": "2026-12-31",
+          "marketValue": {
+            "value": 52000,
+            "currency": "EUR"
+          },
+          "sourceUrl": "https://www.sofascore.com/api/v1/player/897108",
+          "fetchedAt": "2026-11-27T22:10:58.400Z",
+          "photoUrl": "https://img.sofascore.com/api/v1/player/897108/image",
+          "id": 897108
         }
       },
       "team": {
@@ -8453,6 +8715,37 @@
             "ar": "ر. أماريا",
             "ru": "Р. Амарилья"
           }
+        },
+        "profile": {
+          "name": "Rodrigo Amarilla",
+          "shortName": "R. Amarilla",
+          "position": "M",
+          "positionsDetailed": [
+            "ML"
+          ],
+          "heightCm": 165,
+          "birthDate": "1999-11-29",
+          "preferredFoot": "Right",
+          "country": {
+            "alpha2": "PY",
+            "alpha3": "PRY",
+            "name": "Paraguay",
+            "slug": "paraguay"
+          },
+          "currentTeam": {
+            "id": 90972,
+            "name": "Sportivo San Lorenzo"
+          },
+          "shirtNumber": 8,
+          "contractUntil": "2026-12-31",
+          "marketValue": {
+            "value": 78000,
+            "currency": "EUR"
+          },
+          "sourceUrl": "https://www.sofascore.com/api/v1/player/1214960",
+          "fetchedAt": "2026-11-27T22:13:53.257Z",
+          "photoUrl": "https://img.sofascore.com/api/v1/player/1214960/image",
+          "id": 1214960
         }
       },
       "team": {
@@ -8820,6 +9113,23 @@
             "ar": "خ. أغيلار",
             "ru": "Х. Агилар"
           }
+        },
+        "profile": {
+          "birthDate": "1993-02-04",
+          "heightCm": 183,
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q91900314",
+          "fetchedAt": "2026-12-04T01:47:41.392Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q91900314",
+            "heightCm": "https://www.wikidata.org/wiki/Q91900314",
+            "country": "https://www.wikidata.org/wiki/Q91900314",
+            "countryBasis": "citizenship"
+          },
+          "id": 975082,
+          "name": "Jorge Aguilar"
         }
       },
       "team": {
@@ -9926,6 +10236,23 @@
             "ar": "ل. كاسيريس",
             "ru": "Л. Карсерас"
           }
+        },
+        "profile": {
+          "birthDate": "2005-02-08",
+          "heightCm": 182,
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q136375079",
+          "fetchedAt": "2026-12-04T01:50:08.922Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q136375079",
+            "heightCm": "https://www.wikidata.org/wiki/Q136375079",
+            "country": "https://www.wikidata.org/wiki/Q136375079",
+            "countryBasis": "citizenship"
+          },
+          "id": 2022416,
+          "name": "Líder Cáceres"
         }
       },
       "team": {
@@ -10050,6 +10377,21 @@
             "ar": "ه. إسبينولا",
             "ru": "Э. Эспинола"
           }
+        },
+        "profile": {
+          "birthDate": "1991-02-12",
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q116685318",
+          "fetchedAt": "2026-12-04T01:48:07.439Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q116685318",
+            "country": "https://www.wikidata.org/wiki/Q116685318",
+            "countryBasis": "citizenship"
+          },
+          "id": 1015357,
+          "name": "Héctor Espínola"
         }
       },
       "team": {
@@ -10659,6 +11001,23 @@
             "ar": "ف. أورتيلادو",
             "ru": "Ф. Ортелладо"
           }
+        },
+        "profile": {
+          "birthDate": "2001-05-30",
+          "heightCm": 188,
+          "country": {
+            "alpha2": "AR"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q116690756",
+          "fetchedAt": "2026-12-04T01:48:29.090Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q116690756",
+            "heightCm": "https://www.wikidata.org/wiki/Q116690756",
+            "country": "https://www.wikidata.org/wiki/Q116690756",
+            "countryBasis": "citizenship"
+          },
+          "id": 1110191,
+          "name": "Franco Ortellado"
         }
       },
       "team": {
@@ -10782,6 +11141,21 @@
             "ar": "ب. دياز",
             "ru": "Б. Диас"
           }
+        },
+        "profile": {
+          "birthDate": "1991-02-03",
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q16298922",
+          "fetchedAt": "2026-12-04T01:46:07.030Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q16298922",
+            "country": "https://www.wikidata.org/wiki/Q16298922",
+            "countryBasis": "citizenship"
+          },
+          "id": 312826,
+          "name": "Blas Diaz"
         }
       },
       "team": {
@@ -11153,6 +11527,22 @@
             "ar": "خ. أوجيدا",
             "ru": "Х. Охеда"
           }
+        },
+        "profile": {
+          "birthDate": "1998-04-04",
+          "heightCm": 188,
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q110772671",
+          "fetchedAt": "2026-12-04T01:46:38.869Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q110772671",
+            "heightCm": "https://www.wikidata.org/wiki/Q110772671",
+            "country": "https://www.wikidata.org/wiki/Q110772671"
+          },
+          "id": 822796,
+          "name": "Juan Ojeda"
         }
       },
       "team": {
@@ -11276,6 +11666,21 @@
             "ar": "د. غودوي",
             "ru": "Д. Годой"
           }
+        },
+        "profile": {
+          "birthDate": "1992-04-01",
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q18719923",
+          "fetchedAt": "2026-12-04T01:48:37.222Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q18719923",
+            "country": "https://www.wikidata.org/wiki/Q18719923",
+            "countryBasis": "citizenship"
+          },
+          "id": 1130765,
+          "name": "Diego Godoy"
         }
       },
       "team": {
@@ -12991,6 +13396,21 @@
             "ar": "غ. بينيدو",
             "ru": "Г. Пинедо"
           }
+        },
+        "profile": {
+          "birthDate": "1998-02-18",
+          "country": {
+            "alpha2": "AR"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q26408736",
+          "fetchedAt": "2026-12-04T01:46:56.375Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q26408736",
+            "country": "https://www.wikidata.org/wiki/Q26408736",
+            "countryBasis": "citizenship"
+          },
+          "id": 871799,
+          "name": "Gaston Pinedo"
         }
       },
       "team": {
@@ -13362,6 +13782,21 @@
             "ar": "أ. خيمينيز",
             "ru": "А. Хименес"
           }
+        },
+        "profile": {
+          "birthDate": "1993-04-21",
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q20886162",
+          "fetchedAt": "2026-12-04T01:46:07.030Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q20886162",
+            "country": "https://www.wikidata.org/wiki/Q20886162",
+            "countryBasis": "citizenship"
+          },
+          "id": 312248,
+          "name": "Aquilino Giménez"
         }
       },
       "team": {
@@ -13969,6 +14404,21 @@
             "ar": "إ. ميدانا",
             "ru": "Э. Майдана"
           }
+        },
+        "profile": {
+          "birthDate": "1999-04-19",
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q124369950",
+          "fetchedAt": "2026-12-04T01:47:53.402Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q124369950",
+            "country": "https://www.wikidata.org/wiki/Q124369950",
+            "countryBasis": "citizenship"
+          },
+          "id": 989716,
+          "name": "Esteban Maidana"
         }
       },
       "team": {
@@ -15775,6 +16225,21 @@
             "ar": "خ. باتينيو",
             "ru": "Х. Патиньо"
           }
+        },
+        "profile": {
+          "heightCm": 181,
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q21066728",
+          "fetchedAt": "2026-12-04T01:45:57.488Z",
+          "dataSources": {
+            "heightCm": "https://www.wikidata.org/wiki/Q21066728",
+            "country": "https://www.wikidata.org/wiki/Q21066728",
+            "countryBasis": "sporting national association"
+          },
+          "id": 247039,
+          "name": "Juan Patiño"
         }
       },
       "team": {
@@ -16876,6 +17341,38 @@
             "ar": "أ. أنخيل",
             "ru": "А. Агуайо"
           }
+        },
+        "profile": {
+          "name": "Ángel Aguayo",
+          "shortName": "Á. Aguayo",
+          "position": "M",
+          "positionsDetailed": [
+            "MC",
+            "DM"
+          ],
+          "heightCm": 186,
+          "birthDate": "2006-05-30",
+          "preferredFoot": "Right",
+          "country": {
+            "alpha2": "PY",
+            "alpha3": "PRY",
+            "name": "Paraguay",
+            "slug": "paraguay"
+          },
+          "currentTeam": {
+            "id": 5992,
+            "name": "CS 2 de Mayo"
+          },
+          "shirtNumber": 26,
+          "contractUntil": "2026-12-31",
+          "marketValue": {
+            "value": 52000,
+            "currency": "EUR"
+          },
+          "sourceUrl": "https://www.sofascore.com/api/v1/player/1484082",
+          "fetchedAt": "2026-11-27T22:15:33.944Z",
+          "photoUrl": "https://img.sofascore.com/api/v1/player/1484082/image",
+          "id": 1484082
         }
       },
       "team": {
@@ -16999,6 +17496,21 @@
             "ar": "م. أرجويلو",
             "ru": "М. Аргюэльо"
           }
+        },
+        "profile": {
+          "birthDate": "2006-08-13",
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q131707878",
+          "fetchedAt": "2026-12-04T01:49:53.559Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q131707878",
+            "country": "https://www.wikidata.org/wiki/Q131707878",
+            "countryBasis": "citizenship"
+          },
+          "id": 1841991,
+          "name": "Matías Argüello"
         }
       },
       "team": {
@@ -17862,6 +18374,23 @@
             "ar": "و. كانديا",
             "ru": "У. Кандия"
           }
+        },
+        "profile": {
+          "birthDate": "1993-03-27",
+          "heightCm": 172,
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q16648115",
+          "fetchedAt": "2026-12-04T01:46:46.794Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q16648115",
+            "heightCm": "https://www.wikidata.org/wiki/Q16648115",
+            "country": "https://www.wikidata.org/wiki/Q16648115",
+            "countryBasis": "citizenship"
+          },
+          "id": 843504,
+          "name": "William Candia"
         }
       },
       "team": {
@@ -20191,6 +20720,21 @@
             "ar": "و. ألونسو",
             "ru": "У. Алонсо"
           }
+        },
+        "profile": {
+          "birthDate": "1990-07-30",
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q18719573",
+          "fetchedAt": "2026-12-04T01:46:34.675Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q18719573",
+            "country": "https://www.wikidata.org/wiki/Q18719573",
+            "countryBasis": "citizenship"
+          },
+          "id": 805204,
+          "name": "Wildo Alonso"
         }
       },
       "team": {
@@ -22872,6 +23416,21 @@
             "ar": "د. ميريلس",
             "ru": "Д. Мерелес"
           }
+        },
+        "profile": {
+          "birthDate": "2000-11-19",
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q84991071",
+          "fetchedAt": "2026-12-04T01:50:23.399Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q84991071",
+            "country": "https://www.wikidata.org/wiki/Q84991071",
+            "countryBasis": "citizenship"
+          },
+          "id": 2169439,
+          "name": "Derlis Mereles"
         }
       },
       "team": {
@@ -22993,6 +23552,37 @@
             "ar": "ر. غوميز",
             "ru": "Р. Гомес"
           }
+        },
+        "profile": {
+          "name": "Rodrigo Gómez",
+          "shortName": "R. Gómez",
+          "position": "D",
+          "positionsDetailed": [
+            "DR"
+          ],
+          "heightCm": 175,
+          "birthDate": "2006-05-09",
+          "preferredFoot": "Right",
+          "country": {
+            "alpha2": "PY",
+            "alpha3": "PRY",
+            "name": "Paraguay",
+            "slug": "paraguay"
+          },
+          "currentTeam": {
+            "id": 5992,
+            "name": "CS 2 de Mayo"
+          },
+          "shirtNumber": 2,
+          "contractUntil": "2026-12-31",
+          "marketValue": {
+            "value": 580000,
+            "currency": "EUR"
+          },
+          "sourceUrl": "https://www.sofascore.com/api/v1/player/1484114",
+          "fetchedAt": "2026-11-27T22:17:20.678Z",
+          "photoUrl": "https://img.sofascore.com/api/v1/player/1484114/image",
+          "id": 1484114
         }
       },
       "team": {
@@ -23840,6 +24430,22 @@
             "hi": "ए. एगुइलर",
             "ru": "А. Агилар"
           }
+        },
+        "profile": {
+          "birthDate": "1988-07-18",
+          "heightCm": 185,
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q16727295",
+          "fetchedAt": "2026-12-04T01:45:40.155Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q16727295",
+            "heightCm": "https://www.wikidata.org/wiki/Q16727295",
+            "country": "https://www.wikidata.org/wiki/Q16727295"
+          },
+          "id": 47213,
+          "name": "Alfredo Aguilar"
         }
       },
       "team": {
@@ -24088,6 +24694,21 @@
             "ar": "ر. فروس",
             "ru": "Р. Фрутос"
           }
+        },
+        "profile": {
+          "birthDate": "2003-01-06",
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q124798561",
+          "fetchedAt": "2026-12-04T01:49:15.514Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q124798561",
+            "country": "https://www.wikidata.org/wiki/Q124798561",
+            "countryBasis": "citizenship"
+          },
+          "id": 1412473,
+          "name": "Rodrigo Frutos"
         }
       },
       "team": {
@@ -25057,6 +25678,37 @@
             "ar": "س. ساليسيدو",
             "ru": "С. Сантьяго"
           }
+        },
+        "profile": {
+          "name": "Santiago Salcedo",
+          "shortName": "S. Salcedo",
+          "position": "F",
+          "positionsDetailed": [
+            "ST"
+          ],
+          "heightCm": 183,
+          "birthDate": "1981-09-06",
+          "preferredFoot": "Right",
+          "country": {
+            "alpha2": "PY",
+            "alpha3": "PRY",
+            "name": "Paraguay",
+            "slug": "paraguay"
+          },
+          "currentTeam": {
+            "id": 90972,
+            "name": "Sportivo San Lorenzo"
+          },
+          "shirtNumber": 7,
+          "contractUntil": "2026-12-31",
+          "marketValue": {
+            "value": 26000,
+            "currency": "EUR"
+          },
+          "sourceUrl": "https://www.sofascore.com/api/v1/player/1084952",
+          "fetchedAt": "2026-11-27T22:15:07.431Z",
+          "photoUrl": "https://img.sofascore.com/api/v1/player/1084952/image",
+          "id": 1084952
         }
       },
       "team": {
@@ -27492,6 +28144,21 @@
             "ar": "ه. أكوينو",
             "ru": "У. Акино"
           }
+        },
+        "profile": {
+          "birthDate": "1993-04-04",
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q22958419",
+          "fetchedAt": "2026-12-04T01:46:42.749Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q22958419",
+            "country": "https://www.wikidata.org/wiki/Q22958419",
+            "countryBasis": "citizenship"
+          },
+          "id": 831749,
+          "name": "Hugo Aquino"
         }
       },
       "team": {
@@ -29313,6 +29980,37 @@
             "ar": "خ. سالسيدو",
             "ru": "Х. Сальседо"
           }
+        },
+        "profile": {
+          "name": "Juan Salcedo",
+          "shortName": "J. Salcedo",
+          "position": "M",
+          "positionsDetailed": [
+            "MC"
+          ],
+          "heightCm": 180,
+          "birthDate": "2003-08-12",
+          "preferredFoot": "Right",
+          "country": {
+            "alpha2": "PY",
+            "alpha3": "PRY",
+            "name": "Paraguay",
+            "slug": "paraguay"
+          },
+          "currentTeam": {
+            "id": 90972,
+            "name": "Sportivo San Lorenzo"
+          },
+          "shirtNumber": 14,
+          "contractUntil": "2027-12-31",
+          "marketValue": {
+            "value": 240000,
+            "currency": "EUR"
+          },
+          "sourceUrl": "https://www.sofascore.com/api/v1/player/1470962",
+          "fetchedAt": "2026-11-27T22:17:13.739Z",
+          "photoUrl": "https://img.sofascore.com/api/v1/player/1470962/image",
+          "id": 1470962
         }
       },
       "team": {
@@ -31875,6 +32573,21 @@
             "ar": "و. إيبارولا",
             "ru": "У. Ибаррола"
           }
+        },
+        "profile": {
+          "birthDate": "1996-07-02",
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q116879637",
+          "fetchedAt": "2026-12-04T01:47:19.986Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q116879637",
+            "country": "https://www.wikidata.org/wiki/Q116879637",
+            "countryBasis": "citizenship"
+          },
+          "id": 922783,
+          "name": "Wilson Ibarrola"
         }
       },
       "team": {
@@ -32242,6 +32955,21 @@
             "ar": "أ. فيغا",
             "ru": "А. Вега"
           }
+        },
+        "profile": {
+          "birthDate": "2000-03-18",
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q60842102",
+          "fetchedAt": "2026-12-04T01:47:15.779Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q60842102",
+            "country": "https://www.wikidata.org/wiki/Q60842102",
+            "countryBasis": "sporting national association"
+          },
+          "id": 905340,
+          "name": "Anibal Vega"
         }
       },
       "team": {
@@ -36253,6 +36981,16 @@
             "ar": "خ. فيردون",
             "ru": "Х. Вердун"
           }
+        },
+        "profile": {
+          "birthDate": "1992-04-14",
+          "sourceUrl": "https://www.wikidata.org/wiki/Q113959529",
+          "fetchedAt": "2026-12-04T01:47:05.486Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q113959529"
+          },
+          "id": 886622,
+          "name": "José Verdún"
         }
       },
       "team": {
@@ -36860,6 +37598,21 @@
             "ar": "خ. مورا",
             "ru": "Х. Мора"
           }
+        },
+        "profile": {
+          "birthDate": "2006-07-26",
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q122902001",
+          "fetchedAt": "2026-12-04T01:49:27.334Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q122902001",
+            "country": "https://www.wikidata.org/wiki/Q122902001",
+            "countryBasis": "citizenship"
+          },
+          "id": 1484116,
+          "name": "Jorge Mora"
         }
       },
       "team": {
@@ -40384,6 +41137,16 @@
             "ar": "س. باريرو",
             "ru": "С. Барейро"
           }
+        },
+        "profile": {
+          "birthDate": "1998-11-04",
+          "sourceUrl": "https://www.wikidata.org/wiki/Q60048506",
+          "fetchedAt": "2026-12-04T01:48:20.176Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q60048506"
+          },
+          "id": 1091053,
+          "name": "Sergio Bareiro"
         }
       },
       "team": {
@@ -41001,6 +41764,23 @@
             "ar": "أ. مارين",
             "ru": "А. Марин"
           }
+        },
+        "profile": {
+          "birthDate": "1999-07-21",
+          "heightCm": 172,
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q42296070",
+          "fetchedAt": "2026-12-04T01:47:01.178Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q42296070",
+            "heightCm": "https://www.wikidata.org/wiki/Q42296070",
+            "country": "https://www.wikidata.org/wiki/Q42296070",
+            "countryBasis": "citizenship"
+          },
+          "id": 874966,
+          "name": "Antonio Marín"
         }
       },
       "team": {
@@ -41742,6 +42522,36 @@
             "ar": "ل. مارتينيز",
             "ru": "Л. Мартинес"
           }
+        },
+        "profile": {
+          "name": "Luiz Martinez",
+          "shortName": "L. Martinez",
+          "position": "D",
+          "positionsDetailed": [
+            "DC"
+          ],
+          "heightCm": 185,
+          "birthDate": "2003-10-22",
+          "preferredFoot": "Right",
+          "country": {
+            "alpha2": "PY",
+            "alpha3": "PRY",
+            "name": "Paraguay",
+            "slug": "paraguay"
+          },
+          "currentTeam": {
+            "id": 5999,
+            "name": "Tacuary"
+          },
+          "contractUntil": "2026-12-31",
+          "marketValue": {
+            "value": 24000,
+            "currency": "EUR"
+          },
+          "sourceUrl": "https://www.sofascore.com/api/v1/player/1390311",
+          "fetchedAt": "2026-11-28T17:05:01.612Z",
+          "photoUrl": "https://img.sofascore.com/api/v1/player/1390311/image",
+          "id": 1390311
         }
       },
       "team": {
@@ -41989,6 +42799,21 @@
             "ar": "أ. غونزاليس",
             "ru": "А. Гонсалес"
           }
+        },
+        "profile": {
+          "birthDate": "1992-01-07",
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q4721454",
+          "fetchedAt": "2026-12-04T01:45:57.488Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q4721454",
+            "country": "https://www.wikidata.org/wiki/Q4721454",
+            "countryBasis": "citizenship"
+          },
+          "id": 247247,
+          "name": "Alexis Gonzalez"
         }
       },
       "team": {
@@ -45628,6 +46453,37 @@
             "ar": "ر. مورينيغو",
             "ru": "Р. Мориниго"
           }
+        },
+        "profile": {
+          "name": "Rodrigo Morinigo",
+          "shortName": "R. Morinigo",
+          "position": "D",
+          "positionsDetailed": [
+            "DC"
+          ],
+          "heightCm": 182,
+          "birthDate": "2001-03-04",
+          "preferredFoot": "Right",
+          "country": {
+            "alpha2": "AR",
+            "alpha3": "ARG",
+            "name": "Argentina",
+            "slug": "argentina"
+          },
+          "currentTeam": {
+            "id": 394127,
+            "name": "Libertad FC"
+          },
+          "shirtNumber": 2,
+          "contractUntil": "2026-12-31",
+          "marketValue": {
+            "value": 270000,
+            "currency": "EUR"
+          },
+          "sourceUrl": "https://www.sofascore.com/api/v1/player/1197704",
+          "fetchedAt": "2026-11-28T01:25:23.527Z",
+          "photoUrl": "https://img.sofascore.com/api/v1/player/1197704/image",
+          "id": 1197704
         }
       },
       "team": {
@@ -46217,6 +47073,21 @@
             "ar": "خ. أماريا",
             "ru": "Х. Амарилья"
           }
+        },
+        "profile": {
+          "birthDate": "2001-08-27",
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q85871705",
+          "fetchedAt": "2026-12-04T01:47:28.322Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q85871705",
+            "country": "https://www.wikidata.org/wiki/Q85871705",
+            "countryBasis": "citizenship"
+          },
+          "id": 932776,
+          "name": "Jesus Amarilla"
         }
       },
       "team": {
@@ -46823,6 +47694,23 @@
             "ar": "غ. فيردون",
             "ru": "Г. Вердун"
           }
+        },
+        "profile": {
+          "birthDate": "1995-12-19",
+          "heightCm": 180,
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q105825607",
+          "fetchedAt": "2026-12-04T01:48:07.439Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q105825607",
+            "heightCm": "https://www.wikidata.org/wiki/Q105825607",
+            "country": "https://www.wikidata.org/wiki/Q105825607",
+            "countryBasis": "citizenship"
+          },
+          "id": 1018169,
+          "name": "Guido Verdún"
         }
       },
       "team": {
@@ -51611,6 +52499,21 @@
             "ar": "ل. رولون",
             "ru": "Л. Ролон"
           }
+        },
+        "profile": {
+          "birthDate": "2003-05-16",
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q116440347",
+          "fetchedAt": "2026-12-04T01:48:57.965Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q116440347",
+            "country": "https://www.wikidata.org/wiki/Q116440347",
+            "countryBasis": "citizenship"
+          },
+          "id": 1185717,
+          "name": "Leonardo Rolón"
         }
       },
       "team": {
@@ -51735,6 +52638,34 @@
             "ar": "ل. كميت",
             "ru": "Л. Кмет"
           }
+        },
+        "profile": {
+          "name": "Luca Kmet",
+          "shortName": "L. Kmet",
+          "position": "F",
+          "heightCm": 181,
+          "birthDate": "2005-07-20",
+          "preferredFoot": "Right",
+          "country": {
+            "alpha2": "PY",
+            "alpha3": "PRY",
+            "name": "Paraguay",
+            "slug": "paraguay"
+          },
+          "currentTeam": {
+            "id": 508370,
+            "name": "12 de Junio de Villa Hayes"
+          },
+          "shirtNumber": 28,
+          "contractUntil": "2026-12-31",
+          "marketValue": {
+            "value": 24000,
+            "currency": "EUR"
+          },
+          "sourceUrl": "https://www.sofascore.com/api/v1/player/1836929",
+          "fetchedAt": "2026-11-27T22:34:31.715Z",
+          "photoUrl": "https://img.sofascore.com/api/v1/player/1836929/image",
+          "id": 1836929
         }
       },
       "team": {
@@ -59652,6 +60583,16 @@
             "ar": "أ. كولمان",
             "ru": "О. Колман"
           }
+        },
+        "profile": {
+          "birthDate": "2002-02-02",
+          "sourceUrl": "https://www.wikidata.org/wiki/Q64746423",
+          "fetchedAt": "2026-12-04T01:47:49.480Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q64746423"
+          },
+          "id": 982184,
+          "name": "Orlando Colman"
         }
       },
       "team": {
@@ -65631,6 +66572,21 @@
             "ar": "م. ساندوفال",
             "ru": "М. Сандовал"
           }
+        },
+        "profile": {
+          "birthDate": "1997-04-09",
+          "country": {
+            "alpha2": "AR"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q63185484",
+          "fetchedAt": "2026-12-04T01:47:05.486Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q63185484",
+            "country": "https://www.wikidata.org/wiki/Q63185484",
+            "countryBasis": "citizenship"
+          },
+          "id": 883925,
+          "name": "Matias Sandoval"
         }
       },
       "team": {
@@ -66849,6 +67805,33 @@
             "ar": "أ. باريتو",
             "ru": "О. Баррето"
           }
+        },
+        "profile": {
+          "name": "Orlín Barreto",
+          "shortName": "O. Barreto",
+          "position": "F",
+          "birthDate": "2006-04-06",
+          "preferredFoot": "Right",
+          "country": {
+            "alpha2": "PY",
+            "alpha3": "PRY",
+            "name": "Paraguay",
+            "slug": "paraguay"
+          },
+          "currentTeam": {
+            "id": 292595,
+            "name": "Recoleta FC"
+          },
+          "shirtNumber": 22,
+          "contractUntil": "2026-12-31",
+          "marketValue": {
+            "value": 110000,
+            "currency": "EUR"
+          },
+          "sourceUrl": "https://www.sofascore.com/api/v1/player/2022424",
+          "fetchedAt": "2026-11-27T22:16:52.556Z",
+          "photoUrl": "https://img.sofascore.com/api/v1/player/2022424/image",
+          "id": 2022424
         }
       },
       "team": {

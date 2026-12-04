@@ -218,6 +218,22 @@
             "ar": "ف. مونتيرو",
             "ru": "Ф. Монтеро"
           }
+        },
+        "profile": {
+          "birthDate": "1987-07-26",
+          "heightCm": 176,
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q970801",
+          "fetchedAt": "2026-12-04T01:45:40.155Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q970801",
+            "heightCm": "https://www.wikidata.org/wiki/Q970801",
+            "country": "https://www.wikidata.org/wiki/Q970801"
+          },
+          "id": 39981,
+          "name": "Fredy Montero"
         }
       },
       "team": {
@@ -1938,6 +1954,21 @@
             "ar": "أ. كارينو",
             "ru": "А. Карреньо"
           }
+        },
+        "profile": {
+          "birthDate": "2003-05-05",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q126965729",
+          "fetchedAt": "2026-12-04T01:49:03.300Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q126965729",
+            "country": "https://www.wikidata.org/wiki/Q126965729",
+            "countryBasis": "citizenship"
+          },
+          "id": 1201131,
+          "name": "Andrés Carreño"
         }
       },
       "team": {
@@ -2307,6 +2338,21 @@
             "ar": "ي. كامبانا",
             "ru": "Й. Кампанья"
           }
+        },
+        "profile": {
+          "birthDate": "2002-09-09",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q64748335",
+          "fetchedAt": "2026-12-04T01:47:45.313Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q64748335",
+            "country": "https://www.wikidata.org/wiki/Q64748335",
+            "countryBasis": "sporting national association"
+          },
+          "id": 980934,
+          "name": "Johan Campaña"
         }
       },
       "team": {
@@ -3171,6 +3217,35 @@
             "ar": "خ. مونيرا",
             "ru": "Х. Мунера"
           }
+        },
+        "profile": {
+          "name": "Juan Pablo Munera",
+          "shortName": "J. P. Munera",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ],
+          "heightCm": 196,
+          "birthDate": "2001-07-17",
+          "preferredFoot": "Right",
+          "country": {
+            "alpha2": "CO",
+            "alpha3": "COL",
+            "name": "Colombia",
+            "slug": "colombia"
+          },
+          "currentTeam": {
+            "id": 89372,
+            "name": "Atlético Cali"
+          },
+          "marketValue": {
+            "value": 49000,
+            "currency": "EUR"
+          },
+          "sourceUrl": "https://www.sofascore.com/api/v1/player/1465576",
+          "fetchedAt": "2026-11-28T17:02:09.465Z",
+          "photoUrl": "https://img.sofascore.com/api/v1/player/1465576/image",
+          "id": 1465576
         }
       },
       "team": {
@@ -3784,6 +3859,21 @@
             "ar": "خ. لوريدا",
             "ru": "Х. Льореда"
           }
+        },
+        "profile": {
+          "birthDate": "1994-08-12",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q18719794",
+          "fetchedAt": "2026-12-04T01:46:17.332Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q18719794",
+            "country": "https://www.wikidata.org/wiki/Q18719794",
+            "countryBasis": "citizenship"
+          },
+          "id": 543976,
+          "name": "José Lloreda"
         }
       },
       "team": {
@@ -3907,6 +3997,21 @@
             "ar": "ج. مينا",
             "ru": "Д. Мена"
           }
+        },
+        "profile": {
+          "birthDate": "1994-09-27",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q26926799",
+          "fetchedAt": "2026-12-04T01:48:20.176Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q26926799",
+            "country": "https://www.wikidata.org/wiki/Q26926799",
+            "countryBasis": "citizenship"
+          },
+          "id": 1088529,
+          "name": "Jhonny Mena"
         }
       },
       "team": {
@@ -4154,6 +4259,21 @@
             "ar": "ك. سالازار",
             "ru": "К. Салазар"
           }
+        },
+        "profile": {
+          "birthDate": "1997-11-11",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q119730311",
+          "fetchedAt": "2026-12-04T01:46:46.794Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q119730311",
+            "country": "https://www.wikidata.org/wiki/Q119730311",
+            "countryBasis": "citizenship"
+          },
+          "id": 842671,
+          "name": "Kevin Salazar"
         }
       },
       "team": {
@@ -4883,6 +5003,21 @@
             "ar": "خ. أنغولو",
             "ru": "Х. Ангуло"
           }
+        },
+        "profile": {
+          "heightCm": 178,
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q5848392",
+          "fetchedAt": "2026-12-04T01:45:40.155Z",
+          "dataSources": {
+            "heightCm": "https://www.wikidata.org/wiki/Q5848392",
+            "country": "https://www.wikidata.org/wiki/Q5848392",
+            "countryBasis": "sporting national association"
+          },
+          "id": 38170,
+          "name": "Juan Angulo"
         }
       },
       "team": {
@@ -5006,6 +5141,21 @@
             "ar": "ر. بلانكو",
             "ru": "Р. Бланко"
           }
+        },
+        "profile": {
+          "birthDate": "1998-12-07",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q107586309",
+          "fetchedAt": "2026-12-04T01:47:41.392Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q107586309",
+            "country": "https://www.wikidata.org/wiki/Q107586309",
+            "countryBasis": "citizenship"
+          },
+          "id": 974049,
+          "name": "Ruyery Blanco"
         }
       },
       "team": {
@@ -5253,6 +5403,21 @@
             "ar": "ج. كاردونا",
             "ru": "Д. Кардона"
           }
+        },
+        "profile": {
+          "birthDate": "1995-01-09",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q5946807",
+          "fetchedAt": "2026-12-04T01:46:42.749Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q5946807",
+            "country": "https://www.wikidata.org/wiki/Q5946807",
+            "countryBasis": "sporting national association"
+          },
+          "id": 829958,
+          "name": "Jown Cardona"
         }
       },
       "team": {
@@ -5745,6 +5910,22 @@
             "ar": "ج. رودريغيز",
             "ru": "Ж. Родригес"
           }
+        },
+        "profile": {
+          "birthDate": "1996-05-19",
+          "heightCm": 177,
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q10555877",
+          "fetchedAt": "2026-12-04T01:46:17.332Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q10555877",
+            "heightCm": "https://www.wikidata.org/wiki/Q10555877",
+            "country": "https://www.wikidata.org/wiki/Q10555877"
+          },
+          "id": 560428,
+          "name": "Joao Rodríguez"
         }
       },
       "team": {
@@ -6358,6 +6539,21 @@
             "ar": "أ. توفار",
             "ru": "А. Товар"
           }
+        },
+        "profile": {
+          "birthDate": "2006-03-25",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q132214473",
+          "fetchedAt": "2026-12-04T01:49:07.328Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q132214473",
+            "country": "https://www.wikidata.org/wiki/Q132214473",
+            "countryBasis": "citizenship"
+          },
+          "id": 1388644,
+          "name": "Andrés Tovar"
         }
       },
       "team": {
@@ -6849,6 +7045,21 @@
             "ar": "ك. سالاس",
             "ru": "К. Салас"
           }
+        },
+        "profile": {
+          "birthDate": "1998-04-26",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q85327263",
+          "fetchedAt": "2026-12-04T01:47:01.178Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q85327263",
+            "country": "https://www.wikidata.org/wiki/Q85327263",
+            "countryBasis": "citizenship"
+          },
+          "id": 878553,
+          "name": "Carlos de las Salas"
         }
       },
       "team": {
@@ -7698,6 +7909,16 @@
             "ar": "ي. بوخفالد",
             "ru": "А. Монтес"
           }
+        },
+        "profile": {
+          "birthDate": "2000-04-19",
+          "sourceUrl": "https://www.wikidata.org/wiki/Q107585958",
+          "fetchedAt": "2026-12-04T01:48:54.066Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q107585958"
+          },
+          "id": 1174794,
+          "name": "Aldo Montes"
         }
       },
       "team": {
@@ -8560,6 +8781,37 @@
             "ar": "ل. سانتونوسيتو",
             "ru": "Х. Эррера"
           }
+        },
+        "profile": {
+          "name": "Juan Herrera",
+          "shortName": "J. Herrera",
+          "position": "M",
+          "positionsDetailed": [
+            "DR"
+          ],
+          "heightCm": 172,
+          "birthDate": "2001-05-19",
+          "preferredFoot": "Right",
+          "country": {
+            "alpha2": "CO",
+            "alpha3": "COL",
+            "name": "Colombia",
+            "slug": "colombia"
+          },
+          "currentTeam": {
+            "id": 36437,
+            "name": "Deportivo La Guaira"
+          },
+          "shirtNumber": 23,
+          "contractUntil": "2026-12-31",
+          "marketValue": {
+            "value": 215000,
+            "currency": "EUR"
+          },
+          "sourceUrl": "https://www.sofascore.com/api/v1/player/1174974",
+          "fetchedAt": "2026-11-28T17:09:32.628Z",
+          "photoUrl": "https://img.sofascore.com/api/v1/player/1174974/image",
+          "id": 1174974
         }
       },
       "team": {
@@ -8683,6 +8935,23 @@
             "ar": "ه. أسيفيدو",
             "ru": "У. Асеведо"
           }
+        },
+        "profile": {
+          "birthDate": "1997-05-23",
+          "heightCm": 185,
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q108791628",
+          "fetchedAt": "2026-12-04T01:47:01.178Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q108791628",
+            "heightCm": "https://www.wikidata.org/wiki/Q108791628",
+            "country": "https://www.wikidata.org/wiki/Q108791628",
+            "countryBasis": "citizenship"
+          },
+          "id": 873463,
+          "name": "Humberto Acevedo"
         }
       },
       "team": {
@@ -9043,6 +9312,21 @@
             "ar": "ج. فيفيروس",
             "ru": "Х. Виверос"
           }
+        },
+        "profile": {
+          "birthDate": "1992-04-28",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q18719979",
+          "fetchedAt": "2026-12-04T01:46:42.749Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q18719979",
+            "country": "https://www.wikidata.org/wiki/Q18719979",
+            "countryBasis": "citizenship"
+          },
+          "id": 830004,
+          "name": "Jhonier Viveros"
         }
       },
       "team": {
@@ -9289,6 +9573,21 @@
             "ar": "أ. كانو",
             "ru": "А. Кано"
           }
+        },
+        "profile": {
+          "birthDate": "2001-06-08",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q104847759",
+          "fetchedAt": "2026-12-04T01:48:07.439Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q104847759",
+            "country": "https://www.wikidata.org/wiki/Q104847759",
+            "countryBasis": "citizenship"
+          },
+          "id": 1018512,
+          "name": "Agustín Cano"
         }
       },
       "team": {
@@ -9536,6 +9835,16 @@
             "ar": "ف. فالنسيا",
             "ru": "Ф. Валенсия"
           }
+        },
+        "profile": {
+          "birthDate": "2001-08-16",
+          "sourceUrl": "https://www.wikidata.org/wiki/Q99383299",
+          "fetchedAt": "2026-12-04T01:49:57.184Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q99383299"
+          },
+          "id": 1900444,
+          "name": "Fredy Valencia"
         }
       },
       "team": {
@@ -9782,6 +10091,21 @@
             "ar": "س. غويرا",
             "ru": "С. Герра"
           }
+        },
+        "profile": {
+          "birthDate": "2001-01-08",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q104820685",
+          "fetchedAt": "2026-12-04T01:47:28.322Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q104820685",
+            "country": "https://www.wikidata.org/wiki/Q104820685",
+            "countryBasis": "citizenship"
+          },
+          "id": 931709,
+          "name": "Sebastián Guerra"
         }
       },
       "team": {
@@ -10151,6 +10475,22 @@
             "ar": "م. مانوتاس",
             "ru": "М. Манотас"
           }
+        },
+        "profile": {
+          "birthDate": "1995-07-15",
+          "heightCm": 178,
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q16847062",
+          "fetchedAt": "2026-12-04T01:46:29.699Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q16847062",
+            "heightCm": "https://www.wikidata.org/wiki/Q16847062",
+            "country": "https://www.wikidata.org/wiki/Q16847062"
+          },
+          "id": 797479,
+          "name": "Mauro Manotas"
         }
       },
       "team": {
@@ -12118,6 +12458,21 @@
             "ar": "خ. مورا",
             "ru": "Х. Мора"
           }
+        },
+        "profile": {
+          "birthDate": "1997-06-12",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q57526884",
+          "fetchedAt": "2026-12-04T01:48:37.222Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q57526884",
+            "country": "https://www.wikidata.org/wiki/Q57526884",
+            "countryBasis": "citizenship"
+          },
+          "id": 1125100,
+          "name": "Jaime Mora"
         }
       },
       "team": {
@@ -15558,6 +15913,21 @@
             "ar": "خ. بينيدا",
             "ru": "Х. Пинеда"
           }
+        },
+        "profile": {
+          "birthDate": "1997-09-17",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q99736209",
+          "fetchedAt": "2026-12-04T01:47:28.322Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q99736209",
+            "country": "https://www.wikidata.org/wiki/Q99736209",
+            "countryBasis": "citizenship"
+          },
+          "id": 935690,
+          "name": "Jaen Pineda"
         }
       },
       "team": {
@@ -15804,6 +16174,21 @@
             "ar": "ه. سواريز",
             "ru": "Х. Суарес"
           }
+        },
+        "profile": {
+          "birthDate": "1994-06-28",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q27068093",
+          "fetchedAt": "2026-12-04T01:46:56.375Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q27068093",
+            "country": "https://www.wikidata.org/wiki/Q27068093",
+            "countryBasis": "citizenship"
+          },
+          "id": 869991,
+          "name": "Harlin Suárez"
         }
       },
       "team": {
@@ -16542,6 +16927,21 @@
             "ar": "ف. موسكيرا",
             "ru": "Ф. Москера"
           }
+        },
+        "profile": {
+          "birthDate": "1995-03-03",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q66116486",
+          "fetchedAt": "2026-12-04T01:46:56.375Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q66116486",
+            "country": "https://www.wikidata.org/wiki/Q66116486",
+            "countryBasis": "citizenship"
+          },
+          "id": 870084,
+          "name": "Fabián Mosquera"
         }
       },
       "team": {
@@ -17034,6 +17434,16 @@
             "ar": "ج. لوبيرا",
             "ru": "Х. Лопера"
           }
+        },
+        "profile": {
+          "birthDate": "2001-05-22",
+          "sourceUrl": "https://www.wikidata.org/wiki/Q112627212",
+          "fetchedAt": "2026-12-04T01:49:23.411Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q112627212"
+          },
+          "id": 1478311,
+          "name": "Jhon Lopera"
         }
       },
       "team": {
@@ -17894,6 +18304,23 @@
             "ar": "ك. ألاديسانمي",
             "ru": "К. Аладесанми"
           }
+        },
+        "profile": {
+          "birthDate": "1998-11-12",
+          "heightCm": 185,
+          "country": {
+            "alpha2": "SE"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q42058254",
+          "fetchedAt": "2026-12-04T01:47:01.178Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q42058254",
+            "heightCm": "https://www.wikidata.org/wiki/Q42058254",
+            "country": "https://www.wikidata.org/wiki/Q42058254",
+            "countryBasis": "citizenship"
+          },
+          "id": 877343,
+          "name": "Kevin Aladesanmi"
         }
       },
       "team": {
@@ -18262,6 +18689,16 @@
             "ar": "ر. لورا",
             "ru": "Р. Лора"
           }
+        },
+        "profile": {
+          "birthDate": "1997-07-12",
+          "sourceUrl": "https://www.wikidata.org/wiki/Q123943174",
+          "fetchedAt": "2026-12-04T01:47:41.392Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q123943174"
+          },
+          "id": 974048,
+          "name": "Ronaldo Lora"
         }
       },
       "team": {
@@ -19603,6 +20040,21 @@
             "ar": "أ. ميلينديز",
             "ru": "А. Мелендес"
           }
+        },
+        "profile": {
+          "birthDate": "1997-01-28",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q109849940",
+          "fetchedAt": "2026-12-04T01:47:24.198Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q109849940",
+            "country": "https://www.wikidata.org/wiki/Q109849940",
+            "countryBasis": "citizenship"
+          },
+          "id": 924906,
+          "name": "Álvaro Meléndez"
         }
       },
       "team": {
@@ -20214,6 +20666,21 @@
             "ar": "أ. ألفونسو",
             "ru": "А. Чиприан"
           }
+        },
+        "profile": {
+          "birthDate": "2005-02-01",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q129254458",
+          "fetchedAt": "2026-12-04T01:48:54.066Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q129254458",
+            "country": "https://www.wikidata.org/wiki/Q129254458",
+            "countryBasis": "citizenship"
+          },
+          "id": 1174174,
+          "name": "Andrés Felipe Alfonso Ciprian"
         }
       },
       "team": {
@@ -25731,6 +26198,23 @@
             "ar": "خ. بالاسيوس",
             "ru": "Х. Палациос"
           }
+        },
+        "profile": {
+          "birthDate": "2003-08-07",
+          "heightCm": 180,
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q116284401",
+          "fetchedAt": "2026-12-04T01:48:33.039Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q116284401",
+            "heightCm": "https://www.wikidata.org/wiki/Q116284401",
+            "country": "https://www.wikidata.org/wiki/Q116284401",
+            "countryBasis": "citizenship"
+          },
+          "id": 1113527,
+          "name": "Julián Palacios"
         }
       },
       "team": {
@@ -26596,6 +27080,22 @@
             "hi": "ए. टेल्लो",
             "ru": "А. Тельо"
           }
+        },
+        "profile": {
+          "birthDate": "1996-09-06",
+          "heightCm": 180,
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q16845379",
+          "fetchedAt": "2026-12-04T01:46:29.699Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q16845379",
+            "heightCm": "https://www.wikidata.org/wiki/Q16845379",
+            "country": "https://www.wikidata.org/wiki/Q16845379"
+          },
+          "id": 796507,
+          "name": "Andrés Tello"
         }
       },
       "team": {
@@ -27323,6 +27823,21 @@
             "ar": "ل. رينتيريا",
             "ru": "Л. Рентерия"
           }
+        },
+        "profile": {
+          "birthDate": "2005-11-27",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q132135022",
+          "fetchedAt": "2026-12-04T01:49:23.411Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q132135022",
+            "country": "https://www.wikidata.org/wiki/Q132135022",
+            "countryBasis": "citizenship"
+          },
+          "id": 1475280,
+          "name": "Luis Renteria"
         }
       },
       "team": {
@@ -29171,6 +29686,21 @@
             "ar": "خ. رودريغيز",
             "ru": "Х. Родригес"
           }
+        },
+        "profile": {
+          "birthDate": "1992-09-24",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q16584541",
+          "fetchedAt": "2026-12-04T01:46:38.869Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q16584541",
+            "country": "https://www.wikidata.org/wiki/Q16584541",
+            "countryBasis": "citizenship"
+          },
+          "id": 818908,
+          "name": "Juan Rodríguez"
         }
       },
       "team": {
@@ -29663,6 +30193,21 @@
             "ar": "د. أغاروال",
             "ru": "Х. Диас"
           }
+        },
+        "profile": {
+          "birthDate": "2004-05-14",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q108788123",
+          "fetchedAt": "2026-12-04T01:48:54.066Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q108788123",
+            "country": "https://www.wikidata.org/wiki/Q108788123",
+            "countryBasis": "sporting national association"
+          },
+          "id": 1174856,
+          "name": "Jesús Díaz"
         }
       },
       "team": {
@@ -30526,6 +31071,21 @@
             "ar": "ر. ديلفالي",
             "ru": "Р. Дельвалье"
           }
+        },
+        "profile": {
+          "birthDate": "2001-05-17",
+          "country": {
+            "alpha2": "PY"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q99915569",
+          "fetchedAt": "2026-12-04T01:48:03.220Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q99915569",
+            "country": "https://www.wikidata.org/wiki/Q99915569",
+            "countryBasis": "sporting national association"
+          },
+          "id": 1011076,
+          "name": "Rodrigo Delvalle"
         }
       },
       "team": {
@@ -30893,6 +31453,21 @@
             "ar": "ر. روزاليس",
             "ru": "Р. Росалес"
           }
+        },
+        "profile": {
+          "birthDate": "2001-01-31",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q107586289",
+          "fetchedAt": "2026-12-04T01:48:33.039Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q107586289",
+            "country": "https://www.wikidata.org/wiki/Q107586289",
+            "countryBasis": "sporting national association"
+          },
+          "id": 1116341,
+          "name": "Ricardo Rosales"
         }
       },
       "team": {
@@ -33342,6 +33917,22 @@
             "ar": "ي. روداليغا",
             "ru": "Е. Родалега"
           }
+        },
+        "profile": {
+          "birthDate": "2000-11-23",
+          "heightCm": 178,
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q124480463",
+          "fetchedAt": "2026-12-04T01:48:07.439Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q124480463",
+            "heightCm": "https://www.wikidata.org/wiki/Q124480463",
+            "country": "https://www.wikidata.org/wiki/Q124480463"
+          },
+          "id": 1017363,
+          "name": "Yeferson Rodallega"
         }
       },
       "team": {
@@ -33944,6 +34535,21 @@
             "ar": "م. غوميز",
             "ru": "М. Гомес"
           }
+        },
+        "profile": {
+          "birthDate": "1997-04-04",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q26838152",
+          "fetchedAt": "2026-12-04T01:46:38.869Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q26838152",
+            "country": "https://www.wikidata.org/wiki/Q26838152",
+            "countryBasis": "citizenship"
+          },
+          "id": 819145,
+          "name": "Michael Gómez"
         }
       },
       "team": {
@@ -36155,6 +36761,32 @@
             "ar": "و. بوستامان",
             "ru": "У. Бустамане"
           }
+        },
+        "profile": {
+          "name": "Wilmer  Bustamante",
+          "shortName": "W. Bustamane",
+          "position": "D",
+          "positionsDetailed": [
+            "DL"
+          ],
+          "heightCm": 181,
+          "birthDate": "2003-01-27",
+          "preferredFoot": "Left",
+          "country": {
+            "alpha2": "CO",
+            "alpha3": "COL",
+            "name": "Colombia",
+            "slug": "colombia"
+          },
+          "currentTeam": {
+            "id": 386310,
+            "name": "Deportivo Rayo Zuliano"
+          },
+          "shirtNumber": 55,
+          "contractUntil": "2026-12-31",
+          "sourceUrl": "https://www.sofascore.com/api/v1/player/2199539",
+          "fetchedAt": "2026-11-28T17:37:04.506Z",
+          "id": 2199539
         }
       },
       "team": {
@@ -37013,6 +37645,21 @@
             "ar": "أ. مورا",
             "ru": "А. Мора"
           }
+        },
+        "profile": {
+          "birthDate": "2008-03-11",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q136743179",
+          "fetchedAt": "2026-12-04T01:50:08.922Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q136743179",
+            "country": "https://www.wikidata.org/wiki/Q136743179",
+            "countryBasis": "citizenship"
+          },
+          "id": 2039297,
+          "name": "Ángel Mora"
         }
       },
       "team": {
@@ -37258,6 +37905,23 @@
             "ar": "ه. رينا",
             "ru": "Х. Рейна"
           }
+        },
+        "profile": {
+          "birthDate": "1990-07-18",
+          "heightCm": 177,
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q250116",
+          "fetchedAt": "2026-12-04T01:46:07.030Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q250116",
+            "heightCm": "https://www.wikidata.org/wiki/Q250116",
+            "country": "https://www.wikidata.org/wiki/Q250116",
+            "countryBasis": "citizenship"
+          },
+          "id": 312306,
+          "name": "Harold Reina"
         }
       },
       "team": {
@@ -37503,6 +38167,21 @@
             "ar": "د. كوردوبا",
             "ru": "Д. Кордоба"
           }
+        },
+        "profile": {
+          "birthDate": "1995-08-19",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q23642308",
+          "fetchedAt": "2026-12-04T01:47:32.680Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q23642308",
+            "country": "https://www.wikidata.org/wiki/Q23642308",
+            "countryBasis": "citizenship"
+          },
+          "id": 947335,
+          "name": "Didier Jair Pino Cordoba"
         }
       },
       "team": {
@@ -37626,6 +38305,37 @@
             "ar": "خ. هيرنانديز",
             "ru": "Х. Эрнандес"
           }
+        },
+        "profile": {
+          "name": "Jesus Hernandez",
+          "shortName": "J. Hernández",
+          "position": "F",
+          "positionsDetailed": [
+            "ST"
+          ],
+          "heightCm": 175,
+          "birthDate": "1993-01-06",
+          "preferredFoot": "Right",
+          "country": {
+            "alpha2": "VE",
+            "alpha3": "VEN",
+            "name": "Venezuela",
+            "slug": "venezuela"
+          },
+          "currentTeam": {
+            "id": 7745,
+            "name": "Estudiantes de Mérida"
+          },
+          "shirtNumber": 9,
+          "contractUntil": "2027-12-31",
+          "marketValue": {
+            "value": 140000,
+            "currency": "EUR"
+          },
+          "sourceUrl": "https://www.sofascore.com/api/v1/player/825699",
+          "fetchedAt": "2026-11-28T17:37:22.346Z",
+          "photoUrl": "https://img.sofascore.com/api/v1/player/825699/image",
+          "id": 825699
         }
       },
       "team": {
@@ -41048,6 +41758,16 @@
             "ar": "ر. إسبانيا",
             "ru": "Р. Испания"
           }
+        },
+        "profile": {
+          "birthDate": "2004-01-11",
+          "sourceUrl": "https://www.wikidata.org/wiki/Q120637998",
+          "fetchedAt": "2026-12-04T01:49:07.328Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q120637998"
+          },
+          "id": 1388634,
+          "name": "Rubio España"
         }
       },
       "team": {
@@ -42748,6 +43468,32 @@
             "ar": "خ. كلافيخو",
             "ru": "Х. Клавихо"
           }
+        },
+        "profile": {
+          "name": "Jorge Mendoza",
+          "shortName": "J. Mendoza",
+          "position": "F",
+          "positionsDetailed": [
+            "ST"
+          ],
+          "birthDate": "1988-06-22",
+          "country": {
+            "alpha2": "EC",
+            "alpha3": "ECU",
+            "name": "Ecuador",
+            "slug": "ecuador"
+          },
+          "currentTeam": {
+            "id": 241802,
+            "name": "No team"
+          },
+          "marketValue": {
+            "value": 27000,
+            "currency": "EUR"
+          },
+          "sourceUrl": "https://www.sofascore.com/api/v1/player/2076125",
+          "fetchedAt": "2026-11-28T17:07:03.313Z",
+          "id": 2076125
         }
       },
       "team": {
@@ -45204,6 +45950,35 @@
             "ar": "ر. مارين",
             "ru": "Р. Марин"
           }
+        },
+        "profile": {
+          "name": "Rodrigo Marin",
+          "shortName": "R. Marín",
+          "position": "D",
+          "positionsDetailed": [
+            "ML"
+          ],
+          "heightCm": 178,
+          "birthDate": "2001-02-20",
+          "preferredFoot": "Left",
+          "country": {
+            "alpha2": "UY",
+            "alpha3": "URY",
+            "name": "Uruguay",
+            "slug": "uruguay"
+          },
+          "currentTeam": {
+            "id": 383303,
+            "name": "Uruguay Montevideo FC"
+          },
+          "marketValue": {
+            "value": 105000,
+            "currency": "EUR"
+          },
+          "sourceUrl": "https://www.sofascore.com/api/v1/player/1385904",
+          "fetchedAt": "2026-11-28T17:41:30.822Z",
+          "photoUrl": "https://img.sofascore.com/api/v1/player/1385904/image",
+          "id": 1385904
         }
       },
       "team": {
@@ -46679,6 +47454,21 @@
             "ar": "س. هيرنانديز",
             "ru": "С. Эрнандес"
           }
+        },
+        "profile": {
+          "heightCm": 178,
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q3476922",
+          "fetchedAt": "2026-12-04T01:45:44.854Z",
+          "dataSources": {
+            "heightCm": "https://www.wikidata.org/wiki/Q3476922",
+            "country": "https://www.wikidata.org/wiki/Q3476922",
+            "countryBasis": "citizenship"
+          },
+          "id": 107237,
+          "name": "Sebastián Hernández"
         }
       },
       "team": {
@@ -48023,6 +48813,23 @@
             "ar": "ر. فانيغاس",
             "ru": "Р. Ванегас"
           }
+        },
+        "profile": {
+          "birthDate": "1993-03-12",
+          "heightCm": 176,
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q6100782",
+          "fetchedAt": "2026-12-04T01:46:13.018Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q6100782",
+            "heightCm": "https://www.wikidata.org/wiki/Q6100782",
+            "country": "https://www.wikidata.org/wiki/Q6100782",
+            "countryBasis": "citizenship"
+          },
+          "id": 355864,
+          "name": "Ray Vanegas"
         }
       },
       "team": {
@@ -50590,6 +51397,22 @@
             "ar": "أ. رودريغيز",
             "ru": "А. Родригес"
           }
+        },
+        "profile": {
+          "birthDate": "1989-04-04",
+          "heightCm": 181,
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q5676680",
+          "fetchedAt": "2026-12-04T01:46:38.869Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q5676680",
+            "heightCm": "https://www.wikidata.org/wiki/Q5676680",
+            "country": "https://www.wikidata.org/wiki/Q5676680"
+          },
+          "id": 819171,
+          "name": "Ángelo Rodríguez"
         }
       },
       "team": {
@@ -51572,6 +52395,21 @@
             "ar": "إ. أرانغو",
             "ru": "Э. Аранго"
           }
+        },
+        "profile": {
+          "birthDate": "1994-01-18",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q15617789",
+          "fetchedAt": "2026-12-04T01:46:38.869Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q15617789",
+            "country": "https://www.wikidata.org/wiki/Q15617789",
+            "countryBasis": "citizenship"
+          },
+          "id": 819034,
+          "name": "Estefáno Arango"
         }
       },
       "team": {
@@ -51695,6 +52533,21 @@
             "ar": "ك. فلوريس",
             "ru": "К. Флорес"
           }
+        },
+        "profile": {
+          "birthDate": "1994-12-30",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q22082475",
+          "fetchedAt": "2026-12-04T01:46:22.744Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q22082475",
+            "country": "https://www.wikidata.org/wiki/Q22082475",
+            "countryBasis": "citizenship"
+          },
+          "id": 602184,
+          "name": "Cristian Florez"
         }
       },
       "team": {
@@ -52553,6 +53406,22 @@
             "ar": "س. هوفمان",
             "ru": "Ж. Велес"
           }
+        },
+        "profile": {
+          "birthDate": "2003-07-25",
+          "heightCm": 176,
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q116257947",
+          "fetchedAt": "2026-12-04T01:48:54.066Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q116257947",
+            "heightCm": "https://www.wikidata.org/wiki/Q116257947",
+            "country": "https://www.wikidata.org/wiki/Q116257947"
+          },
+          "id": 1174853,
+          "name": "Jhon Velez"
         }
       },
       "team": {
@@ -53659,6 +54528,35 @@
             "ar": "ي. مونتيس",
             "ru": "Й. Монтес"
           }
+        },
+        "profile": {
+          "name": "Johan Montes",
+          "shortName": "J. Montes",
+          "position": "F",
+          "positionsDetailed": [
+            "ST"
+          ],
+          "heightCm": 187,
+          "birthDate": "1997-02-21",
+          "preferredFoot": "Right",
+          "country": {
+            "alpha2": "CO",
+            "alpha3": "COL",
+            "name": "Colombia",
+            "slug": "colombia"
+          },
+          "currentTeam": {
+            "id": 241802,
+            "name": "No team"
+          },
+          "marketValue": {
+            "value": 155000,
+            "currency": "EUR"
+          },
+          "sourceUrl": "https://www.sofascore.com/api/v1/player/1394870",
+          "fetchedAt": "2026-11-28T12:06:12.514Z",
+          "photoUrl": "https://img.sofascore.com/api/v1/player/1394870/image",
+          "id": 1394870
         }
       },
       "team": {
@@ -54272,6 +55170,36 @@
             "ar": "س. لوندونيو",
             "ru": "С. Лондоño"
           }
+        },
+        "profile": {
+          "name": "Santiago Londoño",
+          "shortName": "S. Londoño",
+          "position": "F",
+          "positionsDetailed": [
+            "ST"
+          ],
+          "heightCm": 184,
+          "birthDate": "2008-02-29",
+          "preferredFoot": "Right",
+          "country": {
+            "alpha2": "CO",
+            "alpha3": "COL",
+            "name": "Colombia",
+            "slug": "colombia"
+          },
+          "currentTeam": {
+            "id": 36534,
+            "name": "Club León"
+          },
+          "shirtNumber": 21,
+          "marketValue": {
+            "value": 740000,
+            "currency": "EUR"
+          },
+          "sourceUrl": "https://www.sofascore.com/api/v1/player/1508614",
+          "fetchedAt": "2026-11-27T22:33:40.560Z",
+          "photoUrl": "https://img.sofascore.com/api/v1/player/1508614/image",
+          "id": 1508614
         }
       },
       "team": {
@@ -54763,6 +55691,21 @@
             "ar": "خ. ليموس",
             "ru": "Х. Лемус"
           }
+        },
+        "profile": {
+          "birthDate": "1999-01-01",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q111632381",
+          "fetchedAt": "2026-12-04T01:47:49.480Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q111632381",
+            "country": "https://www.wikidata.org/wiki/Q111632381",
+            "countryBasis": "citizenship"
+          },
+          "id": 985107,
+          "name": "Juan Lemus"
         }
       },
       "team": {
@@ -61462,6 +62405,22 @@
             "ar": "خ. كايسيدو",
             "ru": "Х. Кайседо"
           }
+        },
+        "profile": {
+          "birthDate": "1989-07-13",
+          "heightCm": 180,
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q4711827",
+          "fetchedAt": "2026-12-04T01:46:02.327Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q4711827",
+            "heightCm": "https://www.wikidata.org/wiki/Q4711827",
+            "country": "https://www.wikidata.org/wiki/Q4711827"
+          },
+          "id": 311614,
+          "name": "Juan Fernando Caicedo"
         }
       },
       "team": {
@@ -61706,6 +62665,23 @@
             "ar": "ر. بينيتز",
             "ru": "Р. Бенитес"
           }
+        },
+        "profile": {
+          "birthDate": "2005-06-21",
+          "heightCm": 170,
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q132197018",
+          "fetchedAt": "2026-12-04T01:49:19.268Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q132197018",
+            "heightCm": "https://www.wikidata.org/wiki/Q132197018",
+            "country": "https://www.wikidata.org/wiki/Q132197018",
+            "countryBasis": "citizenship"
+          },
+          "id": 1466673,
+          "name": "Royner Benitez"
         }
       },
       "team": {
@@ -72754,6 +73730,23 @@
             "ar": "خ. بالومينو",
             "ru": "Х. Паломино"
           }
+        },
+        "profile": {
+          "birthDate": "1988-08-02",
+          "heightCm": 165,
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q1116419",
+          "fetchedAt": "2026-12-04T01:45:57.488Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q1116419",
+            "heightCm": "https://www.wikidata.org/wiki/Q1116419",
+            "country": "https://www.wikidata.org/wiki/Q1116419",
+            "countryBasis": "citizenship"
+          },
+          "id": 242485,
+          "name": "Jairo Palomino"
         }
       },
       "team": {
@@ -73122,6 +74115,21 @@
             "ar": "ج. لوبيرا",
             "ru": "Д. Лопера"
           }
+        },
+        "profile": {
+          "birthDate": "1987-06-02",
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q17635411",
+          "fetchedAt": "2026-12-04T01:47:41.392Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q17635411",
+            "country": "https://www.wikidata.org/wiki/Q17635411",
+            "countryBasis": "citizenship"
+          },
+          "id": 974457,
+          "name": "Johnathan Lopera"
         }
       },
       "team": {
@@ -75199,6 +76207,23 @@
             "ar": "م. غوميز",
             "ru": "М. Гомес"
           }
+        },
+        "profile": {
+          "birthDate": "1993-12-21",
+          "heightCm": 186,
+          "country": {
+            "alpha2": "CO"
+          },
+          "sourceUrl": "https://www.wikidata.org/wiki/Q28793837",
+          "fetchedAt": "2026-12-04T01:47:01.178Z",
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q28793837",
+            "heightCm": "https://www.wikidata.org/wiki/Q28793837",
+            "country": "https://www.wikidata.org/wiki/Q28793837",
+            "countryBasis": "citizenship"
+          },
+          "id": 876938,
+          "name": "Mauricio Gómez"
         }
       },
       "team": {

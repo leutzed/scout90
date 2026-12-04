@@ -100199,6 +100199,33 @@
             "ar": "ج. سواريز",
             "ru": "Ж. Соарес"
           }
+        },
+        "profile": {
+          "name": "Geovany Soares",
+          "shortName": "G. Soares",
+          "position": "M",
+          "positionsDetailed": [
+            "LW"
+          ],
+          "heightCm": 168,
+          "birthDate": "2000-07-28",
+          "preferredFoot": "Right",
+          "country": {
+            "alpha2": "BR",
+            "alpha3": "BRA",
+            "name": "Brazil",
+            "slug": "brazil"
+          },
+          "currentTeam": {
+            "id": 7314,
+            "name": "Atlético Goianiense"
+          },
+          "shirtNumber": 11,
+          "contractUntil": "2026-11-30",
+          "sourceUrl": "https://www.sofascore.com/api/v1/player/1640631",
+          "fetchedAt": "2026-11-28T12:44:31.012Z",
+          "photoUrl": "https://img.sofascore.com/api/v1/player/1640631/image",
+          "id": 1640631
         }
       },
       "team": {
