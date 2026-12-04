@@ -112,12 +112,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q121697012",
           "fetchedAt": "2026-12-04T01:49:31.120Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q121697012",
             "birthDate": "https://www.wikidata.org/wiki/Q121697012",
             "heightCm": "https://www.wikidata.org/wiki/Q121697012",
             "country": "https://www.wikidata.org/wiki/Q121697012"
           },
           "id": 1495876,
-          "name": "Mamadou Diakhon"
+          "name": "Mamadou Diakhon",
+          "position": "F"
         }
       },
       "team": {
@@ -381,12 +383,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q27663802",
           "fetchedAt": "2026-12-04T01:46:22.744Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q27663802",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q27663802",
             "birthDate": "https://www.wikidata.org/wiki/Q27663802",
             "country": "https://www.wikidata.org/wiki/Q27663802",
             "countryBasis": "sporting national association"
           },
           "id": 785540,
-          "name": "Xavier Lenogue"
+          "name": "Xavier Lenogue",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -520,12 +528,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q19588521",
           "fetchedAt": "2026-12-04T01:45:53.495Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q19588521",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q19588521",
             "birthDate": "https://www.wikidata.org/wiki/Q19588521",
             "heightCm": "https://www.wikidata.org/wiki/Q19588521",
             "country": "https://www.wikidata.org/wiki/Q19588521"
           },
           "id": 157701,
-          "name": "Mathieu Michel"
+          "name": "Mathieu Michel",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -663,12 +677,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q18217231",
           "fetchedAt": "2026-12-04T01:46:17.332Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q18217231",
             "birthDate": "https://www.wikidata.org/wiki/Q18217231",
             "heightCm": "https://www.wikidata.org/wiki/Q18217231",
             "country": "https://www.wikidata.org/wiki/Q18217231"
           },
           "id": 580120,
-          "name": "Jessy Benet"
+          "name": "Jessy Benet",
+          "position": "M"
         }
       },
       "team": {
@@ -951,12 +967,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q23799545",
           "fetchedAt": "2026-12-04T01:46:29.699Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q23799545",
             "birthDate": "https://www.wikidata.org/wiki/Q23799545",
             "heightCm": "https://www.wikidata.org/wiki/Q23799545",
             "country": "https://www.wikidata.org/wiki/Q23799545"
           },
           "id": 791048,
-          "name": "Julien Laporte"
+          "name": "Julien Laporte",
+          "position": "D"
         }
       },
       "team": {
@@ -1094,12 +1112,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q56043334",
           "fetchedAt": "2026-12-04T01:46:42.749Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q56043334",
             "birthDate": "https://www.wikidata.org/wiki/Q56043334",
             "heightCm": "https://www.wikidata.org/wiki/Q56043334",
             "country": "https://www.wikidata.org/wiki/Q56043334"
           },
           "id": 829643,
-          "name": "Teddy Teuma"
+          "name": "Teddy Teuma",
+          "position": "M"
         }
       },
       "team": {
@@ -1239,12 +1259,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q957465",
           "fetchedAt": "2026-12-04T01:45:44.854Z",
           "dataSources": {
+            "preferredFoot": "https://www.wikidata.org/wiki/Q957465",
             "birthDate": "https://www.wikidata.org/wiki/Q957465",
             "heightCm": "https://www.wikidata.org/wiki/Q957465",
             "country": "https://www.wikidata.org/wiki/Q957465"
           },
           "id": 106496,
-          "name": "Nicolas Pallois"
+          "name": "Nicolas Pallois",
+          "preferredFoot": "Left"
         }
       },
       "team": {
@@ -1661,12 +1683,16 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q16233406",
           "fetchedAt": "2026-12-04T01:46:02.327Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q16233406",
+            "preferredFoot": "https://www.wikidata.org/wiki/Q16233406",
             "birthDate": "https://www.wikidata.org/wiki/Q16233406",
             "heightCm": "https://www.wikidata.org/wiki/Q16233406",
             "country": "https://www.wikidata.org/wiki/Q16233406"
           },
           "id": 305338,
-          "name": "Adrien Monfray"
+          "name": "Adrien Monfray",
+          "position": "D",
+          "preferredFoot": "Right"
         }
       },
       "team": {
@@ -1800,12 +1826,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q113651023",
           "fetchedAt": "2026-12-04T01:49:11.441Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q113651023",
             "birthDate": "https://www.wikidata.org/wiki/Q113651023",
             "heightCm": "https://www.wikidata.org/wiki/Q113651023",
             "country": "https://www.wikidata.org/wiki/Q113651023"
           },
           "id": 1410231,
-          "name": "Pathé Mboup"
+          "name": "Pathé Mboup",
+          "position": "M"
         }
       },
       "team": {
@@ -1944,12 +1972,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q41787061",
           "fetchedAt": "2026-12-04T01:47:10.834Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q41787061",
             "birthDate": "https://www.wikidata.org/wiki/Q41787061",
             "heightCm": "https://www.wikidata.org/wiki/Q41787061",
             "country": "https://www.wikidata.org/wiki/Q41787061"
           },
           "id": 895306,
-          "name": "Lucas Buades"
+          "name": "Lucas Buades",
+          "position": "M"
         }
       },
       "team": {
@@ -2208,12 +2238,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q3101093",
           "fetchedAt": "2026-12-04T01:45:44.854Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q3101093",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q3101093",
             "birthDate": "https://www.wikidata.org/wiki/Q3101093",
             "heightCm": "https://www.wikidata.org/wiki/Q3101093",
             "country": "https://www.wikidata.org/wiki/Q3101093"
           },
           "id": 74008,
-          "name": "Geoffrey Lembet"
+          "name": "Geoffrey Lembet",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -2344,12 +2380,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q108638951",
           "fetchedAt": "2026-12-04T01:48:37.222Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q108638951",
             "birthDate": "https://www.wikidata.org/wiki/Q108638951",
             "country": "https://www.wikidata.org/wiki/Q108638951",
             "countryBasis": "sporting national association"
           },
           "id": 1129045,
-          "name": "Antoine Mille"
+          "name": "Antoine Mille",
+          "position": "M"
         }
       },
       "team": {
@@ -2486,12 +2524,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q66972720",
           "fetchedAt": "2026-12-04T01:47:28.322Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q66972720",
             "heightCm": "https://www.wikidata.org/wiki/Q66972720",
             "country": "https://www.wikidata.org/wiki/Q66972720",
             "countryBasis": "sporting national association"
           },
           "id": 938270,
-          "name": "Abdoul Kader Bamba"
+          "name": "Abdoul Kader Bamba",
+          "position": "M"
         }
       },
       "team": {
@@ -2753,12 +2793,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q3559838",
           "fetchedAt": "2026-12-04T01:45:44.854Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q3559838",
             "birthDate": "https://www.wikidata.org/wiki/Q3559838",
             "heightCm": "https://www.wikidata.org/wiki/Q3559838",
             "country": "https://www.wikidata.org/wiki/Q3559838"
           },
           "id": 74071,
-          "name": "Vincent Sasso"
+          "name": "Vincent Sasso",
+          "position": "D"
         }
       },
       "team": {
@@ -2895,12 +2937,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q55102261",
           "fetchedAt": "2026-12-04T01:47:19.986Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q55102261",
             "birthDate": "https://www.wikidata.org/wiki/Q55102261",
             "heightCm": "https://www.wikidata.org/wiki/Q55102261",
             "country": "https://www.wikidata.org/wiki/Q55102261"
           },
           "id": 921369,
-          "name": "Zuriko Davitashvili"
+          "name": "Zuriko Davitashvili",
+          "position": "M"
         }
       },
       "team": {
@@ -3038,12 +3082,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q45819496",
           "fetchedAt": "2026-12-04T01:47:15.779Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q45819496",
             "birthDate": "https://www.wikidata.org/wiki/Q45819496",
             "heightCm": "https://www.wikidata.org/wiki/Q45819496",
             "country": "https://www.wikidata.org/wiki/Q45819496"
           },
           "id": 905352,
-          "name": "Keito Nakamura"
+          "name": "Keito Nakamura",
+          "position": "F"
         }
       },
       "team": {
@@ -3464,12 +3510,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q72044205",
           "fetchedAt": "2026-12-04T01:47:53.402Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q72044205",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q72044205",
             "birthDate": "https://www.wikidata.org/wiki/Q72044205",
             "heightCm": "https://www.wikidata.org/wiki/Q72044205",
             "country": "https://www.wikidata.org/wiki/Q72044205"
           },
           "id": 988841,
-          "name": "Simon Ngapandouetnbu"
+          "name": "Simon Ngapandouetnbu",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -3743,12 +3795,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q66363118",
           "fetchedAt": "2026-12-04T01:46:17.332Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q66363118",
             "birthDate": "https://www.wikidata.org/wiki/Q66363118",
             "country": "https://www.wikidata.org/wiki/Q66363118",
             "countryBasis": "sporting national association"
           },
           "id": 580112,
-          "name": "Pierre Lemonnier"
+          "name": "Pierre Lemonnier",
+          "position": "D"
         }
       },
       "team": {
@@ -3885,12 +3939,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5461039",
           "fetchedAt": "2026-12-04T01:45:57.488Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5461039",
             "birthDate": "https://www.wikidata.org/wiki/Q5461039",
             "heightCm": "https://www.wikidata.org/wiki/Q5461039",
             "country": "https://www.wikidata.org/wiki/Q5461039"
           },
           "id": 234142,
-          "name": "Florian Tardieu"
+          "name": "Florian Tardieu",
+          "position": "M"
         }
       },
       "team": {
@@ -4146,12 +4202,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q59656481",
           "fetchedAt": "2026-12-04T01:47:37.568Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q59656481",
             "heightCm": "https://www.wikidata.org/wiki/Q59656481",
             "country": "https://www.wikidata.org/wiki/Q59656481",
             "countryBasis": "sporting national association"
           },
           "id": 965242,
-          "name": "Giovanni Haag"
+          "name": "Giovanni Haag",
+          "position": "M"
         }
       },
       "team": {
@@ -4284,12 +4342,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q26035058",
           "fetchedAt": "2026-12-04T01:46:42.749Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q26035058",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q26035058",
             "birthDate": "https://www.wikidata.org/wiki/Q26035058",
             "heightCm": "https://www.wikidata.org/wiki/Q26035058",
             "country": "https://www.wikidata.org/wiki/Q26035058"
           },
           "id": 826568,
-          "name": "Quentin Braat"
+          "name": "Quentin Braat",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -4566,12 +4630,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q97597286",
           "fetchedAt": "2026-12-04T01:48:12.165Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q97597286",
             "birthDate": "https://www.wikidata.org/wiki/Q97597286",
             "heightCm": "https://www.wikidata.org/wiki/Q97597286",
             "country": "https://www.wikidata.org/wiki/Q97597286"
           },
           "id": 1047364,
-          "name": "Ismaël Boura"
+          "name": "Ismaël Boura",
+          "position": "D"
         }
       },
       "team": {
@@ -4946,11 +5012,13 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q32091",
           "fetchedAt": "2026-12-04T01:45:40.155Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q32091",
             "birthDate": "https://www.wikidata.org/wiki/Q32091",
             "heightCm": "https://www.wikidata.org/wiki/Q32091"
           },
           "id": 26895,
-          "name": "Henri Saivet"
+          "name": "Henri Saivet",
+          "position": "F"
         }
       },
       "team": {
@@ -5227,12 +5295,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q38460244",
           "fetchedAt": "2026-12-04T01:46:42.749Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q38460244",
             "birthDate": "https://www.wikidata.org/wiki/Q38460244",
             "heightCm": "https://www.wikidata.org/wiki/Q38460244",
             "country": "https://www.wikidata.org/wiki/Q38460244"
           },
           "id": 829533,
-          "name": "Opa Sangante"
+          "name": "Opa Sangante",
+          "position": "M"
         }
       },
       "team": {
@@ -5365,12 +5435,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q113516868",
           "fetchedAt": "2026-12-04T01:46:56.375Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q113516868",
             "birthDate": "https://www.wikidata.org/wiki/Q113516868",
             "heightCm": "https://www.wikidata.org/wiki/Q113516868",
             "country": "https://www.wikidata.org/wiki/Q113516868"
           },
           "id": 867251,
-          "name": "Theo Leoni"
+          "name": "Theo Leoni",
+          "position": "M"
         }
       },
       "team": {
@@ -5505,12 +5577,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q118877333",
           "fetchedAt": "2026-12-04T01:49:15.514Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q118877333",
             "birthDate": "https://www.wikidata.org/wiki/Q118877333",
             "country": "https://www.wikidata.org/wiki/Q118877333",
             "countryBasis": "sporting national association"
           },
           "id": 1426219,
-          "name": "Yvann Titi"
+          "name": "Yvann Titi",
+          "position": "D"
         }
       },
       "team": {
@@ -5644,12 +5718,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q126436400",
           "fetchedAt": "2026-12-04T01:49:46.259Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q126436400",
             "birthDate": "https://www.wikidata.org/wiki/Q126436400",
             "heightCm": "https://www.wikidata.org/wiki/Q126436400",
             "country": "https://www.wikidata.org/wiki/Q126436400"
           },
           "id": 1638338,
-          "name": "Gessime Yassine"
+          "name": "Gessime Yassine",
+          "position": "M"
         }
       },
       "team": {
@@ -5786,12 +5862,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q3274491",
           "fetchedAt": "2026-12-04T01:45:53.495Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q3274491",
             "birthDate": "https://www.wikidata.org/wiki/Q3274491",
             "heightCm": "https://www.wikidata.org/wiki/Q3274491",
             "country": "https://www.wikidata.org/wiki/Q3274491"
           },
           "id": 156682,
-          "name": "Teji Savanier"
+          "name": "Teji Savanier",
+          "position": "F"
         }
       },
       "team": {
@@ -6302,12 +6380,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q60050116",
           "fetchedAt": "2026-12-04T01:47:32.680Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q60050116",
             "birthDate": "https://www.wikidata.org/wiki/Q60050116",
             "heightCm": "https://www.wikidata.org/wiki/Q60050116",
             "country": "https://www.wikidata.org/wiki/Q60050116"
           },
           "id": 940993,
-          "name": "Clément Vidal"
+          "name": "Clément Vidal",
+          "position": "D"
         }
       },
       "team": {
@@ -6585,12 +6665,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q111154845",
           "fetchedAt": "2026-12-04T01:47:57.323Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q111154845",
             "birthDate": "https://www.wikidata.org/wiki/Q111154845",
             "heightCm": "https://www.wikidata.org/wiki/Q111154845",
             "country": "https://www.wikidata.org/wiki/Q111154845"
           },
           "id": 996974,
-          "name": "Enzo Bardeli"
+          "name": "Enzo Bardeli",
+          "position": "M"
         }
       },
       "team": {
@@ -7011,12 +7093,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q60736936",
           "fetchedAt": "2026-12-04T01:46:42.749Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q60736936",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q60736936",
             "birthDate": "https://www.wikidata.org/wiki/Q60736936",
             "heightCm": "https://www.wikidata.org/wiki/Q60736936",
             "country": "https://www.wikidata.org/wiki/Q60736936"
           },
           "id": 826216,
-          "name": "Gaetan Poussin"
+          "name": "Gaetan Poussin",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -7296,12 +7384,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q30014707",
           "fetchedAt": "2026-12-04T01:46:56.375Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q30014707",
             "birthDate": "https://www.wikidata.org/wiki/Q30014707",
             "heightCm": "https://www.wikidata.org/wiki/Q30014707",
             "country": "https://www.wikidata.org/wiki/Q30014707"
           },
           "id": 865847,
-          "name": "Mickaël Nadé"
+          "name": "Mickaël Nadé",
+          "position": "D"
         }
       },
       "team": {
@@ -7578,12 +7668,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q20666609",
           "fetchedAt": "2026-12-04T01:46:34.675Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q20666609",
             "birthDate": "https://www.wikidata.org/wiki/Q20666609",
             "country": "https://www.wikidata.org/wiki/Q20666609",
             "countryBasis": "sporting national association"
           },
           "id": 802134,
-          "name": "Alec Georgen"
+          "name": "Alec Georgen",
+          "position": "D"
         }
       },
       "team": {
@@ -7720,12 +7812,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q58303212",
           "fetchedAt": "2026-12-04T01:47:37.568Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q58303212",
             "birthDate": "https://www.wikidata.org/wiki/Q58303212",
             "heightCm": "https://www.wikidata.org/wiki/Q58303212",
             "country": "https://www.wikidata.org/wiki/Q58303212"
           },
           "id": 960079,
-          "name": "Kalidou Sidibé"
+          "name": "Kalidou Sidibé",
+          "position": "M"
         }
       },
       "team": {
@@ -7861,12 +7955,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q110832613",
           "fetchedAt": "2026-12-04T01:47:15.779Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q110832613",
             "birthDate": "https://www.wikidata.org/wiki/Q110832613",
             "heightCm": "https://www.wikidata.org/wiki/Q110832613",
             "country": "https://www.wikidata.org/wiki/Q110832613"
           },
           "id": 905041,
-          "name": "Mahmoud Jaber"
+          "name": "Mahmoud Jaber",
+          "position": "M"
         }
       },
       "team": {
@@ -7999,12 +8095,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q66730338",
           "fetchedAt": "2026-12-04T01:47:49.480Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q66730338",
             "birthDate": "https://www.wikidata.org/wiki/Q66730338",
             "country": "https://www.wikidata.org/wiki/Q66730338",
             "countryBasis": "sporting national association"
           },
           "id": 984015,
-          "name": "Stone Muzalimoja Mambo"
+          "name": "Stone Muzalimoja Mambo",
+          "position": "M"
         }
       },
       "team": {
@@ -8144,12 +8242,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q28803295",
           "fetchedAt": "2026-12-04T01:46:22.744Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q28803295",
             "birthDate": "https://www.wikidata.org/wiki/Q28803295",
             "heightCm": "https://www.wikidata.org/wiki/Q28803295",
             "country": "https://www.wikidata.org/wiki/Q28803295"
           },
           "id": 605552,
-          "name": "Irvin Cardona"
+          "name": "Irvin Cardona",
+          "position": "F"
         }
       },
       "team": {
@@ -8668,12 +8768,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q113123787",
           "fetchedAt": "2026-12-04T01:48:03.220Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q113123787",
             "birthDate": "https://www.wikidata.org/wiki/Q113123787",
             "heightCm": "https://www.wikidata.org/wiki/Q113123787",
             "country": "https://www.wikidata.org/wiki/Q113123787"
           },
           "id": 1003400,
-          "name": "Mory Gbane"
+          "name": "Mory Gbane",
+          "position": "M"
         }
       },
       "team": {
@@ -8809,12 +8911,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q21294821",
           "fetchedAt": "2026-12-04T01:46:34.675Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q21294821",
             "birthDate": "https://www.wikidata.org/wiki/Q21294821",
             "heightCm": "https://www.wikidata.org/wiki/Q21294821",
             "country": "https://www.wikidata.org/wiki/Q21294821"
           },
           "id": 802139,
-          "name": "Jean Ruiz"
+          "name": "Jean Ruiz",
+          "position": "M"
         }
       },
       "team": {
@@ -8953,12 +9057,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q109947450",
           "fetchedAt": "2026-12-04T01:48:24.964Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q109947450",
             "birthDate": "https://www.wikidata.org/wiki/Q109947450",
             "heightCm": "https://www.wikidata.org/wiki/Q109947450",
             "country": "https://www.wikidata.org/wiki/Q109947450"
           },
           "id": 1102099,
-          "name": "Yadaly Diaby"
+          "name": "Yadaly Diaby",
+          "position": "M"
         }
       },
       "team": {
@@ -9465,12 +9571,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q134543047",
           "fetchedAt": "2026-12-04T01:49:49.900Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q134543047",
             "birthDate": "https://www.wikidata.org/wiki/Q134543047",
             "country": "https://www.wikidata.org/wiki/Q134543047",
             "countryBasis": "sporting national association"
           },
           "id": 1823956,
-          "name": "Mathys Detourbet"
+          "name": "Mathys Detourbet",
+          "position": "F"
         }
       },
       "team": {
@@ -9874,12 +9982,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q99539412",
           "fetchedAt": "2026-12-04T01:48:15.994Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q99539412",
             "birthDate": "https://www.wikidata.org/wiki/Q99539412",
             "heightCm": "https://www.wikidata.org/wiki/Q99539412",
             "country": "https://www.wikidata.org/wiki/Q99539412"
           },
           "id": 1063237,
-          "name": "Saïdou Sow"
+          "name": "Saïdou Sow",
+          "position": "D"
         }
       },
       "team": {
@@ -10425,11 +10535,13 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q66363768",
           "fetchedAt": "2026-12-04T01:47:37.568Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q66363768",
             "birthDate": "https://www.wikidata.org/wiki/Q66363768",
             "heightCm": "https://www.wikidata.org/wiki/Q66363768"
           },
           "id": 963399,
-          "name": "Nathanaël Mbuku"
+          "name": "Nathanaël Mbuku",
+          "position": "F"
         }
       },
       "team": {
@@ -10567,12 +10679,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q106376984",
           "fetchedAt": "2026-12-04T01:48:33.039Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q106376984",
             "birthDate": "https://www.wikidata.org/wiki/Q106376984",
             "heightCm": "https://www.wikidata.org/wiki/Q106376984",
             "country": "https://www.wikidata.org/wiki/Q106376984"
           },
           "id": 1113031,
-          "name": "Moïse Sahi Dion"
+          "name": "Moïse Sahi Dion",
+          "position": "F"
         }
       },
       "team": {
@@ -10851,12 +10965,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q110243714",
           "fetchedAt": "2026-12-04T01:48:50.033Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q110243714",
             "birthDate": "https://www.wikidata.org/wiki/Q110243714",
             "heightCm": "https://www.wikidata.org/wiki/Q110243714",
             "country": "https://www.wikidata.org/wiki/Q110243714"
           },
           "id": 1158529,
-          "name": "Martin Adeline"
+          "name": "Martin Adeline",
+          "position": "M"
         }
       },
       "team": {
@@ -10990,12 +11106,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q7029798",
           "fetchedAt": "2026-12-04T01:45:53.495Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q7029798",
             "birthDate": "https://www.wikidata.org/wiki/Q7029798",
             "heightCm": "https://www.wikidata.org/wiki/Q7029798",
             "country": "https://www.wikidata.org/wiki/Q7029798"
           },
           "id": 181985,
-          "name": "Nicolas Saint-Ruf"
+          "name": "Nicolas Saint-Ruf",
+          "position": "D"
         }
       },
       "team": {
@@ -11392,12 +11510,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q2825328",
           "fetchedAt": "2026-12-04T01:45:44.854Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q2825328",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q2825328",
             "birthDate": "https://www.wikidata.org/wiki/Q2825328",
             "heightCm": "https://www.wikidata.org/wiki/Q2825328",
             "country": "https://www.wikidata.org/wiki/Q2825328"
           },
           "id": 110778,
-          "name": "Adrián Ortolá"
+          "name": "Adrián Ortolá",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -11679,12 +11803,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q19520055",
           "fetchedAt": "2026-12-04T01:46:17.332Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q19520055",
             "birthDate": "https://www.wikidata.org/wiki/Q19520055",
             "heightCm": "https://www.wikidata.org/wiki/Q19520055",
             "country": "https://www.wikidata.org/wiki/Q19520055"
           },
           "id": 585170,
-          "name": "Theo Valls"
+          "name": "Theo Valls",
+          "position": "M"
         }
       },
       "team": {
@@ -11824,12 +11950,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q41764854",
           "fetchedAt": "2026-12-04T01:47:32.680Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q41764854",
             "birthDate": "https://www.wikidata.org/wiki/Q41764854",
             "heightCm": "https://www.wikidata.org/wiki/Q41764854",
             "country": "https://www.wikidata.org/wiki/Q41764854"
           },
           "id": 942839,
-          "name": "Alpha Sissoko"
+          "name": "Alpha Sissoko",
+          "position": "D"
         }
       },
       "team": {
@@ -12118,12 +12246,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q60677579",
           "fetchedAt": "2026-12-04T01:47:37.568Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q60677579",
             "birthDate": "https://www.wikidata.org/wiki/Q60677579",
             "heightCm": "https://www.wikidata.org/wiki/Q60677579",
             "country": "https://www.wikidata.org/wiki/Q60677579"
           },
           "id": 957279,
-          "name": "Mohamed Daramy"
+          "name": "Mohamed Daramy",
+          "position": "F"
         }
       },
       "team": {
@@ -12263,12 +12393,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q60050101",
           "fetchedAt": "2026-12-04T01:46:22.744Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q60050101",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q60050101",
             "birthDate": "https://www.wikidata.org/wiki/Q60050101",
             "heightCm": "https://www.wikidata.org/wiki/Q60050101",
             "country": "https://www.wikidata.org/wiki/Q60050101"
           },
           "id": 788021,
-          "name": "Bobby Allain"
+          "name": "Bobby Allain",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -12406,12 +12542,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q49030166",
           "fetchedAt": "2026-12-04T01:46:29.699Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q49030166",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q49030166",
             "birthDate": "https://www.wikidata.org/wiki/Q49030166",
             "heightCm": "https://www.wikidata.org/wiki/Q49030166",
             "country": "https://www.wikidata.org/wiki/Q49030166"
           },
           "id": 792630,
-          "name": "Nicolas Lemaitre"
+          "name": "Nicolas Lemaitre",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -12549,12 +12691,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q110627169",
           "fetchedAt": "2026-12-04T01:48:03.220Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q110627169",
             "birthDate": "https://www.wikidata.org/wiki/Q110627169",
             "heightCm": "https://www.wikidata.org/wiki/Q110627169",
             "country": "https://www.wikidata.org/wiki/Q110627169"
           },
           "id": 1014651,
-          "name": "Balthazar Pierret"
+          "name": "Balthazar Pierret",
+          "position": "D"
         }
       },
       "team": {
@@ -12687,12 +12831,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q55956301",
           "fetchedAt": "2026-12-04T01:47:19.986Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q55956301",
             "birthDate": "https://www.wikidata.org/wiki/Q55956301",
             "heightCm": "https://www.wikidata.org/wiki/Q55956301",
             "country": "https://www.wikidata.org/wiki/Q55956301"
           },
           "id": 914739,
-          "name": "Steeve Beusnard"
+          "name": "Steeve Beusnard",
+          "position": "F"
         }
       },
       "team": {
@@ -12831,12 +12977,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q18685008",
           "fetchedAt": "2026-12-04T01:46:17.332Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q18685008",
             "birthDate": "https://www.wikidata.org/wiki/Q18685008",
             "heightCm": "https://www.wikidata.org/wiki/Q18685008",
             "country": "https://www.wikidata.org/wiki/Q18685008"
           },
           "id": 558522,
-          "name": "Anthony Briançon"
+          "name": "Anthony Briançon",
+          "position": "M"
         }
       },
       "team": {
@@ -13379,12 +13527,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q41501190",
           "fetchedAt": "2026-12-04T01:46:38.869Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q41501190",
             "birthDate": "https://www.wikidata.org/wiki/Q41501190",
             "heightCm": "https://www.wikidata.org/wiki/Q41501190",
             "country": "https://www.wikidata.org/wiki/Q41501190"
           },
           "id": 821461,
-          "name": "Cyril Mandouki"
+          "name": "Cyril Mandouki",
+          "position": "M"
         }
       },
       "team": {
@@ -13647,12 +13797,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q115664049",
           "fetchedAt": "2026-12-04T01:45:57.488Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q115664049",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q115664049",
             "birthDate": "https://www.wikidata.org/wiki/Q115664049",
             "country": "https://www.wikidata.org/wiki/Q115664049",
             "countryBasis": "sporting national association"
           },
           "id": 207666,
-          "name": "Alexis Sauvage"
+          "name": "Alexis Sauvage",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -15095,12 +15251,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q105244533",
           "fetchedAt": "2026-12-04T01:47:53.402Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q105244533",
             "birthDate": "https://www.wikidata.org/wiki/Q105244533",
             "country": "https://www.wikidata.org/wiki/Q105244533",
             "countryBasis": "sporting national association"
           },
           "id": 991562,
-          "name": "Allan Tchaptchet"
+          "name": "Allan Tchaptchet",
+          "position": "D"
         }
       },
       "team": {
@@ -15508,12 +15666,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q23883581",
           "fetchedAt": "2026-12-04T01:46:34.675Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q23883581",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q23883581",
             "birthDate": "https://www.wikidata.org/wiki/Q23883581",
             "heightCm": "https://www.wikidata.org/wiki/Q23883581",
             "country": "https://www.wikidata.org/wiki/Q23883581"
           },
           "id": 803574,
-          "name": "Théo Guivarch"
+          "name": "Théo Guivarch",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -15653,12 +15817,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q105955387",
           "fetchedAt": "2026-12-04T01:48:37.222Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q105955387",
             "birthDate": "https://www.wikidata.org/wiki/Q105955387",
             "heightCm": "https://www.wikidata.org/wiki/Q105955387",
             "country": "https://www.wikidata.org/wiki/Q105955387"
           },
           "id": 1126521,
-          "name": "Lucas Stassin"
+          "name": "Lucas Stassin",
+          "position": "F"
         }
       },
       "team": {
@@ -15932,12 +16098,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q131200265",
           "fetchedAt": "2026-12-04T01:49:07.328Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q131200265",
             "birthDate": "https://www.wikidata.org/wiki/Q131200265",
             "country": "https://www.wikidata.org/wiki/Q131200265",
             "countryBasis": "sporting national association"
           },
           "id": 1389742,
-          "name": "Harold Voyer"
+          "name": "Harold Voyer",
+          "position": "D"
         }
       },
       "team": {
@@ -16197,12 +16365,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q23884525",
           "fetchedAt": "2026-12-04T01:46:13.018Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q23884525",
             "birthDate": "https://www.wikidata.org/wiki/Q23884525",
             "heightCm": "https://www.wikidata.org/wiki/Q23884525",
             "country": "https://www.wikidata.org/wiki/Q23884525"
           },
           "id": 343955,
-          "name": "Gaëtan Paquiez"
+          "name": "Gaëtan Paquiez",
+          "position": "D"
         }
       },
       "team": {
@@ -16338,12 +16508,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q21294627",
           "fetchedAt": "2026-12-04T01:46:34.675Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q21294627",
             "birthDate": "https://www.wikidata.org/wiki/Q21294627",
             "heightCm": "https://www.wikidata.org/wiki/Q21294627",
             "country": "https://www.wikidata.org/wiki/Q21294627"
           },
           "id": 802147,
-          "name": "Bradley Danger"
+          "name": "Bradley Danger",
+          "position": "D"
         }
       },
       "team": {
@@ -16476,12 +16648,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q24450997",
           "fetchedAt": "2026-12-04T01:46:34.675Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q24450997",
             "birthDate": "https://www.wikidata.org/wiki/Q24450997",
             "heightCm": "https://www.wikidata.org/wiki/Q24450997",
             "country": "https://www.wikidata.org/wiki/Q24450997"
           },
           "id": 805130,
-          "name": "Samuel Yohou"
+          "name": "Samuel Yohou",
+          "position": "D"
         }
       },
       "team": {
@@ -17281,12 +17455,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q2827596",
           "fetchedAt": "2026-12-04T01:45:44.854Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q2827596",
             "birthDate": "https://www.wikidata.org/wiki/Q2827596",
             "heightCm": "https://www.wikidata.org/wiki/Q2827596",
             "country": "https://www.wikidata.org/wiki/Q2827596"
           },
           "id": 51446,
-          "name": "Ahmed Kashi"
+          "name": "Ahmed Kashi",
+          "position": "M"
         }
       },
       "team": {
@@ -17424,12 +17600,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q65029690",
           "fetchedAt": "2026-12-04T01:47:32.680Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q65029690",
             "birthDate": "https://www.wikidata.org/wiki/Q65029690",
             "heightCm": "https://www.wikidata.org/wiki/Q65029690",
             "country": "https://www.wikidata.org/wiki/Q65029690"
           },
           "id": 940918,
-          "name": "Bećir Omeragić"
+          "name": "Bećir Omeragić",
+          "position": "D"
         }
       },
       "team": {
@@ -17710,12 +17888,20 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q2944686",
           "fetchedAt": "2026-12-04T01:45:44.854Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q2944686",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q2944686",
+            "preferredFoot": "https://www.wikidata.org/wiki/Q2944686",
             "birthDate": "https://www.wikidata.org/wiki/Q2944686",
             "heightCm": "https://www.wikidata.org/wiki/Q2944686",
             "country": "https://www.wikidata.org/wiki/Q2944686"
           },
           "id": 51473,
-          "name": "Mamadou Samassa"
+          "name": "Mamadou Samassa",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ],
+          "preferredFoot": "Right"
         }
       },
       "team": {
@@ -17854,12 +18040,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q113469390",
           "fetchedAt": "2026-12-04T01:48:29.090Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q113469390",
             "birthDate": "https://www.wikidata.org/wiki/Q113469390",
             "heightCm": "https://www.wikidata.org/wiki/Q113469390",
             "country": "https://www.wikidata.org/wiki/Q113469390"
           },
           "id": 1103548,
-          "name": "Enzo Tchato Mbiayi"
+          "name": "Enzo Tchato Mbiayi",
+          "position": "D"
         }
       },
       "team": {
@@ -18531,13 +18719,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q47680219",
           "fetchedAt": "2026-12-04T01:46:56.375Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q47680219",
             "birthDate": "https://www.wikidata.org/wiki/Q47680219",
             "heightCm": "https://www.wikidata.org/wiki/Q47680219",
             "country": "https://www.wikidata.org/wiki/Q47680219",
             "countryBasis": "citizenship"
           },
           "id": 860158,
-          "name": "Kay Tejan"
+          "name": "Kay Tejan",
+          "position": "F"
         }
       },
       "team": {
@@ -18791,12 +18981,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q56043510",
           "fetchedAt": "2026-12-04T01:47:28.322Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q56043510",
             "birthDate": "https://www.wikidata.org/wiki/Q56043510",
             "heightCm": "https://www.wikidata.org/wiki/Q56043510",
             "country": "https://www.wikidata.org/wiki/Q56043510"
           },
           "id": 940372,
-          "name": "Dominique Guidi"
+          "name": "Dominique Guidi",
+          "position": "D"
         }
       },
       "team": {
@@ -18932,12 +19124,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q131717489",
           "fetchedAt": "2026-12-04T01:49:27.334Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q131717489",
             "birthDate": "https://www.wikidata.org/wiki/Q131717489",
             "country": "https://www.wikidata.org/wiki/Q131717489",
             "countryBasis": "sporting national association"
           },
           "id": 1489209,
-          "name": "Naoufel El Hannach"
+          "name": "Naoufel El Hannach",
+          "position": "D"
         }
       },
       "team": {
@@ -19214,12 +19408,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q6215077",
           "fetchedAt": "2026-12-04T01:45:57.488Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q6215077",
             "birthDate": "https://www.wikidata.org/wiki/Q6215077",
             "heightCm": "https://www.wikidata.org/wiki/Q6215077",
             "country": "https://www.wikidata.org/wiki/Q6215077"
           },
           "id": 216222,
-          "name": "Johan Gastien"
+          "name": "Johan Gastien",
+          "position": "M"
         }
       },
       "team": {
@@ -19355,12 +19551,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q69691705",
           "fetchedAt": "2026-12-04T01:47:19.986Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q69691705",
             "birthDate": "https://www.wikidata.org/wiki/Q69691705",
             "heightCm": "https://www.wikidata.org/wiki/Q69691705",
             "country": "https://www.wikidata.org/wiki/Q69691705"
           },
           "id": 915451,
-          "name": "Evan’s Jean-Lambert"
+          "name": "Evan’s Jean-Lambert",
+          "position": "D"
         }
       },
       "team": {
@@ -20005,12 +20203,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q41921081",
           "fetchedAt": "2026-12-04T01:47:10.834Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q41921081",
             "birthDate": "https://www.wikidata.org/wiki/Q41921081",
             "heightCm": "https://www.wikidata.org/wiki/Q41921081",
             "country": "https://www.wikidata.org/wiki/Q41921081"
           },
           "id": 889143,
-          "name": "Julien Anziani"
+          "name": "Julien Anziani",
+          "position": "M"
         }
       },
       "team": {
@@ -20551,12 +20751,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q2749342",
           "fetchedAt": "2026-12-04T01:45:40.155Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q2749342",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q2749342",
             "birthDate": "https://www.wikidata.org/wiki/Q2749342",
             "heightCm": "https://www.wikidata.org/wiki/Q2749342",
             "country": "https://www.wikidata.org/wiki/Q2749342"
           },
           "id": 37224,
-          "name": "Johny Placide"
+          "name": "Johny Placide",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -20688,12 +20894,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q74453462",
           "fetchedAt": "2026-12-04T01:47:53.402Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q74453462",
             "birthDate": "https://www.wikidata.org/wiki/Q74453462",
             "country": "https://www.wikidata.org/wiki/Q74453462",
             "countryBasis": "sporting national association"
           },
           "id": 990093,
-          "name": "Thibault Rambaud"
+          "name": "Thibault Rambaud",
+          "position": "F"
         }
       },
       "team": {
@@ -21622,12 +21830,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q20744994",
           "fetchedAt": "2026-12-04T01:46:17.332Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q20744994",
             "birthDate": "https://www.wikidata.org/wiki/Q20744994",
             "heightCm": "https://www.wikidata.org/wiki/Q20744994",
             "country": "https://www.wikidata.org/wiki/Q20744994"
           },
           "id": 579542,
-          "name": "Dylan Louiserre"
+          "name": "Dylan Louiserre",
+          "position": "M"
         }
       },
       "team": {
@@ -22482,12 +22692,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q15850788",
           "fetchedAt": "2026-12-04T01:45:53.495Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q15850788",
             "birthDate": "https://www.wikidata.org/wiki/Q15850788",
             "heightCm": "https://www.wikidata.org/wiki/Q15850788",
             "country": "https://www.wikidata.org/wiki/Q15850788"
           },
           "id": 150865,
-          "name": "Thomas Monconduit"
+          "name": "Thomas Monconduit",
+          "position": "M"
         }
       },
       "team": {
@@ -22744,12 +22956,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q63118755",
           "fetchedAt": "2026-12-04T01:47:19.986Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q63118755",
             "birthDate": "https://www.wikidata.org/wiki/Q63118755",
             "heightCm": "https://www.wikidata.org/wiki/Q63118755",
             "country": "https://www.wikidata.org/wiki/Q63118755"
           },
           "id": 918869,
-          "name": "Paolo Gozzi"
+          "name": "Paolo Gozzi",
+          "position": "D"
         }
       },
       "team": {
@@ -23020,12 +23234,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q20666826",
           "fetchedAt": "2026-12-04T01:46:34.675Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q20666826",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q20666826",
             "birthDate": "https://www.wikidata.org/wiki/Q20666826",
             "country": "https://www.wikidata.org/wiki/Q20666826",
             "countryBasis": "sporting national association"
           },
           "id": 802148,
-          "name": "Nicolas Kocik"
+          "name": "Nicolas Kocik",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -23289,12 +23509,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q56702403",
           "fetchedAt": "2026-12-04T01:46:17.332Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q56702403",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q56702403",
             "birthDate": "https://www.wikidata.org/wiki/Q56702403",
             "country": "https://www.wikidata.org/wiki/Q56702403",
             "countryBasis": "sporting national association"
           },
           "id": 580180,
-          "name": "Hillel Konaté"
+          "name": "Hillel Konaté",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -23567,12 +23793,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q23883828",
           "fetchedAt": "2026-12-04T01:46:29.699Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q23883828",
             "birthDate": "https://www.wikidata.org/wiki/Q23883828",
             "heightCm": "https://www.wikidata.org/wiki/Q23883828",
             "country": "https://www.wikidata.org/wiki/Q23883828"
           },
           "id": 790802,
-          "name": "Thomas Robinet"
+          "name": "Thomas Robinet",
+          "position": "F"
         }
       },
       "team": {
@@ -23828,12 +24056,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q98690869",
           "fetchedAt": "2026-12-04T01:47:32.680Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q98690869",
             "birthDate": "https://www.wikidata.org/wiki/Q98690869",
             "heightCm": "https://www.wikidata.org/wiki/Q98690869",
             "country": "https://www.wikidata.org/wiki/Q98690869"
           },
           "id": 945941,
-          "name": "Victor Lobry"
+          "name": "Victor Lobry",
+          "position": "M"
         }
       },
       "team": {
@@ -24113,12 +24343,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q133248014",
           "fetchedAt": "2026-12-04T01:48:45.908Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q133248014",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q133248014",
             "birthDate": "https://www.wikidata.org/wiki/Q133248014",
             "country": "https://www.wikidata.org/wiki/Q133248014",
             "countryBasis": "sporting national association"
           },
           "id": 1154665,
-          "name": "Ewen Jaouen"
+          "name": "Ewen Jaouen",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -24519,12 +24755,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q41465892",
           "fetchedAt": "2026-12-04T01:46:34.675Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q41465892",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q41465892",
             "birthDate": "https://www.wikidata.org/wiki/Q41465892",
             "heightCm": "https://www.wikidata.org/wiki/Q41465892",
             "country": "https://www.wikidata.org/wiki/Q41465892"
           },
           "id": 810526,
-          "name": "Gautier Larsonneur"
+          "name": "Gautier Larsonneur",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -24924,12 +25166,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q113464787",
           "fetchedAt": "2026-12-04T01:49:07.328Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q113464787",
             "birthDate": "https://www.wikidata.org/wiki/Q113464787",
             "heightCm": "https://www.wikidata.org/wiki/Q113464787",
             "country": "https://www.wikidata.org/wiki/Q113464787"
           },
           "id": 1394004,
-          "name": "Kyliane Dong"
+          "name": "Kyliane Dong",
+          "position": "F"
         }
       },
       "team": {
@@ -25731,12 +25975,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q125464055",
           "fetchedAt": "2026-12-04T01:49:42.575Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q125464055",
             "birthDate": "https://www.wikidata.org/wiki/Q125464055",
             "country": "https://www.wikidata.org/wiki/Q125464055",
             "countryBasis": "sporting national association"
           },
           "id": 1606632,
-          "name": "Rayane Messi"
+          "name": "Rayane Messi",
+          "position": "F"
         }
       },
       "team": {
@@ -26648,12 +26894,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q113510074",
           "fetchedAt": "2026-12-04T01:49:07.328Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q113510074",
             "birthDate": "https://www.wikidata.org/wiki/Q113510074",
             "heightCm": "https://www.wikidata.org/wiki/Q113510074",
             "country": "https://www.wikidata.org/wiki/Q113510074"
           },
           "id": 1387157,
-          "name": "Khalil Fayad"
+          "name": "Khalil Fayad",
+          "position": "M"
         }
       },
       "team": {
@@ -26787,12 +27035,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q100738392",
           "fetchedAt": "2026-12-04T01:46:02.327Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q100738392",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q100738392",
             "birthDate": "https://www.wikidata.org/wiki/Q100738392",
             "heightCm": "https://www.wikidata.org/wiki/Q100738392",
             "country": "https://www.wikidata.org/wiki/Q100738392"
           },
           "id": 307212,
-          "name": "Enzo Basilio"
+          "name": "Enzo Basilio",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -27739,12 +27993,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q23882835",
           "fetchedAt": "2026-12-04T01:46:22.744Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q23882835",
             "birthDate": "https://www.wikidata.org/wiki/Q23882835",
             "heightCm": "https://www.wikidata.org/wiki/Q23882835",
             "country": "https://www.wikidata.org/wiki/Q23882835"
           },
           "id": 787811,
-          "name": "Vital Nsimba"
+          "name": "Vital Nsimba",
+          "position": "D"
         }
       },
       "team": {
@@ -28264,12 +28520,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q118859388",
           "fetchedAt": "2026-12-04T01:49:15.514Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q118859388",
             "birthDate": "https://www.wikidata.org/wiki/Q118859388",
             "country": "https://www.wikidata.org/wiki/Q118859388",
             "countryBasis": "sporting national association"
           },
           "id": 1426220,
-          "name": "Joachim Kayi Sanda"
+          "name": "Joachim Kayi Sanda",
+          "position": "D"
         }
       },
       "team": {
@@ -28402,12 +28660,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q119952441",
           "fetchedAt": "2026-12-04T01:49:31.120Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q119952441",
             "birthDate": "https://www.wikidata.org/wiki/Q119952441",
             "heightCm": "https://www.wikidata.org/wiki/Q119952441",
             "country": "https://www.wikidata.org/wiki/Q119952441"
           },
           "id": 1500627,
-          "name": "Hiroki Sekine"
+          "name": "Hiroki Sekine",
+          "position": "D"
         }
       },
       "team": {
@@ -28542,12 +28802,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q56249813",
           "fetchedAt": "2026-12-04T01:46:38.869Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q56249813",
             "birthDate": "https://www.wikidata.org/wiki/Q56249813",
             "country": "https://www.wikidata.org/wiki/Q56249813",
             "countryBasis": "sporting national association"
           },
           "id": 822829,
-          "name": "Peter Ouaneh"
+          "name": "Peter Ouaneh",
+          "position": "D"
         }
       },
       "team": {
@@ -28822,12 +29084,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q14760019",
           "fetchedAt": "2026-12-04T01:46:02.327Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q14760019",
             "birthDate": "https://www.wikidata.org/wiki/Q14760019",
             "heightCm": "https://www.wikidata.org/wiki/Q14760019",
             "country": "https://www.wikidata.org/wiki/Q14760019"
           },
           "id": 308672,
-          "name": "Joachim Eickmayer"
+          "name": "Joachim Eickmayer",
+          "position": "M"
         }
       },
       "team": {
@@ -28960,12 +29224,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q72884479",
           "fetchedAt": "2026-12-04T01:47:45.313Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q72884479",
             "birthDate": "https://www.wikidata.org/wiki/Q72884479",
             "heightCm": "https://www.wikidata.org/wiki/Q72884479",
             "country": "https://www.wikidata.org/wiki/Q72884479"
           },
           "id": 975594,
-          "name": "Tom Ducrocq"
+          "name": "Tom Ducrocq",
+          "position": "M"
         }
       },
       "team": {
@@ -29102,12 +29368,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q16236442",
           "fetchedAt": "2026-12-04T01:46:13.018Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q16236442",
             "birthDate": "https://www.wikidata.org/wiki/Q16236442",
             "heightCm": "https://www.wikidata.org/wiki/Q16236442",
             "country": "https://www.wikidata.org/wiki/Q16236442"
           },
           "id": 369546,
-          "name": "Théo Pellenard"
+          "name": "Théo Pellenard",
+          "position": "D"
         }
       },
       "team": {
@@ -29241,12 +29509,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q22279825",
           "fetchedAt": "2026-12-04T01:46:13.018Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q22279825",
             "birthDate": "https://www.wikidata.org/wiki/Q22279825",
             "country": "https://www.wikidata.org/wiki/Q22279825",
             "countryBasis": "sporting national association"
           },
           "id": 369392,
-          "name": "Antoine Rabillard"
+          "name": "Antoine Rabillard",
+          "position": "F"
         }
       },
       "team": {
@@ -29384,12 +29654,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q50505421",
           "fetchedAt": "2026-12-04T01:46:51.796Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q50505421",
             "birthDate": "https://www.wikidata.org/wiki/Q50505421",
             "heightCm": "https://www.wikidata.org/wiki/Q50505421",
             "country": "https://www.wikidata.org/wiki/Q50505421"
           },
           "id": 857002,
-          "name": "Louis Mafouta"
+          "name": "Louis Mafouta",
+          "position": "F"
         }
       },
       "team": {
@@ -29525,12 +29797,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q19968858",
           "fetchedAt": "2026-12-04T01:46:22.744Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q19968858",
             "birthDate": "https://www.wikidata.org/wiki/Q19968858",
             "heightCm": "https://www.wikidata.org/wiki/Q19968858",
             "country": "https://www.wikidata.org/wiki/Q19968858"
           },
           "id": 609226,
-          "name": "Alexandre Mendy"
+          "name": "Alexandre Mendy",
+          "position": "F"
         }
       },
       "team": {
@@ -30455,12 +30729,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q7312714",
           "fetchedAt": "2026-12-04T01:45:57.488Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q7312714",
             "birthDate": "https://www.wikidata.org/wiki/Q7312714",
             "heightCm": "https://www.wikidata.org/wiki/Q7312714",
             "country": "https://www.wikidata.org/wiki/Q7312714"
           },
           "id": 247445,
-          "name": "Renaud Ripart"
+          "name": "Renaud Ripart",
+          "position": "F"
         }
       },
       "team": {
@@ -30593,12 +30869,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q118900557",
           "fetchedAt": "2026-12-04T01:49:27.334Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q118900557",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q118900557",
             "birthDate": "https://www.wikidata.org/wiki/Q118900557",
             "country": "https://www.wikidata.org/wiki/Q118900557",
             "countryBasis": "sporting national association"
           },
           "id": 1479500,
-          "name": "Mathys Niflore"
+          "name": "Mathys Niflore",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -32019,12 +32301,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q60286884",
           "fetchedAt": "2026-12-04T01:47:37.568Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q60286884",
             "birthDate": "https://www.wikidata.org/wiki/Q60286884",
             "heightCm": "https://www.wikidata.org/wiki/Q60286884",
             "country": "https://www.wikidata.org/wiki/Q60286884"
           },
           "id": 962374,
-          "name": "Eddy Sylvestre"
+          "name": "Eddy Sylvestre",
+          "position": "M"
         }
       },
       "team": {
@@ -32790,12 +33074,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q27735353",
           "fetchedAt": "2026-12-04T01:46:22.744Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q27735353",
             "birthDate": "https://www.wikidata.org/wiki/Q27735353",
             "heightCm": "https://www.wikidata.org/wiki/Q27735353",
             "country": "https://www.wikidata.org/wiki/Q27735353"
           },
           "id": 785518,
-          "name": "Yoann Salmier"
+          "name": "Yoann Salmier",
+          "position": "D"
         }
       },
       "team": {
@@ -33058,12 +33344,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q17580135",
           "fetchedAt": "2026-12-04T01:46:13.018Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q17580135",
             "birthDate": "https://www.wikidata.org/wiki/Q17580135",
             "heightCm": "https://www.wikidata.org/wiki/Q17580135",
             "country": "https://www.wikidata.org/wiki/Q17580135"
           },
           "id": 346262,
-          "name": "Saîf-Eddine Khaoui"
+          "name": "Saîf-Eddine Khaoui",
+          "position": "F"
         }
       },
       "team": {
@@ -33467,12 +33755,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q19894268",
           "fetchedAt": "2026-12-04T01:46:13.018Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q19894268",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q19894268",
             "birthDate": "https://www.wikidata.org/wiki/Q19894268",
             "heightCm": "https://www.wikidata.org/wiki/Q19894268",
             "country": "https://www.wikidata.org/wiki/Q19894268"
           },
           "id": 361314,
-          "name": "Paul Bernardoni"
+          "name": "Paul Bernardoni",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -33613,12 +33907,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q2412107",
           "fetchedAt": "2026-12-04T01:45:49.152Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q2412107",
             "birthDate": "https://www.wikidata.org/wiki/Q2412107",
             "heightCm": "https://www.wikidata.org/wiki/Q2412107",
             "country": "https://www.wikidata.org/wiki/Q2412107"
           },
           "id": 123264,
-          "name": "Jonas Martin"
+          "name": "Jonas Martin",
+          "position": "D"
         }
       },
       "team": {
@@ -33890,12 +34186,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q87758123",
           "fetchedAt": "2026-12-04T01:48:03.220Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q87758123",
             "birthDate": "https://www.wikidata.org/wiki/Q87758123",
             "heightCm": "https://www.wikidata.org/wiki/Q87758123",
             "country": "https://www.wikidata.org/wiki/Q87758123"
           },
           "id": 1005030,
-          "name": "Samuel Renel"
+          "name": "Samuel Renel",
+          "position": "M"
         }
       },
       "team": {
@@ -34957,12 +35255,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q18002284",
           "fetchedAt": "2026-12-04T01:46:17.332Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q18002284",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q18002284",
             "birthDate": "https://www.wikidata.org/wiki/Q18002284",
             "country": "https://www.wikidata.org/wiki/Q18002284",
             "countryBasis": "sporting national association"
           },
           "id": 553446,
-          "name": "Esteban Salles"
+          "name": "Esteban Salles",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -35364,11 +35668,13 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q117217866",
           "fetchedAt": "2026-12-04T01:48:37.222Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q117217866",
             "country": "https://www.wikidata.org/wiki/Q117217866",
             "countryBasis": "sporting national association"
           },
           "id": 1129333,
-          "name": "Nehemiah Fernandez"
+          "name": "Nehemiah Fernandez",
+          "position": "D"
         }
       },
       "team": {
@@ -35626,12 +35932,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q109796858",
           "fetchedAt": "2026-12-04T01:47:32.680Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q109796858",
             "birthDate": "https://www.wikidata.org/wiki/Q109796858",
             "heightCm": "https://www.wikidata.org/wiki/Q109796858",
             "country": "https://www.wikidata.org/wiki/Q109796858"
           },
           "id": 945943,
-          "name": "Edwin Quarshie"
+          "name": "Edwin Quarshie",
+          "position": "M"
         }
       },
       "team": {
@@ -36696,12 +37004,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q45951841",
           "fetchedAt": "2026-12-04T01:46:51.796Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q45951841",
             "birthDate": "https://www.wikidata.org/wiki/Q45951841",
             "heightCm": "https://www.wikidata.org/wiki/Q45951841",
             "country": "https://www.wikidata.org/wiki/Q45951841"
           },
           "id": 859035,
-          "name": "William Bianda"
+          "name": "William Bianda",
+          "position": "D"
         }
       },
       "team": {
@@ -37084,12 +37394,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q66584134",
           "fetchedAt": "2026-12-04T01:47:53.402Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q66584134",
             "birthDate": "https://www.wikidata.org/wiki/Q66584134",
             "heightCm": "https://www.wikidata.org/wiki/Q66584134",
             "country": "https://www.wikidata.org/wiki/Q66584134"
           },
           "id": 990820,
-          "name": "Hianga'a M'Bock"
+          "name": "Hianga'a M'Bock",
+          "position": "M"
         }
       },
       "team": {
@@ -37484,12 +37796,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q21005503",
           "fetchedAt": "2026-12-04T01:46:29.699Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q21005503",
             "birthDate": "https://www.wikidata.org/wiki/Q21005503",
             "country": "https://www.wikidata.org/wiki/Q21005503",
             "countryBasis": "sporting national association"
           },
           "id": 797702,
-          "name": "Adrian Dabasse"
+          "name": "Adrian Dabasse",
+          "position": "F"
         }
       },
       "team": {
@@ -37768,12 +38082,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q24037029",
           "fetchedAt": "2026-12-04T01:46:29.699Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q24037029",
             "birthDate": "https://www.wikidata.org/wiki/Q24037029",
             "heightCm": "https://www.wikidata.org/wiki/Q24037029",
             "country": "https://www.wikidata.org/wiki/Q24037029"
           },
           "id": 800349,
-          "name": "Maximiliano Caufriez"
+          "name": "Maximiliano Caufriez",
+          "position": "D"
         }
       },
       "team": {
@@ -38032,12 +38348,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q64009979",
           "fetchedAt": "2026-12-04T01:47:37.568Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q64009979",
             "birthDate": "https://www.wikidata.org/wiki/Q64009979",
             "heightCm": "https://www.wikidata.org/wiki/Q64009979",
             "country": "https://www.wikidata.org/wiki/Q64009979"
           },
           "id": 965216,
-          "name": "Allan Linguet"
+          "name": "Allan Linguet",
+          "position": "D"
         }
       },
       "team": {
@@ -38169,12 +38487,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q112206412",
           "fetchedAt": "2026-12-04T01:49:03.300Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q112206412",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q112206412",
             "birthDate": "https://www.wikidata.org/wiki/Q112206412",
             "country": "https://www.wikidata.org/wiki/Q112206412",
             "countryBasis": "citizenship"
           },
           "id": 1214870,
-          "name": "Noah Raveyre"
+          "name": "Noah Raveyre",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -38312,12 +38636,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q106532176",
           "fetchedAt": "2026-12-04T01:47:57.323Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q106532176",
             "heightCm": "https://www.wikidata.org/wiki/Q106532176",
             "country": "https://www.wikidata.org/wiki/Q106532176",
             "countryBasis": "sporting national association"
           },
           "id": 994867,
-          "name": "Mamady Bangré"
+          "name": "Mamady Bangré",
+          "position": "M"
         }
       },
       "team": {
@@ -38994,12 +39320,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q112107491",
           "fetchedAt": "2026-12-04T01:48:50.033Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q112107491",
             "birthDate": "https://www.wikidata.org/wiki/Q112107491",
             "country": "https://www.wikidata.org/wiki/Q112107491",
             "countryBasis": "sporting national association"
           },
           "id": 1172764,
-          "name": "Mohamed Achi"
+          "name": "Mohamed Achi",
+          "position": "M"
         }
       },
       "team": {
@@ -39258,12 +39586,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q29594877",
           "fetchedAt": "2026-12-04T01:47:49.480Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q29594877",
             "birthDate": "https://www.wikidata.org/wiki/Q29594877",
             "heightCm": "https://www.wikidata.org/wiki/Q29594877",
             "country": "https://www.wikidata.org/wiki/Q29594877"
           },
           "id": 985933,
-          "name": "Joseph Okumu"
+          "name": "Joseph Okumu",
+          "position": "D"
         }
       },
       "team": {
@@ -40027,12 +40357,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q61845142",
           "fetchedAt": "2026-12-04T01:47:28.322Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q61845142",
             "birthDate": "https://www.wikidata.org/wiki/Q61845142",
             "country": "https://www.wikidata.org/wiki/Q61845142",
             "countryBasis": "sporting national association"
           },
           "id": 940213,
-          "name": "Julien Boyer"
+          "name": "Julien Boyer",
+          "position": "D"
         }
       },
       "team": {
@@ -40166,12 +40498,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q66809843",
           "fetchedAt": "2026-12-04T01:47:53.402Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q66809843",
             "birthDate": "https://www.wikidata.org/wiki/Q66809843",
             "heightCm": "https://www.wikidata.org/wiki/Q66809843",
             "country": "https://www.wikidata.org/wiki/Q66809843"
           },
           "id": 989888,
-          "name": "Shaquil Delos"
+          "name": "Shaquil Delos",
+          "position": "D"
         }
       },
       "team": {
@@ -40307,12 +40641,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q107426681",
           "fetchedAt": "2026-12-04T01:48:29.090Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q107426681",
             "birthDate": "https://www.wikidata.org/wiki/Q107426681",
             "heightCm": "https://www.wikidata.org/wiki/Q107426681",
             "country": "https://www.wikidata.org/wiki/Q107426681"
           },
           "id": 1110369,
-          "name": "Martin Expérience"
+          "name": "Martin Expérience",
+          "position": "D"
         }
       },
       "team": {
@@ -40448,12 +40784,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q98169658",
           "fetchedAt": "2026-12-04T01:47:45.313Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q98169658",
             "birthDate": "https://www.wikidata.org/wiki/Q98169658",
             "heightCm": "https://www.wikidata.org/wiki/Q98169658",
             "country": "https://www.wikidata.org/wiki/Q98169658"
           },
           "id": 979311,
-          "name": "Samy Benchama"
+          "name": "Samy Benchama",
+          "position": "M"
         }
       },
       "team": {
@@ -40835,12 +41173,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q17560648",
           "fetchedAt": "2026-12-04T01:46:17.332Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q17560648",
             "birthDate": "https://www.wikidata.org/wiki/Q17560648",
             "heightCm": "https://www.wikidata.org/wiki/Q17560648",
             "country": "https://www.wikidata.org/wiki/Q17560648"
           },
           "id": 583602,
-          "name": "Anthony Ribelin"
+          "name": "Anthony Ribelin",
+          "position": "M"
         }
       },
       "team": {
@@ -40974,12 +41314,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q61993646",
           "fetchedAt": "2026-12-04T01:46:51.796Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q61993646",
             "birthDate": "https://www.wikidata.org/wiki/Q61993646",
             "heightCm": "https://www.wikidata.org/wiki/Q61993646",
             "country": "https://www.wikidata.org/wiki/Q61993646"
           },
           "id": 859030,
-          "name": "Leroy Abanda"
+          "name": "Leroy Abanda",
+          "position": "M"
         }
       },
       "team": {
@@ -41502,12 +41844,20 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q121724288",
           "fetchedAt": "2026-12-04T01:49:34.917Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q121724288",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q121724288",
+            "preferredFoot": "https://www.wikidata.org/wiki/Q121724288",
             "birthDate": "https://www.wikidata.org/wiki/Q121724288",
             "country": "https://www.wikidata.org/wiki/Q121724288",
             "countryBasis": "citizenship"
           },
           "id": 1521634,
-          "name": "William Benard"
+          "name": "William Benard",
+          "position": "M",
+          "positionsDetailed": [
+            "DM"
+          ],
+          "preferredFoot": "Right"
         }
       },
       "team": {
@@ -41780,12 +42130,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q17318558",
           "fetchedAt": "2026-12-04T01:46:07.030Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q17318558",
             "birthDate": "https://www.wikidata.org/wiki/Q17318558",
             "heightCm": "https://www.wikidata.org/wiki/Q17318558",
             "country": "https://www.wikidata.org/wiki/Q17318558"
           },
           "id": 330061,
-          "name": "Felipe Abner"
+          "name": "Felipe Abner",
+          "position": "D"
         }
       },
       "team": {
@@ -42203,12 +42555,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q2475722",
           "fetchedAt": "2026-12-04T01:45:49.152Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q2475722",
             "birthDate": "https://www.wikidata.org/wiki/Q2475722",
             "heightCm": "https://www.wikidata.org/wiki/Q2475722",
             "country": "https://www.wikidata.org/wiki/Q2475722"
           },
           "id": 122921,
-          "name": "Vincent Pajot"
+          "name": "Vincent Pajot",
+          "position": "M"
         }
       },
       "team": {
@@ -42999,12 +43353,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q98609854",
           "fetchedAt": "2026-12-04T01:48:03.220Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q98609854",
             "birthDate": "https://www.wikidata.org/wiki/Q98609854",
             "country": "https://www.wikidata.org/wiki/Q98609854",
             "countryBasis": "sporting national association"
           },
           "id": 1006487,
-          "name": "Demba Thiam"
+          "name": "Demba Thiam",
+          "position": "D"
         }
       },
       "team": {
@@ -43142,12 +43498,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q21623024",
           "fetchedAt": "2026-12-04T01:46:07.030Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q21623024",
             "birthDate": "https://www.wikidata.org/wiki/Q21623024",
             "heightCm": "https://www.wikidata.org/wiki/Q21623024",
             "country": "https://www.wikidata.org/wiki/Q21623024"
           },
           "id": 312388,
-          "name": "Flavien Tait"
+          "name": "Flavien Tait",
+          "position": "M"
         }
       },
       "team": {
@@ -44084,12 +44442,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q113505136",
           "fetchedAt": "2026-12-04T01:49:53.559Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q113505136",
             "birthDate": "https://www.wikidata.org/wiki/Q113505136",
             "country": "https://www.wikidata.org/wiki/Q113505136",
             "countryBasis": "sporting national association"
           },
           "id": 1861678,
-          "name": "Enzo Molebe"
+          "name": "Enzo Molebe",
+          "position": "F"
         }
       },
       "team": {
@@ -44624,12 +44984,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q110653400",
           "fetchedAt": "2026-12-04T01:48:29.090Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q110653400",
             "birthDate": "https://www.wikidata.org/wiki/Q110653400",
             "heightCm": "https://www.wikidata.org/wiki/Q110653400",
             "country": "https://www.wikidata.org/wiki/Q110653400"
           },
           "id": 1105074,
-          "name": "Ebenezer Annan"
+          "name": "Ebenezer Annan",
+          "position": "D"
         }
       },
       "team": {
@@ -45047,12 +45409,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q60396",
           "fetchedAt": "2026-12-04T01:45:49.152Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q60396",
             "birthDate": "https://www.wikidata.org/wiki/Q60396",
             "heightCm": "https://www.wikidata.org/wiki/Q60396",
             "country": "https://www.wikidata.org/wiki/Q60396"
           },
           "id": 123387,
-          "name": "Fabrice NSakala"
+          "name": "Fabrice NSakala",
+          "position": "D"
         }
       },
       "team": {
@@ -45559,12 +45923,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q59727803",
           "fetchedAt": "2026-12-04T01:46:02.327Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q59727803",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q59727803",
             "birthDate": "https://www.wikidata.org/wiki/Q59727803",
             "country": "https://www.wikidata.org/wiki/Q59727803",
             "countryBasis": "sporting national association"
           },
           "id": 280427,
-          "name": "Florian Escales"
+          "name": "Florian Escales",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -45702,12 +46072,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5258151",
           "fetchedAt": "2026-12-04T01:45:49.152Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5258151",
             "birthDate": "https://www.wikidata.org/wiki/Q5258151",
             "heightCm": "https://www.wikidata.org/wiki/Q5258151",
             "country": "https://www.wikidata.org/wiki/Q5258151"
           },
           "id": 123164,
-          "name": "Dennis Appiah"
+          "name": "Dennis Appiah",
+          "position": "D"
         }
       },
       "team": {
@@ -46209,12 +46581,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q26838701",
           "fetchedAt": "2026-12-04T01:46:22.744Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q26838701",
             "birthDate": "https://www.wikidata.org/wiki/Q26838701",
             "heightCm": "https://www.wikidata.org/wiki/Q26838701",
             "country": "https://www.wikidata.org/wiki/Q26838701"
           },
           "id": 609242,
-          "name": "Erwin Koffi"
+          "name": "Erwin Koffi",
+          "position": "F"
         }
       },
       "team": {
@@ -46891,12 +47265,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q14780804",
           "fetchedAt": "2026-12-04T01:46:02.327Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q14780804",
             "birthDate": "https://www.wikidata.org/wiki/Q14780804",
             "heightCm": "https://www.wikidata.org/wiki/Q14780804",
             "country": "https://www.wikidata.org/wiki/Q14780804"
           },
           "id": 283083,
-          "name": "Adrien Hunou"
+          "name": "Adrien Hunou",
+          "position": "M"
         }
       },
       "team": {
@@ -47031,12 +47407,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q58494933",
           "fetchedAt": "2026-12-04T01:47:37.568Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q58494933",
             "birthDate": "https://www.wikidata.org/wiki/Q58494933",
             "country": "https://www.wikidata.org/wiki/Q58494933",
             "countryBasis": "sporting national association"
           },
           "id": 958128,
-          "name": "Kevin Cabral"
+          "name": "Kevin Cabral",
+          "position": "F"
         }
       },
       "team": {
@@ -47173,12 +47551,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q66858015",
           "fetchedAt": "2026-12-04T01:47:45.313Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q66858015",
             "birthDate": "https://www.wikidata.org/wiki/Q66858015",
             "heightCm": "https://www.wikidata.org/wiki/Q66858015",
             "country": "https://www.wikidata.org/wiki/Q66858015"
           },
           "id": 976401,
-          "name": "João Ferreira"
+          "name": "João Ferreira",
+          "position": "D"
         }
       },
       "team": {
@@ -47833,12 +48213,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q56043362",
           "fetchedAt": "2026-12-04T01:47:19.986Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q56043362",
             "birthDate": "https://www.wikidata.org/wiki/Q56043362",
             "heightCm": "https://www.wikidata.org/wiki/Q56043362",
             "country": "https://www.wikidata.org/wiki/Q56043362"
           },
           "id": 914700,
-          "name": "Ousmane Kanté"
+          "name": "Ousmane Kanté",
+          "position": "D"
         }
       },
       "team": {
@@ -47977,12 +48359,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q131322434",
           "fetchedAt": "2026-12-04T01:49:07.328Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q131322434",
             "birthDate": "https://www.wikidata.org/wiki/Q131322434",
             "heightCm": "https://www.wikidata.org/wiki/Q131322434",
             "country": "https://www.wikidata.org/wiki/Q131322434"
           },
           "id": 1387163,
-          "name": "Tom Pouilly"
+          "name": "Tom Pouilly",
+          "position": "M"
         }
       },
       "team": {
@@ -48121,12 +48505,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q118437408",
           "fetchedAt": "2026-12-04T01:49:15.514Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q118437408",
             "birthDate": "https://www.wikidata.org/wiki/Q118437408",
             "heightCm": "https://www.wikidata.org/wiki/Q118437408",
             "country": "https://www.wikidata.org/wiki/Q118437408"
           },
           "id": 1426229,
-          "name": "Yanis Issoufou"
+          "name": "Yanis Issoufou",
+          "position": "F"
         }
       },
       "team": {
@@ -48531,12 +48917,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q108048196",
           "fetchedAt": "2026-12-04T01:48:03.220Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q108048196",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q108048196",
             "birthDate": "https://www.wikidata.org/wiki/Q108048196",
             "country": "https://www.wikidata.org/wiki/Q108048196",
             "countryBasis": "sporting national association"
           },
           "id": 1007038,
-          "name": "Blondy Nna Noukeu"
+          "name": "Blondy Nna Noukeu",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -49309,12 +49701,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q26837856",
           "fetchedAt": "2026-12-04T01:46:07.030Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q26837856",
             "birthDate": "https://www.wikidata.org/wiki/Q26837856",
             "heightCm": "https://www.wikidata.org/wiki/Q26837856",
             "country": "https://www.wikidata.org/wiki/Q26837856"
           },
           "id": 318655,
-          "name": "Kenji-Van Boto"
+          "name": "Kenji-Van Boto",
+          "position": "D"
         }
       },
       "team": {
@@ -50087,12 +50481,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q20666436",
           "fetchedAt": "2026-12-04T01:46:34.675Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q20666436",
             "birthDate": "https://www.wikidata.org/wiki/Q20666436",
             "heightCm": "https://www.wikidata.org/wiki/Q20666436",
             "country": "https://www.wikidata.org/wiki/Q20666436"
           },
           "id": 801287,
-          "name": "Faitout Maouassa"
+          "name": "Faitout Maouassa",
+          "position": "D"
         }
       },
       "team": {
@@ -50353,12 +50749,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q55819631",
           "fetchedAt": "2026-12-04T01:47:28.322Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q55819631",
             "birthDate": "https://www.wikidata.org/wiki/Q55819631",
             "heightCm": "https://www.wikidata.org/wiki/Q55819631",
             "country": "https://www.wikidata.org/wiki/Q55819631"
           },
           "id": 939662,
-          "name": "Moussa Djitté"
+          "name": "Moussa Djitté",
+          "position": "F"
         }
       },
       "team": {
@@ -51397,11 +51795,13 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q58494974",
           "fetchedAt": "2026-12-04T01:47:37.568Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q58494974",
             "birthDate": "https://www.wikidata.org/wiki/Q58494974",
             "heightCm": "https://www.wikidata.org/wiki/Q58494974"
           },
           "id": 960007,
-          "name": "Mounaim El Idrissy"
+          "name": "Mounaim El Idrissy",
+          "position": "F"
         }
       },
       "team": {
@@ -51674,12 +52074,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q59656498",
           "fetchedAt": "2026-12-04T01:47:37.568Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q59656498",
             "birthDate": "https://www.wikidata.org/wiki/Q59656498",
             "country": "https://www.wikidata.org/wiki/Q59656498",
             "countryBasis": "sporting national association"
           },
           "id": 964111,
-          "name": "Williams Kokolo"
+          "name": "Williams Kokolo",
+          "position": "D"
         }
       },
       "team": {
@@ -52062,12 +52464,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q66364616",
           "fetchedAt": "2026-12-04T01:47:45.313Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q66364616",
             "birthDate": "https://www.wikidata.org/wiki/Q66364616",
             "heightCm": "https://www.wikidata.org/wiki/Q66364616",
             "country": "https://www.wikidata.org/wiki/Q66364616"
           },
           "id": 976396,
-          "name": "Joris Chotard"
+          "name": "Joris Chotard",
+          "position": "M"
         }
       },
       "team": {
@@ -55491,12 +55895,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q29629721",
           "fetchedAt": "2026-12-04T01:46:42.749Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q29629721",
             "birthDate": "https://www.wikidata.org/wiki/Q29629721",
             "heightCm": "https://www.wikidata.org/wiki/Q29629721",
             "country": "https://www.wikidata.org/wiki/Q29629721"
           },
           "id": 827367,
-          "name": "Jan Mlakar"
+          "name": "Jan Mlakar",
+          "position": "F"
         }
       },
       "team": {
@@ -56018,12 +56424,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q41508129",
           "fetchedAt": "2026-12-04T01:46:38.869Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q41508129",
             "birthDate": "https://www.wikidata.org/wiki/Q41508129",
             "heightCm": "https://www.wikidata.org/wiki/Q41508129",
             "country": "https://www.wikidata.org/wiki/Q41508129"
           },
           "id": 821464,
-          "name": "Malik Tchokounté"
+          "name": "Malik Tchokounté",
+          "position": "F"
         }
       },
       "team": {
@@ -57861,12 +58269,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q27843",
           "fetchedAt": "2026-12-04T01:45:53.495Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q27843",
             "birthDate": "https://www.wikidata.org/wiki/Q27843",
             "heightCm": "https://www.wikidata.org/wiki/Q27843",
             "country": "https://www.wikidata.org/wiki/Q27843"
           },
           "id": 184665,
-          "name": "Christophe Vincent"
+          "name": "Christophe Vincent",
+          "position": "M"
         }
       },
       "team": {
@@ -58139,12 +58549,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q64008959",
           "fetchedAt": "2026-12-04T01:47:49.480Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q64008959",
             "birthDate": "https://www.wikidata.org/wiki/Q64008959",
             "heightCm": "https://www.wikidata.org/wiki/Q64008959",
             "country": "https://www.wikidata.org/wiki/Q64008959"
           },
           "id": 982318,
-          "name": "Amadou Sagna"
+          "name": "Amadou Sagna",
+          "position": "F"
         }
       },
       "team": {
@@ -58906,12 +59318,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q74120893",
           "fetchedAt": "2026-12-04T01:47:53.402Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q74120893",
             "birthDate": "https://www.wikidata.org/wiki/Q74120893",
             "heightCm": "https://www.wikidata.org/wiki/Q74120893",
             "country": "https://www.wikidata.org/wiki/Q74120893"
           },
           "id": 991645,
-          "name": "Pape Meissa Ba"
+          "name": "Pape Meissa Ba",
+          "position": "F"
         }
       },
       "team": {
@@ -59608,12 +60022,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q112174062",
           "fetchedAt": "2026-12-04T01:48:45.908Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q112174062",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q112174062",
             "heightCm": "https://www.wikidata.org/wiki/Q112174062",
             "country": "https://www.wikidata.org/wiki/Q112174062",
             "countryBasis": "sporting national association"
           },
           "id": 1155225,
-          "name": "Lisandru Olmeta"
+          "name": "Lisandru Olmeta",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -60142,12 +60562,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q131755994",
           "fetchedAt": "2026-12-04T01:50:08.922Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q131755994",
             "birthDate": "https://www.wikidata.org/wiki/Q131755994",
             "country": "https://www.wikidata.org/wiki/Q131755994",
             "countryBasis": "citizenship"
           },
           "id": 2026685,
-          "name": "Gabin Capuano"
+          "name": "Gabin Capuano",
+          "position": "F"
         }
       },
       "team": {
@@ -60280,12 +60702,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q112192579",
           "fetchedAt": "2026-12-04T01:49:03.300Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q112192579",
             "birthDate": "https://www.wikidata.org/wiki/Q112192579",
             "country": "https://www.wikidata.org/wiki/Q112192579",
             "countryBasis": "sporting national association"
           },
           "id": 1195740,
-          "name": "Ayman Aiki"
+          "name": "Ayman Aiki",
+          "position": "F"
         }
       },
       "team": {
@@ -61837,12 +62261,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q16683526",
           "fetchedAt": "2026-12-04T01:45:53.495Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q16683526",
             "birthDate": "https://www.wikidata.org/wiki/Q16683526",
             "heightCm": "https://www.wikidata.org/wiki/Q16683526",
             "country": "https://www.wikidata.org/wiki/Q16683526"
           },
           "id": 157029,
-          "name": "Xavier Chavalerin"
+          "name": "Xavier Chavalerin",
+          "position": "M"
         }
       },
       "team": {
@@ -62720,12 +63146,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q56513476",
           "fetchedAt": "2026-12-04T01:46:51.796Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q56513476",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q56513476",
             "birthDate": "https://www.wikidata.org/wiki/Q56513476",
             "country": "https://www.wikidata.org/wiki/Q56513476",
             "countryBasis": "sporting national association"
           },
           "id": 858769,
-          "name": "Marcos Lavín"
+          "name": "Marcos Lavín",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -63005,12 +63437,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q110971659",
           "fetchedAt": "2026-12-04T01:48:54.066Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q110971659",
             "birthDate": "https://www.wikidata.org/wiki/Q110971659",
             "heightCm": "https://www.wikidata.org/wiki/Q110971659",
             "country": "https://www.wikidata.org/wiki/Q110971659"
           },
           "id": 1175856,
-          "name": "Amine Salama"
+          "name": "Amine Salama",
+          "position": "F"
         }
       },
       "team": {
@@ -63650,13 +64084,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q58010321",
           "fetchedAt": "2026-12-04T01:47:28.322Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q58010321",
             "birthDate": "https://www.wikidata.org/wiki/Q58010321",
             "heightCm": "https://www.wikidata.org/wiki/Q58010321",
             "country": "https://www.wikidata.org/wiki/Q58010321",
             "countryBasis": "citizenship"
           },
           "id": 934229,
-          "name": "Arvin Appiah"
+          "name": "Arvin Appiah",
+          "position": "F"
         }
       },
       "team": {
@@ -64060,12 +64496,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q55956114",
           "fetchedAt": "2026-12-04T01:46:34.675Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q55956114",
             "birthDate": "https://www.wikidata.org/wiki/Q55956114",
             "heightCm": "https://www.wikidata.org/wiki/Q55956114",
             "country": "https://www.wikidata.org/wiki/Q55956114"
           },
           "id": 801296,
-          "name": "Aboubakary Kanté"
+          "name": "Aboubakary Kanté",
+          "position": "F"
         }
       },
       "team": {
@@ -64320,12 +64758,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q86718479",
           "fetchedAt": "2026-12-04T01:48:12.165Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q86718479",
             "birthDate": "https://www.wikidata.org/wiki/Q86718479",
             "country": "https://www.wikidata.org/wiki/Q86718479",
             "countryBasis": "sporting national association"
           },
           "id": 1021883,
-          "name": "Gauthier Ott"
+          "name": "Gauthier Ott",
+          "position": "F"
         }
       },
       "team": {
@@ -64584,12 +65024,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q65965738",
           "fetchedAt": "2026-12-04T01:47:53.402Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q65965738",
             "birthDate": "https://www.wikidata.org/wiki/Q65965738",
             "heightCm": "https://www.wikidata.org/wiki/Q65965738",
             "country": "https://www.wikidata.org/wiki/Q65965738"
           },
           "id": 988937,
-          "name": "Ugo Bonnet"
+          "name": "Ugo Bonnet",
+          "position": "F"
         }
       },
       "team": {
@@ -65900,12 +66342,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q4306437",
           "fetchedAt": "2026-12-04T01:45:49.152Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q4306437",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q4306437",
             "birthDate": "https://www.wikidata.org/wiki/Q4306437",
             "heightCm": "https://www.wikidata.org/wiki/Q4306437",
             "country": "https://www.wikidata.org/wiki/Q4306437"
           },
           "id": 139222,
-          "name": "Quentin Beunardeau"
+          "name": "Quentin Beunardeau",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -66306,12 +66754,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q106464295",
           "fetchedAt": "2026-12-04T01:47:57.323Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q106464295",
             "birthDate": "https://www.wikidata.org/wiki/Q106464295",
             "country": "https://www.wikidata.org/wiki/Q106464295",
             "countryBasis": "sporting national association"
           },
           "id": 1001864,
-          "name": "Kenny Nagera"
+          "name": "Kenny Nagera",
+          "position": "F"
         }
       },
       "team": {
@@ -67209,12 +67659,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q108514645",
           "fetchedAt": "2026-12-04T01:48:41.518Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q108514645",
             "birthDate": "https://www.wikidata.org/wiki/Q108514645",
             "heightCm": "https://www.wikidata.org/wiki/Q108514645",
             "country": "https://www.wikidata.org/wiki/Q108514645"
           },
           "id": 1137328,
-          "name": "Norman Bassette"
+          "name": "Norman Bassette",
+          "position": "F"
         }
       },
       "team": {
@@ -67735,12 +68187,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q22963474",
           "fetchedAt": "2026-12-04T01:46:46.794Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q22963474",
             "birthDate": "https://www.wikidata.org/wiki/Q22963474",
             "heightCm": "https://www.wikidata.org/wiki/Q22963474",
             "country": "https://www.wikidata.org/wiki/Q22963474"
           },
           "id": 833031,
-          "name": "Moise Adilehou"
+          "name": "Moise Adilehou",
+          "position": "D"
         }
       },
       "team": {
@@ -69062,11 +69516,13 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q121841643",
           "fetchedAt": "2026-12-04T01:49:11.441Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q121841643",
             "birthDate": "https://www.wikidata.org/wiki/Q121841643",
             "heightCm": "https://www.wikidata.org/wiki/Q121841643"
           },
           "id": 1401875,
-          "name": "Mohamed Guindo"
+          "name": "Mohamed Guindo",
+          "position": "F"
         }
       },
       "team": {
@@ -69206,12 +69662,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q125939508",
           "fetchedAt": "2026-12-04T01:49:15.514Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q125939508",
             "birthDate": "https://www.wikidata.org/wiki/Q125939508",
             "heightCm": "https://www.wikidata.org/wiki/Q125939508",
             "country": "https://www.wikidata.org/wiki/Q125939508"
           },
           "id": 1444623,
-          "name": "Ylies Aradj"
+          "name": "Ylies Aradj",
+          "position": "D"
         }
       },
       "team": {
@@ -69467,12 +69925,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q38167881",
           "fetchedAt": "2026-12-04T01:46:51.796Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q38167881",
             "birthDate": "https://www.wikidata.org/wiki/Q38167881",
             "heightCm": "https://www.wikidata.org/wiki/Q38167881",
             "country": "https://www.wikidata.org/wiki/Q38167881"
           },
           "id": 846506,
-          "name": "Mehdi Merghem"
+          "name": "Mehdi Merghem",
+          "position": "M"
         }
       },
       "team": {
@@ -70276,12 +70736,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q13415081",
           "fetchedAt": "2026-12-04T01:46:07.030Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q13415081",
             "birthDate": "https://www.wikidata.org/wiki/Q13415081",
             "heightCm": "https://www.wikidata.org/wiki/Q13415081",
             "country": "https://www.wikidata.org/wiki/Q13415081"
           },
           "id": 320919,
-          "name": "Baptiste Guillaume"
+          "name": "Baptiste Guillaume",
+          "position": "F"
         }
       },
       "team": {
@@ -71188,12 +71650,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q15059995",
           "fetchedAt": "2026-12-04T01:45:53.495Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q15059995",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q15059995",
             "birthDate": "https://www.wikidata.org/wiki/Q15059995",
             "country": "https://www.wikidata.org/wiki/Q15059995",
             "countryBasis": "sporting national association"
           },
           "id": 157759,
-          "name": "Martin Sourzac"
+          "name": "Martin Sourzac",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -71569,12 +72037,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q23888021",
           "fetchedAt": "2026-12-04T01:45:44.854Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q23888021",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q23888021",
             "birthDate": "https://www.wikidata.org/wiki/Q23888021",
             "country": "https://www.wikidata.org/wiki/Q23888021",
             "countryBasis": "sporting national association"
           },
           "id": 105197,
-          "name": "Maxime Hautbois"
+          "name": "Maxime Hautbois",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {

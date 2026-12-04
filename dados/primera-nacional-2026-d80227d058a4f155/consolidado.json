@@ -1015,12 +1015,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5771903",
           "fetchedAt": "2026-12-04T01:45:57.488Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5771903",
             "birthDate": "https://www.wikidata.org/wiki/Q5771903",
             "heightCm": "https://www.wikidata.org/wiki/Q5771903",
             "country": "https://www.wikidata.org/wiki/Q5771903"
           },
           "id": 249383,
-          "name": "Claudio Corvalán"
+          "name": "Claudio Corvalán",
+          "position": "D"
         }
       },
       "team": {
@@ -1427,12 +1429,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q20994852",
           "fetchedAt": "2026-12-04T01:46:29.699Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q20994852",
             "birthDate": "https://www.wikidata.org/wiki/Q20994852",
             "country": "https://www.wikidata.org/wiki/Q20994852",
             "countryBasis": "sporting national association"
           },
           "id": 791146,
-          "name": "Daniel Franco"
+          "name": "Daniel Franco",
+          "position": "D"
         }
       },
       "team": {
@@ -1678,12 +1682,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q7030344",
           "fetchedAt": "2026-12-04T01:48:57.965Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q7030344",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q7030344",
             "birthDate": "https://www.wikidata.org/wiki/Q7030344",
             "country": "https://www.wikidata.org/wiki/Q7030344",
             "countryBasis": "citizenship"
           },
           "id": 1185165,
-          "name": "Nicolás Caprio"
+          "name": "Nicolás Caprio",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -2055,12 +2065,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q926353",
           "fetchedAt": "2026-12-04T01:45:40.155Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q926353",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q926353",
             "birthDate": "https://www.wikidata.org/wiki/Q926353",
             "heightCm": "https://www.wikidata.org/wiki/Q926353",
             "country": "https://www.wikidata.org/wiki/Q926353"
           },
           "id": 33958,
-          "name": "Enzo Pérez"
+          "name": "Enzo Pérez",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -2194,12 +2210,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q60735821",
           "fetchedAt": "2026-12-04T01:47:28.322Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q60735821",
             "birthDate": "https://www.wikidata.org/wiki/Q60735821",
             "heightCm": "https://www.wikidata.org/wiki/Q60735821",
             "country": "https://www.wikidata.org/wiki/Q60735821"
           },
           "id": 933171,
-          "name": "Franco Ferrari"
+          "name": "Franco Ferrari",
+          "position": "D"
         }
       },
       "team": {
@@ -2712,13 +2730,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q28006771",
           "fetchedAt": "2026-12-04T01:46:29.699Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q28006771",
             "birthDate": "https://www.wikidata.org/wiki/Q28006771",
             "heightCm": "https://www.wikidata.org/wiki/Q28006771",
             "country": "https://www.wikidata.org/wiki/Q28006771",
             "countryBasis": "citizenship"
           },
           "id": 796581,
-          "name": "Manuel Guanini"
+          "name": "Manuel Guanini",
+          "position": "D"
         }
       },
       "team": {
@@ -3098,13 +3118,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q116168715",
           "fetchedAt": "2026-12-04T01:48:20.176Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q116168715",
             "birthDate": "https://www.wikidata.org/wiki/Q116168715",
             "heightCm": "https://www.wikidata.org/wiki/Q116168715",
             "country": "https://www.wikidata.org/wiki/Q116168715",
             "countryBasis": "citizenship"
           },
           "id": 1086328,
-          "name": "Brian Aguilar"
+          "name": "Brian Aguilar",
+          "position": "D"
         }
       },
       "team": {
@@ -3728,12 +3750,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q100586773",
           "fetchedAt": "2026-12-04T01:48:07.439Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q100586773",
             "birthDate": "https://www.wikidata.org/wiki/Q100586773",
             "heightCm": "https://www.wikidata.org/wiki/Q100586773",
             "country": "https://www.wikidata.org/wiki/Q100586773"
           },
           "id": 1020066,
-          "name": "Vicente Poggi"
+          "name": "Vicente Poggi",
+          "position": "M"
         }
       },
       "team": {
@@ -4245,12 +4269,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q61651042",
           "fetchedAt": "2026-12-04T01:47:57.323Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q61651042",
             "birthDate": "https://www.wikidata.org/wiki/Q61651042",
             "heightCm": "https://www.wikidata.org/wiki/Q61651042",
             "country": "https://www.wikidata.org/wiki/Q61651042"
           },
           "id": 994452,
-          "name": "Martin Pino"
+          "name": "Martin Pino",
+          "position": "F"
         }
       },
       "team": {
@@ -4640,12 +4666,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q62078244",
           "fetchedAt": "2026-12-04T01:47:41.392Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q62078244",
             "birthDate": "https://www.wikidata.org/wiki/Q62078244",
             "country": "https://www.wikidata.org/wiki/Q62078244",
             "countryBasis": "citizenship"
           },
           "id": 971170,
-          "name": "Agustín Bindella"
+          "name": "Agustín Bindella",
+          "position": "D"
         }
       },
       "team": {
@@ -4778,12 +4806,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q61050028",
           "fetchedAt": "2026-12-04T01:47:41.392Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q61050028",
             "birthDate": "https://www.wikidata.org/wiki/Q61050028",
             "country": "https://www.wikidata.org/wiki/Q61050028",
             "countryBasis": "sporting national association"
           },
           "id": 966531,
-          "name": "Joaquín Novillo"
+          "name": "Joaquín Novillo",
+          "position": "D"
         }
       },
       "team": {
@@ -5409,13 +5439,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q19293196",
           "fetchedAt": "2026-12-04T01:45:49.152Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q19293196",
             "birthDate": "https://www.wikidata.org/wiki/Q19293196",
             "heightCm": "https://www.wikidata.org/wiki/Q19293196",
             "country": "https://www.wikidata.org/wiki/Q19293196",
             "countryBasis": "citizenship"
           },
           "id": 147605,
-          "name": "Diego Viera"
+          "name": "Diego Viera",
+          "position": "D"
         }
       },
       "team": {
@@ -6777,13 +6809,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5888457",
           "fetchedAt": "2026-12-04T01:46:02.327Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5888457",
             "birthDate": "https://www.wikidata.org/wiki/Q5888457",
             "heightCm": "https://www.wikidata.org/wiki/Q5888457",
             "country": "https://www.wikidata.org/wiki/Q5888457",
             "countryBasis": "citizenship"
           },
           "id": 295165,
-          "name": "Guillermo Cosaro"
+          "name": "Guillermo Cosaro",
+          "position": "M"
         }
       },
       "team": {
@@ -6914,12 +6948,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q65030091",
           "fetchedAt": "2026-12-04T01:46:46.794Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q65030091",
             "birthDate": "https://www.wikidata.org/wiki/Q65030091",
             "country": "https://www.wikidata.org/wiki/Q65030091",
             "countryBasis": "citizenship"
           },
           "id": 842865,
-          "name": "Ricardo Blanco"
+          "name": "Ricardo Blanco",
+          "position": "M"
         }
       },
       "team": {
@@ -7057,12 +7093,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q7454450",
           "fetchedAt": "2026-12-04T01:45:44.854Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q7454450",
             "birthDate": "https://www.wikidata.org/wiki/Q7454450",
             "heightCm": "https://www.wikidata.org/wiki/Q7454450",
             "country": "https://www.wikidata.org/wiki/Q7454450"
           },
           "id": 122616,
-          "name": "Sergio Vittor"
+          "name": "Sergio Vittor",
+          "position": "M"
         }
       },
       "team": {
@@ -7195,12 +7233,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5853782",
           "fetchedAt": "2026-12-04T01:45:57.488Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5853782",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q5853782",
             "birthDate": "https://www.wikidata.org/wiki/Q5853782",
             "country": "https://www.wikidata.org/wiki/Q5853782",
             "countryBasis": "citizenship"
           },
           "id": 249639,
-          "name": "Ezequiel Mastrolia"
+          "name": "Ezequiel Mastrolia",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -7458,13 +7502,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q18881651",
           "fetchedAt": "2026-12-04T01:46:13.018Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q18881651",
             "birthDate": "https://www.wikidata.org/wiki/Q18881651",
             "heightCm": "https://www.wikidata.org/wiki/Q18881651",
             "country": "https://www.wikidata.org/wiki/Q18881651",
             "countryBasis": "citizenship"
           },
           "id": 358966,
-          "name": "Rodrigo Moreira"
+          "name": "Rodrigo Moreira",
+          "position": "D"
         }
       },
       "team": {
@@ -8364,12 +8410,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q62946411",
           "fetchedAt": "2026-12-04T01:47:45.313Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q62946411",
             "birthDate": "https://www.wikidata.org/wiki/Q62946411",
             "country": "https://www.wikidata.org/wiki/Q62946411",
             "countryBasis": "citizenship"
           },
           "id": 980767,
-          "name": "Brandon Cortés"
+          "name": "Brandon Cortés",
+          "position": "M"
         }
       },
       "team": {
@@ -8875,12 +8923,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q19047002",
           "fetchedAt": "2026-12-04T01:46:22.744Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q19047002",
             "heightCm": "https://www.wikidata.org/wiki/Q19047002",
             "country": "https://www.wikidata.org/wiki/Q19047002",
             "countryBasis": "sporting national association"
           },
           "id": 789438,
-          "name": "Cristian Guanca"
+          "name": "Cristian Guanca",
+          "position": "F"
         }
       },
       "team": {
@@ -9382,13 +9432,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q6042220",
           "fetchedAt": "2026-12-04T01:46:07.030Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q6042220",
             "birthDate": "https://www.wikidata.org/wiki/Q6042220",
             "heightCm": "https://www.wikidata.org/wiki/Q6042220",
             "country": "https://www.wikidata.org/wiki/Q6042220",
             "countryBasis": "citizenship"
           },
           "id": 340839,
-          "name": "Nicolás Ferreyra"
+          "name": "Nicolás Ferreyra",
+          "position": "D"
         }
       },
       "team": {
@@ -9642,12 +9694,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q116410175",
           "fetchedAt": "2026-12-04T01:47:53.402Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q116410175",
             "birthDate": "https://www.wikidata.org/wiki/Q116410175",
             "country": "https://www.wikidata.org/wiki/Q116410175",
             "countryBasis": "citizenship"
           },
           "id": 992108,
-          "name": "Walter Rueda"
+          "name": "Walter Rueda",
+          "position": "M"
         }
       },
       "team": {
@@ -9781,12 +9835,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q27306018",
           "fetchedAt": "2026-12-04T01:46:17.332Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q27306018",
             "birthDate": "https://www.wikidata.org/wiki/Q27306018",
             "heightCm": "https://www.wikidata.org/wiki/Q27306018",
             "country": "https://www.wikidata.org/wiki/Q27306018"
           },
           "id": 546342,
-          "name": "Julián Marchioni"
+          "name": "Julián Marchioni",
+          "position": "D"
         }
       },
       "team": {
@@ -9919,12 +9975,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q63700028",
           "fetchedAt": "2026-12-04T01:48:57.965Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q63700028",
             "birthDate": "https://www.wikidata.org/wiki/Q63700028",
             "country": "https://www.wikidata.org/wiki/Q63700028",
             "countryBasis": "citizenship"
           },
           "id": 1183699,
-          "name": "Lucas Faggioli"
+          "name": "Lucas Faggioli",
+          "position": "D"
         }
       },
       "team": {
@@ -10303,12 +10361,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q20650499",
           "fetchedAt": "2026-12-04T01:45:53.495Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q20650499",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q20650499",
             "birthDate": "https://www.wikidata.org/wiki/Q20650499",
             "country": "https://www.wikidata.org/wiki/Q20650499",
             "countryBasis": "citizenship"
           },
           "id": 155696,
-          "name": "Bruno Galvan"
+          "name": "Bruno Galvan",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -10440,13 +10504,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q27119612",
           "fetchedAt": "2026-12-04T01:46:29.699Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q27119612",
             "birthDate": "https://www.wikidata.org/wiki/Q27119612",
             "heightCm": "https://www.wikidata.org/wiki/Q27119612",
             "country": "https://www.wikidata.org/wiki/Q27119612",
             "countryBasis": "citizenship"
           },
           "id": 792153,
-          "name": "Gustavo Canto"
+          "name": "Gustavo Canto",
+          "position": "D"
         }
       },
       "team": {
@@ -10957,12 +11023,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q64009329",
           "fetchedAt": "2026-12-04T01:47:41.392Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q64009329",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q64009329",
             "birthDate": "https://www.wikidata.org/wiki/Q64009329",
             "country": "https://www.wikidata.org/wiki/Q64009329",
             "countryBasis": "citizenship"
           },
           "id": 974649,
-          "name": "Tomás Giménez"
+          "name": "Tomás Giménez",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -11095,12 +11167,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q113586402",
           "fetchedAt": "2026-12-04T01:47:57.323Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q113586402",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q113586402",
             "birthDate": "https://www.wikidata.org/wiki/Q113586402",
             "country": "https://www.wikidata.org/wiki/Q113586402",
             "countryBasis": "sporting national association"
           },
           "id": 993236,
-          "name": "Emiliano González"
+          "name": "Emiliano González",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -11234,13 +11312,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q99537800",
           "fetchedAt": "2026-12-04T01:48:07.439Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q99537800",
             "birthDate": "https://www.wikidata.org/wiki/Q99537800",
             "heightCm": "https://www.wikidata.org/wiki/Q99537800",
             "country": "https://www.wikidata.org/wiki/Q99537800",
             "countryBasis": "citizenship"
           },
           "id": 1016645,
-          "name": "Facundo Giacopuzzi"
+          "name": "Facundo Giacopuzzi",
+          "position": "D"
         }
       },
       "team": {
@@ -11494,13 +11574,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q59180236",
           "fetchedAt": "2026-12-04T01:47:05.486Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q59180236",
             "birthDate": "https://www.wikidata.org/wiki/Q59180236",
             "heightCm": "https://www.wikidata.org/wiki/Q59180236",
             "country": "https://www.wikidata.org/wiki/Q59180236",
             "countryBasis": "citizenship"
           },
           "id": 882666,
-          "name": "Enzo Gaggi"
+          "name": "Enzo Gaggi",
+          "position": "M"
         }
       },
       "team": {
@@ -11634,12 +11716,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q2711913",
           "fetchedAt": "2026-12-04T01:45:40.155Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q2711913",
             "birthDate": "https://www.wikidata.org/wiki/Q2711913",
             "heightCm": "https://www.wikidata.org/wiki/Q2711913",
             "country": "https://www.wikidata.org/wiki/Q2711913"
           },
           "id": 22986,
-          "name": "Gustavo Cabral"
+          "name": "Gustavo Cabral",
+          "position": "D"
         }
       },
       "team": {
@@ -12015,13 +12099,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q55281061",
           "fetchedAt": "2026-12-04T01:47:15.779Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q55281061",
             "birthDate": "https://www.wikidata.org/wiki/Q55281061",
             "heightCm": "https://www.wikidata.org/wiki/Q55281061",
             "country": "https://www.wikidata.org/wiki/Q55281061",
             "countryBasis": "citizenship"
           },
           "id": 913607,
-          "name": "Joaquín Varela"
+          "name": "Joaquín Varela",
+          "position": "D"
         }
       },
       "team": {
@@ -13074,13 +13160,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q58754761",
           "fetchedAt": "2026-12-04T01:47:32.680Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q58754761",
             "birthDate": "https://www.wikidata.org/wiki/Q58754761",
             "heightCm": "https://www.wikidata.org/wiki/Q58754761",
             "country": "https://www.wikidata.org/wiki/Q58754761",
             "countryBasis": "citizenship"
           },
           "id": 941083,
-          "name": "Julián Marcioni"
+          "name": "Julián Marcioni",
+          "position": "F"
         }
       },
       "team": {
@@ -13722,13 +13810,19 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q125260363",
           "fetchedAt": "2026-12-04T01:48:07.439Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q125260363",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q125260363",
             "birthDate": "https://www.wikidata.org/wiki/Q125260363",
             "heightCm": "https://www.wikidata.org/wiki/Q125260363",
             "country": "https://www.wikidata.org/wiki/Q125260363",
             "countryBasis": "citizenship"
           },
           "id": 1018448,
-          "name": "Nahuel Manganelli"
+          "name": "Nahuel Manganelli",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -13984,13 +14078,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q52418791",
           "fetchedAt": "2026-12-04T01:47:01.178Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q52418791",
             "birthDate": "https://www.wikidata.org/wiki/Q52418791",
             "heightCm": "https://www.wikidata.org/wiki/Q52418791",
             "country": "https://www.wikidata.org/wiki/Q52418791",
             "countryBasis": "citizenship"
           },
           "id": 875305,
-          "name": "Nicolás Thaller"
+          "name": "Nicolás Thaller",
+          "position": "D"
         }
       },
       "team": {
@@ -14245,13 +14341,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q26255184",
           "fetchedAt": "2026-12-04T01:47:41.392Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q26255184",
             "birthDate": "https://www.wikidata.org/wiki/Q26255184",
             "heightCm": "https://www.wikidata.org/wiki/Q26255184",
             "country": "https://www.wikidata.org/wiki/Q26255184",
             "countryBasis": "citizenship"
           },
           "id": 974033,
-          "name": "Dixon Renteria"
+          "name": "Dixon Renteria",
+          "position": "D"
         }
       },
       "team": {
@@ -14748,12 +14846,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q51966261",
           "fetchedAt": "2026-12-04T01:46:56.375Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q51966261",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q51966261",
             "birthDate": "https://www.wikidata.org/wiki/Q51966261",
             "country": "https://www.wikidata.org/wiki/Q51966261",
             "countryBasis": "citizenship"
           },
           "id": 872392,
-          "name": "Alan Sosa"
+          "name": "Alan Sosa",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -15515,13 +15619,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q88835011",
           "fetchedAt": "2026-12-04T01:48:07.439Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q88835011",
             "birthDate": "https://www.wikidata.org/wiki/Q88835011",
             "heightCm": "https://www.wikidata.org/wiki/Q88835011",
             "country": "https://www.wikidata.org/wiki/Q88835011",
             "countryBasis": "citizenship"
           },
           "id": 1017439,
-          "name": "Thomas Ortega"
+          "name": "Thomas Ortega",
+          "position": "D"
         }
       },
       "team": {
@@ -15654,12 +15760,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q3876513",
           "fetchedAt": "2026-12-04T01:47:28.322Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q3876513",
             "birthDate": "https://www.wikidata.org/wiki/Q3876513",
             "country": "https://www.wikidata.org/wiki/Q3876513",
             "countryBasis": "citizenship"
           },
           "id": 932870,
-          "name": "Alan Perez"
+          "name": "Alan Perez",
+          "position": "D"
         }
       },
       "team": {
@@ -15798,12 +15906,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q2143747",
           "fetchedAt": "2026-12-04T01:45:44.854Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q2143747",
             "birthDate": "https://www.wikidata.org/wiki/Q2143747",
             "heightCm": "https://www.wikidata.org/wiki/Q2143747",
             "country": "https://www.wikidata.org/wiki/Q2143747"
           },
           "id": 121973,
-          "name": "Pablo Chavarría"
+          "name": "Pablo Chavarría",
+          "position": "F"
         }
       },
       "team": {
@@ -16060,13 +16170,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5390427",
           "fetchedAt": "2026-12-04T01:46:02.327Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5390427",
             "birthDate": "https://www.wikidata.org/wiki/Q5390427",
             "heightCm": "https://www.wikidata.org/wiki/Q5390427",
             "country": "https://www.wikidata.org/wiki/Q5390427",
             "countryBasis": "citizenship"
           },
           "id": 257455,
-          "name": "Alan Aguirre"
+          "name": "Alan Aguirre",
+          "position": "D"
         }
       },
       "team": {
@@ -16197,10 +16309,12 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q58304180",
           "fetchedAt": "2026-12-04T01:47:32.680Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q58304180",
             "birthDate": "https://www.wikidata.org/wiki/Q58304180"
           },
           "id": 941410,
-          "name": "Brian Blando"
+          "name": "Brian Blando",
+          "position": "F"
         }
       },
       "team": {
@@ -16335,13 +16449,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q16301491",
           "fetchedAt": "2026-12-04T01:46:22.744Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q16301491",
             "birthDate": "https://www.wikidata.org/wiki/Q16301491",
             "heightCm": "https://www.wikidata.org/wiki/Q16301491",
             "country": "https://www.wikidata.org/wiki/Q16301491",
             "countryBasis": "citizenship"
           },
           "id": 777343,
-          "name": "Nicolás Pantaleone"
+          "name": "Nicolás Pantaleone",
+          "position": "D"
         }
       },
       "team": {
@@ -16475,13 +16591,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q52366988",
           "fetchedAt": "2026-12-04T01:47:10.834Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q52366988",
             "birthDate": "https://www.wikidata.org/wiki/Q52366988",
             "heightCm": "https://www.wikidata.org/wiki/Q52366988",
             "country": "https://www.wikidata.org/wiki/Q52366988",
             "countryBasis": "citizenship"
           },
           "id": 896879,
-          "name": "Luciano Recalde"
+          "name": "Luciano Recalde",
+          "position": "D"
         }
       },
       "team": {
@@ -16751,13 +16869,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q52383913",
           "fetchedAt": "2026-12-04T01:47:05.486Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q52383913",
             "birthDate": "https://www.wikidata.org/wiki/Q52383913",
             "heightCm": "https://www.wikidata.org/wiki/Q52383913",
             "country": "https://www.wikidata.org/wiki/Q52383913",
             "countryBasis": "citizenship"
           },
           "id": 879873,
-          "name": "Diego Becker"
+          "name": "Diego Becker",
+          "position": "M"
         }
       },
       "team": {
@@ -17014,12 +17134,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q22134068",
           "fetchedAt": "2026-12-04T01:46:42.749Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q22134068",
             "birthDate": "https://www.wikidata.org/wiki/Q22134068",
             "heightCm": "https://www.wikidata.org/wiki/Q22134068",
             "country": "https://www.wikidata.org/wiki/Q22134068"
           },
           "id": 830657,
-          "name": "Lautaro Montoya"
+          "name": "Lautaro Montoya",
+          "position": "D"
         }
       },
       "team": {
@@ -17266,13 +17388,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q60048929",
           "fetchedAt": "2026-12-04T01:48:12.165Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q60048929",
             "birthDate": "https://www.wikidata.org/wiki/Q60048929",
             "heightCm": "https://www.wikidata.org/wiki/Q60048929",
             "country": "https://www.wikidata.org/wiki/Q60048929",
             "countryBasis": "citizenship"
           },
           "id": 1021876,
-          "name": "Agustín Lavezzi"
+          "name": "Agustín Lavezzi",
+          "position": "M"
         }
       },
       "team": {
@@ -17651,12 +17775,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q2838297",
           "fetchedAt": "2026-12-04T01:46:02.327Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q2838297",
             "heightCm": "https://www.wikidata.org/wiki/Q2838297",
             "country": "https://www.wikidata.org/wiki/Q2838297",
             "countryBasis": "citizenship"
           },
           "id": 257461,
-          "name": "Fernando Evangelista"
+          "name": "Fernando Evangelista",
+          "position": "D"
         }
       },
       "team": {
@@ -17913,13 +18039,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5318718",
           "fetchedAt": "2026-12-04T01:45:49.152Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5318718",
             "birthDate": "https://www.wikidata.org/wiki/Q5318718",
             "heightCm": "https://www.wikidata.org/wiki/Q5318718",
             "country": "https://www.wikidata.org/wiki/Q5318718",
             "countryBasis": "citizenship"
           },
           "id": 128384,
-          "name": "Dylan Gissi"
+          "name": "Dylan Gissi",
+          "position": "D"
         }
       },
       "team": {
@@ -18052,12 +18180,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5857709",
           "fetchedAt": "2026-12-04T01:45:57.488Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5857709",
             "birthDate": "https://www.wikidata.org/wiki/Q5857709",
             "heightCm": "https://www.wikidata.org/wiki/Q5857709",
             "country": "https://www.wikidata.org/wiki/Q5857709"
           },
           "id": 221902,
-          "name": "Federico Lértora"
+          "name": "Federico Lértora",
+          "position": "M"
         }
       },
       "team": {
@@ -18190,12 +18320,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q63456214",
           "fetchedAt": "2026-12-04T01:48:29.090Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q63456214",
             "birthDate": "https://www.wikidata.org/wiki/Q63456214",
             "country": "https://www.wikidata.org/wiki/Q63456214",
             "countryBasis": "citizenship"
           },
           "id": 1109995,
-          "name": "Gonzalo Paz"
+          "name": "Gonzalo Paz",
+          "position": "D"
         }
       },
       "team": {
@@ -18571,12 +18703,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q60194901",
           "fetchedAt": "2026-12-04T01:47:41.392Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q60194901",
             "birthDate": "https://www.wikidata.org/wiki/Q60194901",
             "country": "https://www.wikidata.org/wiki/Q60194901",
             "countryBasis": "citizenship"
           },
           "id": 971190,
-          "name": "Matias Kabalin"
+          "name": "Matias Kabalin",
+          "position": "M"
         }
       },
       "team": {
@@ -18707,12 +18841,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q66490594",
           "fetchedAt": "2026-12-04T01:48:24.964Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q66490594",
             "birthDate": "https://www.wikidata.org/wiki/Q66490594",
             "country": "https://www.wikidata.org/wiki/Q66490594",
             "countryBasis": "citizenship"
           },
           "id": 1097567,
-          "name": "Lucas Ambrogio"
+          "name": "Lucas Ambrogio",
+          "position": "F"
         }
       },
       "team": {
@@ -18968,12 +19104,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q60780638",
           "fetchedAt": "2026-12-04T01:47:19.986Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q60780638",
             "birthDate": "https://www.wikidata.org/wiki/Q60780638",
             "heightCm": "https://www.wikidata.org/wiki/Q60780638",
             "country": "https://www.wikidata.org/wiki/Q60780638"
           },
           "id": 922441,
-          "name": "Agustín Obando"
+          "name": "Agustín Obando",
+          "position": "F"
         }
       },
       "team": {
@@ -19230,12 +19368,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q60728182",
           "fetchedAt": "2026-12-04T01:47:28.322Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q60728182",
             "birthDate": "https://www.wikidata.org/wiki/Q60728182",
             "heightCm": "https://www.wikidata.org/wiki/Q60728182",
             "country": "https://www.wikidata.org/wiki/Q60728182"
           },
           "id": 932903,
-          "name": "Federico Rasmussen"
+          "name": "Federico Rasmussen",
+          "position": "D"
         }
       },
       "team": {
@@ -20015,12 +20155,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q102213703",
           "fetchedAt": "2026-12-04T01:48:20.176Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q102213703",
             "birthDate": "https://www.wikidata.org/wiki/Q102213703",
             "heightCm": "https://www.wikidata.org/wiki/Q102213703",
             "country": "https://www.wikidata.org/wiki/Q102213703"
           },
           "id": 1086963,
-          "name": "Tomás Pozzo"
+          "name": "Tomás Pozzo",
+          "position": "M"
         }
       },
       "team": {
@@ -20412,12 +20554,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q60694839",
           "fetchedAt": "2026-12-04T01:47:05.486Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q60694839",
             "birthDate": "https://www.wikidata.org/wiki/Q60694839",
             "country": "https://www.wikidata.org/wiki/Q60694839",
             "countryBasis": "citizenship"
           },
           "id": 883236,
-          "name": "Ariel Kippes"
+          "name": "Ariel Kippes",
+          "position": "D"
         }
       },
       "team": {
@@ -20551,12 +20695,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q78516343",
           "fetchedAt": "2026-12-04T01:48:03.220Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q78516343",
             "birthDate": "https://www.wikidata.org/wiki/Q78516343",
             "heightCm": "https://www.wikidata.org/wiki/Q78516343",
             "country": "https://www.wikidata.org/wiki/Q78516343"
           },
           "id": 1003027,
-          "name": "Tomas Lecanda"
+          "name": "Tomas Lecanda",
+          "position": "D"
         }
       },
       "team": {
@@ -20690,12 +20836,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q4985059",
           "fetchedAt": "2026-12-04T01:45:44.854Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q4985059",
             "birthDate": "https://www.wikidata.org/wiki/Q4985059",
             "country": "https://www.wikidata.org/wiki/Q4985059",
             "countryBasis": "citizenship"
           },
           "id": 79711,
-          "name": "Sebastian Gonzalez"
+          "name": "Sebastian Gonzalez",
+          "position": "M"
         }
       },
       "team": {
@@ -20828,12 +20976,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q65029423",
           "fetchedAt": "2026-12-04T01:48:29.090Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q65029423",
             "birthDate": "https://www.wikidata.org/wiki/Q65029423",
             "country": "https://www.wikidata.org/wiki/Q65029423",
             "countryBasis": "citizenship"
           },
           "id": 1110290,
-          "name": "Milton Ramos"
+          "name": "Milton Ramos",
+          "position": "D"
         }
       },
       "team": {
@@ -20967,12 +21117,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q102046840",
           "fetchedAt": "2026-12-04T01:48:20.176Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q102046840",
             "birthDate": "https://www.wikidata.org/wiki/Q102046840",
             "country": "https://www.wikidata.org/wiki/Q102046840",
             "countryBasis": "sporting national association"
           },
           "id": 1084975,
-          "name": "Ramiro Luna"
+          "name": "Ramiro Luna",
+          "position": "M"
         }
       },
       "team": {
@@ -21226,12 +21378,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q6439262",
           "fetchedAt": "2026-12-04T01:47:28.322Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q6439262",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q6439262",
             "birthDate": "https://www.wikidata.org/wiki/Q6439262",
             "country": "https://www.wikidata.org/wiki/Q6439262",
             "countryBasis": "citizenship"
           },
           "id": 932936,
-          "name": "Germán Salort"
+          "name": "Germán Salort",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -22885,13 +23043,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q56438103",
           "fetchedAt": "2026-12-04T01:47:15.779Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q56438103",
             "birthDate": "https://www.wikidata.org/wiki/Q56438103",
             "heightCm": "https://www.wikidata.org/wiki/Q56438103",
             "country": "https://www.wikidata.org/wiki/Q56438103",
             "countryBasis": "citizenship"
           },
           "id": 900191,
-          "name": "Emanuel Iñíguez"
+          "name": "Emanuel Iñíguez",
+          "position": "D"
         }
       },
       "team": {
@@ -23149,13 +23309,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q109960552",
           "fetchedAt": "2026-12-04T01:48:33.039Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q109960552",
             "birthDate": "https://www.wikidata.org/wiki/Q109960552",
             "heightCm": "https://www.wikidata.org/wiki/Q109960552",
             "country": "https://www.wikidata.org/wiki/Q109960552",
             "countryBasis": "citizenship"
           },
           "id": 1117089,
-          "name": "Nazareno Fúnez"
+          "name": "Nazareno Fúnez",
+          "position": "F"
         }
       },
       "team": {
@@ -24187,12 +24349,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5859939",
           "fetchedAt": "2026-12-04T01:45:49.152Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5859939",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q5859939",
             "birthDate": "https://www.wikidata.org/wiki/Q5859939",
             "heightCm": "https://www.wikidata.org/wiki/Q5859939",
             "country": "https://www.wikidata.org/wiki/Q5859939"
           },
           "id": 122718,
-          "name": "Fernando Monetti"
+          "name": "Fernando Monetti",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -24707,13 +24875,19 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q50873972",
           "fetchedAt": "2026-12-04T01:46:51.796Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q50873972",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q50873972",
             "birthDate": "https://www.wikidata.org/wiki/Q50873972",
             "heightCm": "https://www.wikidata.org/wiki/Q50873972",
             "country": "https://www.wikidata.org/wiki/Q50873972",
             "countryBasis": "citizenship"
           },
           "id": 849173,
-          "name": "Sebastian Anchoverri"
+          "name": "Sebastian Anchoverri",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -25367,12 +25541,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q124375940",
           "fetchedAt": "2026-12-04T01:48:20.176Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q124375940",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q124375940",
             "birthDate": "https://www.wikidata.org/wiki/Q124375940",
             "heightCm": "https://www.wikidata.org/wiki/Q124375940",
             "country": "https://www.wikidata.org/wiki/Q124375940"
           },
           "id": 1087040,
-          "name": "Juan Zozaya"
+          "name": "Juan Zozaya",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -25751,12 +25931,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q107737311",
           "fetchedAt": "2026-12-04T01:46:56.375Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q107737311",
             "birthDate": "https://www.wikidata.org/wiki/Q107737311",
             "country": "https://www.wikidata.org/wiki/Q107737311",
             "countryBasis": "citizenship"
           },
           "id": 871794,
-          "name": "Braian Salvareschi"
+          "name": "Braian Salvareschi",
+          "position": "M"
         }
       },
       "team": {
@@ -26013,12 +26195,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q20681039",
           "fetchedAt": "2026-12-04T01:46:07.030Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q20681039",
             "birthDate": "https://www.wikidata.org/wiki/Q20681039",
             "heightCm": "https://www.wikidata.org/wiki/Q20681039",
             "country": "https://www.wikidata.org/wiki/Q20681039"
           },
           "id": 341077,
-          "name": "Walter Montoya"
+          "name": "Walter Montoya",
+          "position": "M"
         }
       },
       "team": {
@@ -26152,12 +26336,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q2467210",
           "fetchedAt": "2026-12-04T01:45:49.152Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q2467210",
             "birthDate": "https://www.wikidata.org/wiki/Q2467210",
             "heightCm": "https://www.wikidata.org/wiki/Q2467210",
             "country": "https://www.wikidata.org/wiki/Q2467210"
           },
           "id": 140103,
-          "name": "Pier Barrios"
+          "name": "Pier Barrios",
+          "position": "D"
         }
       },
       "team": {
@@ -26291,13 +26477,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q21209143",
           "fetchedAt": "2026-12-04T01:46:29.699Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q21209143",
             "birthDate": "https://www.wikidata.org/wiki/Q21209143",
             "heightCm": "https://www.wikidata.org/wiki/Q21209143",
             "country": "https://www.wikidata.org/wiki/Q21209143",
             "countryBasis": "citizenship"
           },
           "id": 796601,
-          "name": "Julian Vitale"
+          "name": "Julian Vitale",
+          "position": "M"
         }
       },
       "team": {
@@ -26569,13 +26757,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q28151679",
           "fetchedAt": "2026-12-04T01:46:46.794Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q28151679",
             "birthDate": "https://www.wikidata.org/wiki/Q28151679",
             "heightCm": "https://www.wikidata.org/wiki/Q28151679",
             "country": "https://www.wikidata.org/wiki/Q28151679",
             "countryBasis": "citizenship"
           },
           "id": 834022,
-          "name": "Mauro Albertengo"
+          "name": "Mauro Albertengo",
+          "position": "F"
         }
       },
       "team": {
@@ -26951,12 +27141,16 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q21620977",
           "fetchedAt": "2026-12-04T01:46:56.375Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q21620977",
+            "preferredFoot": "https://www.wikidata.org/wiki/Q21620977",
             "birthDate": "https://www.wikidata.org/wiki/Q21620977",
             "heightCm": "https://www.wikidata.org/wiki/Q21620977",
             "country": "https://www.wikidata.org/wiki/Q21620977"
           },
           "id": 860000,
-          "name": "Nicolás Caro Torres"
+          "name": "Nicolás Caro Torres",
+          "position": "D",
+          "preferredFoot": "Left"
         }
       },
       "team": {
@@ -27093,12 +27287,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q21207416",
           "fetchedAt": "2026-12-04T01:46:22.744Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q21207416",
             "heightCm": "https://www.wikidata.org/wiki/Q21207416",
             "country": "https://www.wikidata.org/wiki/Q21207416",
             "countryBasis": "sporting national association"
           },
           "id": 594426,
-          "name": "Esteban Burgos"
+          "name": "Esteban Burgos",
+          "position": "D"
         }
       },
       "team": {
@@ -27230,13 +27426,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q21180939",
           "fetchedAt": "2026-12-04T01:46:17.332Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q21180939",
             "birthDate": "https://www.wikidata.org/wiki/Q21180939",
             "heightCm": "https://www.wikidata.org/wiki/Q21180939",
             "country": "https://www.wikidata.org/wiki/Q21180939",
             "countryBasis": "citizenship"
           },
           "id": 581666,
-          "name": "Mauricio Asenjo"
+          "name": "Mauricio Asenjo",
+          "position": "F"
         }
       },
       "team": {
@@ -27370,12 +27568,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q50365682",
           "fetchedAt": "2026-12-04T01:46:17.332Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q50365682",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q50365682",
             "birthDate": "https://www.wikidata.org/wiki/Q50365682",
             "heightCm": "https://www.wikidata.org/wiki/Q50365682",
             "country": "https://www.wikidata.org/wiki/Q50365682"
           },
           "id": 551382,
-          "name": "Roberto Ramírez"
+          "name": "Roberto Ramírez",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -28645,12 +28849,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5932307",
           "fetchedAt": "2026-12-04T01:46:22.744Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5932307",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q5932307",
             "birthDate": "https://www.wikidata.org/wiki/Q5932307",
             "country": "https://www.wikidata.org/wiki/Q5932307",
             "countryBasis": "sporting national association"
           },
           "id": 789396,
-          "name": "Joaquin Matias Papaleo"
+          "name": "Joaquin Matias Papaleo",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -28905,12 +29115,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q2304641",
           "fetchedAt": "2026-12-04T01:45:40.155Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q2304641",
             "birthDate": "https://www.wikidata.org/wiki/Q2304641",
             "heightCm": "https://www.wikidata.org/wiki/Q2304641",
             "country": "https://www.wikidata.org/wiki/Q2304641"
           },
           "id": 38784,
-          "name": "Gabriel Hauche"
+          "name": "Gabriel Hauche",
+          "position": "F"
         }
       },
       "team": {
@@ -29043,12 +29255,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q59240332",
           "fetchedAt": "2026-12-04T01:47:28.322Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q59240332",
             "birthDate": "https://www.wikidata.org/wiki/Q59240332",
             "country": "https://www.wikidata.org/wiki/Q59240332",
             "countryBasis": "citizenship"
           },
           "id": 933181,
-          "name": "Matías Cortave"
+          "name": "Matías Cortave",
+          "position": "D"
         }
       },
       "team": {
@@ -29302,12 +29516,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q25408541",
           "fetchedAt": "2026-12-04T01:46:46.794Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q25408541",
             "birthDate": "https://www.wikidata.org/wiki/Q25408541",
             "country": "https://www.wikidata.org/wiki/Q25408541",
             "countryBasis": "citizenship"
           },
           "id": 838306,
-          "name": "Kevin Ceceri"
+          "name": "Kevin Ceceri",
+          "position": "D"
         }
       },
       "team": {
@@ -29687,13 +29903,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q61989606",
           "fetchedAt": "2026-12-04T01:47:28.322Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q61989606",
             "birthDate": "https://www.wikidata.org/wiki/Q61989606",
             "heightCm": "https://www.wikidata.org/wiki/Q61989606",
             "country": "https://www.wikidata.org/wiki/Q61989606",
             "countryBasis": "citizenship"
           },
           "id": 939949,
-          "name": "Juan Orellana"
+          "name": "Juan Orellana",
+          "position": "D"
         }
       },
       "team": {
@@ -30944,12 +31162,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5408146",
           "fetchedAt": "2026-12-04T01:45:49.152Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5408146",
             "birthDate": "https://www.wikidata.org/wiki/Q5408146",
             "heightCm": "https://www.wikidata.org/wiki/Q5408146",
             "country": "https://www.wikidata.org/wiki/Q5408146"
           },
           "id": 147576,
-          "name": "Emanuel Aguilera"
+          "name": "Emanuel Aguilera",
+          "position": "D"
         }
       },
       "team": {
@@ -31221,13 +31441,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q61245671",
           "fetchedAt": "2026-12-04T01:47:28.322Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q61245671",
             "birthDate": "https://www.wikidata.org/wiki/Q61245671",
             "heightCm": "https://www.wikidata.org/wiki/Q61245671",
             "country": "https://www.wikidata.org/wiki/Q61245671",
             "countryBasis": "citizenship"
           },
           "id": 933157,
-          "name": "Julián Navas Granados"
+          "name": "Julián Navas Granados",
+          "position": "D"
         }
       },
       "team": {
@@ -31357,10 +31579,12 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q58973359",
           "fetchedAt": "2026-12-04T01:47:28.322Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q58973359",
             "birthDate": "https://www.wikidata.org/wiki/Q58973359"
           },
           "id": 932094,
-          "name": "Marcos Ulises Abreliano"
+          "name": "Marcos Ulises Abreliano",
+          "position": "D"
         }
       },
       "team": {
@@ -32137,12 +32361,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q102037694",
           "fetchedAt": "2026-12-04T01:48:15.994Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q102037694",
             "birthDate": "https://www.wikidata.org/wiki/Q102037694",
             "heightCm": "https://www.wikidata.org/wiki/Q102037694",
             "country": "https://www.wikidata.org/wiki/Q102037694"
           },
           "id": 1065612,
-          "name": "Tomás Castro Ponce"
+          "name": "Tomás Castro Ponce",
+          "position": "M"
         }
       },
       "team": {
@@ -32275,12 +32501,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q59914236",
           "fetchedAt": "2026-12-04T01:47:37.568Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q59914236",
             "birthDate": "https://www.wikidata.org/wiki/Q59914236",
             "country": "https://www.wikidata.org/wiki/Q59914236",
             "countryBasis": "citizenship"
           },
           "id": 949675,
-          "name": "Mauro Burruchaga"
+          "name": "Mauro Burruchaga",
+          "position": "M"
         }
       },
       "team": {
@@ -32782,12 +33010,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q57056819",
           "fetchedAt": "2026-12-04T01:48:57.965Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q57056819",
             "birthDate": "https://www.wikidata.org/wiki/Q57056819",
             "country": "https://www.wikidata.org/wiki/Q57056819",
             "countryBasis": "citizenship"
           },
           "id": 1182428,
-          "name": "Lautaro Gordillo"
+          "name": "Lautaro Gordillo",
+          "position": "F"
         }
       },
       "team": {
@@ -32921,13 +33151,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q22674479",
           "fetchedAt": "2026-12-04T01:46:42.749Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q22674479",
             "birthDate": "https://www.wikidata.org/wiki/Q22674479",
             "heightCm": "https://www.wikidata.org/wiki/Q22674479",
             "country": "https://www.wikidata.org/wiki/Q22674479",
             "countryBasis": "citizenship"
           },
           "id": 830656,
-          "name": "Brian Mieres"
+          "name": "Brian Mieres",
+          "position": "D"
         }
       },
       "team": {
@@ -33322,13 +33554,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5704074",
           "fetchedAt": "2026-12-04T01:46:07.030Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5704074",
             "birthDate": "https://www.wikidata.org/wiki/Q5704074",
             "heightCm": "https://www.wikidata.org/wiki/Q5704074",
             "country": "https://www.wikidata.org/wiki/Q5704074",
             "countryBasis": "citizenship"
           },
           "id": 340863,
-          "name": "Matías García"
+          "name": "Matías García",
+          "position": "M"
         }
       },
       "team": {
@@ -33841,11 +34075,13 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q59644100",
           "fetchedAt": "2026-12-04T01:47:28.322Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q59644100",
             "birthDate": "https://www.wikidata.org/wiki/Q59644100",
             "heightCm": "https://www.wikidata.org/wiki/Q59644100"
           },
           "id": 936348,
-          "name": "Ricardo Garay"
+          "name": "Ricardo Garay",
+          "position": "D"
         }
       },
       "team": {
@@ -34100,12 +34336,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q6526012",
           "fetchedAt": "2026-12-04T01:46:02.327Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q6526012",
             "birthDate": "https://www.wikidata.org/wiki/Q6526012",
             "heightCm": "https://www.wikidata.org/wiki/Q6526012",
             "country": "https://www.wikidata.org/wiki/Q6526012"
           },
           "id": 250933,
-          "name": "Leonardo Jara"
+          "name": "Leonardo Jara",
+          "position": "M"
         }
       },
       "team": {
@@ -34236,12 +34474,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q65029217",
           "fetchedAt": "2026-12-04T01:47:41.392Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q65029217",
             "birthDate": "https://www.wikidata.org/wiki/Q65029217",
             "country": "https://www.wikidata.org/wiki/Q65029217",
             "countryBasis": "citizenship"
           },
           "id": 974709,
-          "name": "Martín García"
+          "name": "Martín García",
+          "position": "D"
         }
       },
       "team": {
@@ -34759,12 +34999,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q59782070",
           "fetchedAt": "2026-12-04T01:47:32.680Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q59782070",
             "birthDate": "https://www.wikidata.org/wiki/Q59782070",
             "country": "https://www.wikidata.org/wiki/Q59782070",
             "countryBasis": "citizenship"
           },
           "id": 941471,
-          "name": "Nicolás Del Priore"
+          "name": "Nicolás Del Priore",
+          "position": "M"
         }
       },
       "team": {
@@ -35144,12 +35386,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q16300384",
           "fetchedAt": "2026-12-04T01:46:07.030Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q16300384",
             "birthDate": "https://www.wikidata.org/wiki/Q16300384",
             "heightCm": "https://www.wikidata.org/wiki/Q16300384",
             "country": "https://www.wikidata.org/wiki/Q16300384"
           },
           "id": 340013,
-          "name": "Ezequiel Parnisiari"
+          "name": "Ezequiel Parnisiari",
+          "position": "D"
         }
       },
       "team": {
@@ -36140,12 +36384,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q23668492",
           "fetchedAt": "2026-12-04T01:46:07.030Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q23668492",
             "birthDate": "https://www.wikidata.org/wiki/Q23668492",
             "heightCm": "https://www.wikidata.org/wiki/Q23668492",
             "country": "https://www.wikidata.org/wiki/Q23668492"
           },
           "id": 332777,
-          "name": "Lucas Diarte"
+          "name": "Lucas Diarte",
+          "position": "D"
         }
       },
       "team": {
@@ -36278,13 +36524,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q131830697",
           "fetchedAt": "2026-12-04T01:48:29.090Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q131830697",
             "birthDate": "https://www.wikidata.org/wiki/Q131830697",
             "heightCm": "https://www.wikidata.org/wiki/Q131830697",
             "country": "https://www.wikidata.org/wiki/Q131830697",
             "countryBasis": "citizenship"
           },
           "id": 1109640,
-          "name": "Pedro Souto"
+          "name": "Pedro Souto",
+          "position": "D"
         }
       },
       "team": {
@@ -36541,13 +36789,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5997616",
           "fetchedAt": "2026-12-04T01:45:49.152Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5997616",
             "birthDate": "https://www.wikidata.org/wiki/Q5997616",
             "heightCm": "https://www.wikidata.org/wiki/Q5997616",
             "country": "https://www.wikidata.org/wiki/Q5997616",
             "countryBasis": "citizenship"
           },
           "id": 129517,
-          "name": "Mariano Bittolo"
+          "name": "Mariano Bittolo",
+          "position": "D"
         }
       },
       "team": {
@@ -36803,12 +37053,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q58008321",
           "fetchedAt": "2026-12-04T01:47:32.680Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q58008321",
             "birthDate": "https://www.wikidata.org/wiki/Q58008321",
             "country": "https://www.wikidata.org/wiki/Q58008321",
             "countryBasis": "citizenship"
           },
           "id": 944659,
-          "name": "Santiago Briñone"
+          "name": "Santiago Briñone",
+          "position": "F"
         }
       },
       "team": {
@@ -37204,12 +37456,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q108137766",
           "fetchedAt": "2026-12-04T01:48:41.518Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q108137766",
             "birthDate": "https://www.wikidata.org/wiki/Q108137766",
             "heightCm": "https://www.wikidata.org/wiki/Q108137766",
             "country": "https://www.wikidata.org/wiki/Q108137766"
           },
           "id": 1131027,
-          "name": "Gabriel Aranda"
+          "name": "Gabriel Aranda",
+          "position": "D"
         }
       },
       "team": {
@@ -37483,13 +37737,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q17477938",
           "fetchedAt": "2026-12-04T01:46:17.332Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q17477938",
             "birthDate": "https://www.wikidata.org/wiki/Q17477938",
             "heightCm": "https://www.wikidata.org/wiki/Q17477938",
             "country": "https://www.wikidata.org/wiki/Q17477938",
             "countryBasis": "citizenship"
           },
           "id": 385318,
-          "name": "Yonatan Cabral"
+          "name": "Yonatan Cabral",
+          "position": "D"
         }
       },
       "team": {
@@ -37623,12 +37879,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q42407980",
           "fetchedAt": "2026-12-04T01:47:15.779Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q42407980",
             "birthDate": "https://www.wikidata.org/wiki/Q42407980",
             "heightCm": "https://www.wikidata.org/wiki/Q42407980",
             "country": "https://www.wikidata.org/wiki/Q42407980"
           },
           "id": 909478,
-          "name": "Nahuel Gallardo"
+          "name": "Nahuel Gallardo",
+          "position": "D"
         }
       },
       "team": {
@@ -37884,12 +38142,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q16235770",
           "fetchedAt": "2026-12-04T01:46:51.796Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q16235770",
             "birthDate": "https://www.wikidata.org/wiki/Q16235770",
             "country": "https://www.wikidata.org/wiki/Q16235770",
             "countryBasis": "citizenship"
           },
           "id": 859965,
-          "name": "Nicolás Rinaldi"
+          "name": "Nicolás Rinaldi",
+          "position": "M"
         }
       },
       "team": {
@@ -38266,12 +38526,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q62393536",
           "fetchedAt": "2026-12-04T01:47:41.392Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q62393536",
             "birthDate": "https://www.wikidata.org/wiki/Q62393536",
             "country": "https://www.wikidata.org/wiki/Q62393536",
             "countryBasis": "citizenship"
           },
           "id": 974659,
-          "name": "Facundo Castet"
+          "name": "Facundo Castet",
+          "position": "D"
         }
       },
       "team": {
@@ -38789,13 +39051,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q25407429",
           "fetchedAt": "2026-12-04T01:46:38.869Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q25407429",
             "birthDate": "https://www.wikidata.org/wiki/Q25407429",
             "heightCm": "https://www.wikidata.org/wiki/Q25407429",
             "country": "https://www.wikidata.org/wiki/Q25407429",
             "countryBasis": "citizenship"
           },
           "id": 815133,
-          "name": "Matias Noble"
+          "name": "Matias Noble",
+          "position": "M"
         }
       },
       "team": {
@@ -39295,12 +39559,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q23668742",
           "fetchedAt": "2026-12-04T01:46:22.744Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q23668742",
             "birthDate": "https://www.wikidata.org/wiki/Q23668742",
             "heightCm": "https://www.wikidata.org/wiki/Q23668742",
             "country": "https://www.wikidata.org/wiki/Q23668742"
           },
           "id": 789276,
-          "name": "Santiago Rosales"
+          "name": "Santiago Rosales",
+          "position": "M"
         }
       },
       "team": {
@@ -39557,13 +39823,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q104833428",
           "fetchedAt": "2026-12-04T01:49:03.300Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q104833428",
             "birthDate": "https://www.wikidata.org/wiki/Q104833428",
             "heightCm": "https://www.wikidata.org/wiki/Q104833428",
             "country": "https://www.wikidata.org/wiki/Q104833428",
             "countryBasis": "citizenship"
           },
           "id": 1214766,
-          "name": "Juan Pablo Barinaga"
+          "name": "Juan Pablo Barinaga",
+          "position": "M"
         }
       },
       "team": {
@@ -39696,12 +39964,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q62619820",
           "fetchedAt": "2026-12-04T01:47:10.834Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q62619820",
             "birthDate": "https://www.wikidata.org/wiki/Q62619820",
             "country": "https://www.wikidata.org/wiki/Q62619820",
             "countryBasis": "citizenship"
           },
           "id": 896871,
-          "name": "Federico Recalde"
+          "name": "Federico Recalde",
+          "position": "M"
         }
       },
       "team": {
@@ -39834,12 +40104,16 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q96980497",
           "fetchedAt": "2026-12-04T01:48:24.964Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q96980497",
+            "preferredFoot": "https://www.wikidata.org/wiki/Q96980497",
             "birthDate": "https://www.wikidata.org/wiki/Q96980497",
             "heightCm": "https://www.wikidata.org/wiki/Q96980497",
             "country": "https://www.wikidata.org/wiki/Q96980497"
           },
           "id": 1093120,
-          "name": "Tomas Villoldo"
+          "name": "Tomas Villoldo",
+          "position": "D",
+          "preferredFoot": "Right"
         }
       },
       "team": {
@@ -40094,12 +40368,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q1750730",
           "fetchedAt": "2026-12-04T01:45:44.854Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q1750730",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q1750730",
             "birthDate": "https://www.wikidata.org/wiki/Q1750730",
             "heightCm": "https://www.wikidata.org/wiki/Q1750730",
             "country": "https://www.wikidata.org/wiki/Q1750730"
           },
           "id": 107418,
-          "name": "Enrique Bologna"
+          "name": "Enrique Bologna",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -40233,12 +40513,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q17364520",
           "fetchedAt": "2026-12-04T01:46:22.744Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q17364520",
             "birthDate": "https://www.wikidata.org/wiki/Q17364520",
             "heightCm": "https://www.wikidata.org/wiki/Q17364520",
             "country": "https://www.wikidata.org/wiki/Q17364520"
           },
           "id": 789446,
-          "name": "Franco Soldano"
+          "name": "Franco Soldano",
+          "position": "F"
         }
       },
       "team": {
@@ -40646,12 +40928,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q122852943",
           "fetchedAt": "2026-12-04T01:49:07.328Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q122852943",
             "birthDate": "https://www.wikidata.org/wiki/Q122852943",
             "country": "https://www.wikidata.org/wiki/Q122852943",
             "countryBasis": "citizenship"
           },
           "id": 1215983,
-          "name": "Alexis Melo"
+          "name": "Alexis Melo",
+          "position": "M"
         }
       },
       "team": {
@@ -41299,12 +41583,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5955759",
           "fetchedAt": "2026-12-04T01:47:10.834Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5955759",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q5955759",
             "birthDate": "https://www.wikidata.org/wiki/Q5955759",
             "country": "https://www.wikidata.org/wiki/Q5955759",
             "countryBasis": "citizenship"
           },
           "id": 895215,
-          "name": "Julio Salvá"
+          "name": "Julio Salvá",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -41437,12 +41727,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5934800",
           "fetchedAt": "2026-12-04T01:45:53.495Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5934800",
             "heightCm": "https://www.wikidata.org/wiki/Q5934800",
             "country": "https://www.wikidata.org/wiki/Q5934800",
             "countryBasis": "citizenship"
           },
           "id": 175097,
-          "name": "Jorge Correa"
+          "name": "Jorge Correa",
+          "position": "M"
         }
       },
       "team": {
@@ -41576,12 +41868,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q20056549",
           "fetchedAt": "2026-12-04T01:46:13.018Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q20056549",
             "birthDate": "https://www.wikidata.org/wiki/Q20056549",
             "heightCm": "https://www.wikidata.org/wiki/Q20056549",
             "country": "https://www.wikidata.org/wiki/Q20056549"
           },
           "id": 364980,
-          "name": "Leandro Garate"
+          "name": "Leandro Garate",
+          "position": "F"
         }
       },
       "team": {
@@ -41838,13 +42132,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q63381422",
           "fetchedAt": "2026-12-04T01:47:15.779Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q63381422",
             "birthDate": "https://www.wikidata.org/wiki/Q63381422",
             "heightCm": "https://www.wikidata.org/wiki/Q63381422",
             "country": "https://www.wikidata.org/wiki/Q63381422",
             "countryBasis": "citizenship"
           },
           "id": 906807,
-          "name": "Nicolás Previtali"
+          "name": "Nicolás Previtali",
+          "position": "M"
         }
       },
       "team": {
@@ -41978,12 +42274,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q65029221",
           "fetchedAt": "2026-12-04T01:47:10.834Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q65029221",
             "birthDate": "https://www.wikidata.org/wiki/Q65029221",
             "heightCm": "https://www.wikidata.org/wiki/Q65029221",
             "country": "https://www.wikidata.org/wiki/Q65029221"
           },
           "id": 896985,
-          "name": "Nicolás Castro"
+          "name": "Nicolás Castro",
+          "position": "M"
         }
       },
       "team": {
@@ -42483,12 +42781,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q60735704",
           "fetchedAt": "2026-12-04T01:47:32.680Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q60735704",
             "birthDate": "https://www.wikidata.org/wiki/Q60735704",
             "country": "https://www.wikidata.org/wiki/Q60735704",
             "countryBasis": "sporting national association"
           },
           "id": 941433,
-          "name": "Cristian Vega"
+          "name": "Cristian Vega",
+          "position": "M"
         }
       },
       "team": {
@@ -43591,13 +43891,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q62629979",
           "fetchedAt": "2026-12-04T01:47:32.680Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q62629979",
             "birthDate": "https://www.wikidata.org/wiki/Q62629979",
             "heightCm": "https://www.wikidata.org/wiki/Q62629979",
             "country": "https://www.wikidata.org/wiki/Q62629979",
             "countryBasis": "citizenship"
           },
           "id": 943167,
-          "name": "David Gallardo"
+          "name": "David Gallardo",
+          "position": "M"
         }
       },
       "team": {
@@ -44625,12 +44927,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q18221014",
           "fetchedAt": "2026-12-04T01:46:22.744Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q18221014",
             "birthDate": "https://www.wikidata.org/wiki/Q18221014",
             "heightCm": "https://www.wikidata.org/wiki/Q18221014",
             "country": "https://www.wikidata.org/wiki/Q18221014"
           },
           "id": 789372,
-          "name": "Adrián Arregui"
+          "name": "Adrián Arregui",
+          "position": "M"
         }
       },
       "team": {
@@ -44887,13 +45191,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q2477893",
           "fetchedAt": "2026-12-04T01:45:44.854Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q2477893",
             "birthDate": "https://www.wikidata.org/wiki/Q2477893",
             "heightCm": "https://www.wikidata.org/wiki/Q2477893",
             "country": "https://www.wikidata.org/wiki/Q2477893",
             "countryBasis": "citizenship"
           },
           "id": 122667,
-          "name": "Julián Velázquez"
+          "name": "Julián Velázquez",
+          "position": "D"
         }
       },
       "team": {
@@ -45263,13 +45569,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q29369727",
           "fetchedAt": "2026-12-04T01:46:51.796Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q29369727",
             "birthDate": "https://www.wikidata.org/wiki/Q29369727",
             "heightCm": "https://www.wikidata.org/wiki/Q29369727",
             "country": "https://www.wikidata.org/wiki/Q29369727",
             "countryBasis": "citizenship"
           },
           "id": 848201,
-          "name": "Martin Lucero"
+          "name": "Martin Lucero",
+          "position": "M"
         }
       },
       "team": {
@@ -46030,12 +46338,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q22675387",
           "fetchedAt": "2026-12-04T01:46:42.749Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q22675387",
             "birthDate": "https://www.wikidata.org/wiki/Q22675387",
             "country": "https://www.wikidata.org/wiki/Q22675387",
             "countryBasis": "citizenship"
           },
           "id": 830685,
-          "name": "Enzo Acosta"
+          "name": "Enzo Acosta",
+          "position": "M"
         }
       },
       "team": {
@@ -46169,13 +46479,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q88006505",
           "fetchedAt": "2026-12-04T01:48:20.176Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q88006505",
             "birthDate": "https://www.wikidata.org/wiki/Q88006505",
             "heightCm": "https://www.wikidata.org/wiki/Q88006505",
             "country": "https://www.wikidata.org/wiki/Q88006505",
             "countryBasis": "citizenship"
           },
           "id": 1087068,
-          "name": "Luciano Ferreyra"
+          "name": "Luciano Ferreyra",
+          "position": "M"
         }
       },
       "team": {
@@ -46586,12 +46898,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q21130218",
           "fetchedAt": "2026-12-04T01:46:42.749Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q21130218",
             "birthDate": "https://www.wikidata.org/wiki/Q21130218",
             "country": "https://www.wikidata.org/wiki/Q21130218",
             "countryBasis": "citizenship"
           },
           "id": 824589,
-          "name": "Claudio Salto"
+          "name": "Claudio Salto",
+          "position": "F"
         }
       },
       "team": {
@@ -47860,12 +48174,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q29835747",
           "fetchedAt": "2026-12-04T01:47:53.402Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q29835747",
             "birthDate": "https://www.wikidata.org/wiki/Q29835747",
             "heightCm": "https://www.wikidata.org/wiki/Q29835747",
             "country": "https://www.wikidata.org/wiki/Q29835747"
           },
           "id": 992523,
-          "name": "Nicolás Reniero"
+          "name": "Nicolás Reniero",
+          "position": "F"
         }
       },
       "team": {
@@ -47997,12 +48313,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q3329570",
           "fetchedAt": "2026-12-04T01:45:53.495Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q3329570",
             "birthDate": "https://www.wikidata.org/wiki/Q3329570",
             "heightCm": "https://www.wikidata.org/wiki/Q3329570",
             "country": "https://www.wikidata.org/wiki/Q3329570"
           },
           "id": 158255,
-          "name": "Alan Ruiz"
+          "name": "Alan Ruiz",
+          "position": "M"
         }
       },
       "team": {
@@ -48135,13 +48453,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5186225",
           "fetchedAt": "2026-12-04T01:45:40.155Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5186225",
             "birthDate": "https://www.wikidata.org/wiki/Q5186225",
             "heightCm": "https://www.wikidata.org/wiki/Q5186225",
             "country": "https://www.wikidata.org/wiki/Q5186225",
             "countryBasis": "citizenship"
           },
           "id": 47333,
-          "name": "Cristian Menéndez"
+          "name": "Cristian Menéndez",
+          "position": "F"
         }
       },
       "team": {
@@ -49146,12 +49466,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q41162791",
           "fetchedAt": "2026-12-04T01:47:45.313Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q41162791",
             "birthDate": "https://www.wikidata.org/wiki/Q41162791",
             "country": "https://www.wikidata.org/wiki/Q41162791",
             "countryBasis": "citizenship"
           },
           "id": 976095,
-          "name": "Santiago Vera"
+          "name": "Santiago Vera",
+          "position": "M"
         }
       },
       "team": {
@@ -49282,12 +49604,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q62928294",
           "fetchedAt": "2026-12-04T01:47:45.313Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q62928294",
             "birthDate": "https://www.wikidata.org/wiki/Q62928294",
             "country": "https://www.wikidata.org/wiki/Q62928294",
             "countryBasis": "citizenship"
           },
           "id": 980926,
-          "name": "Agustín Ramírez"
+          "name": "Agustín Ramírez",
+          "position": "F"
         }
       },
       "team": {
@@ -49420,12 +49744,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q18746314",
           "fetchedAt": "2026-12-04T01:46:46.794Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q18746314",
             "birthDate": "https://www.wikidata.org/wiki/Q18746314",
             "country": "https://www.wikidata.org/wiki/Q18746314",
             "countryBasis": "citizenship"
           },
           "id": 843404,
-          "name": "Leonardo Marinucci"
+          "name": "Leonardo Marinucci",
+          "position": "F"
         }
       },
       "team": {
@@ -49681,13 +50007,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q2597433",
           "fetchedAt": "2026-12-04T01:45:44.854Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q2597433",
             "birthDate": "https://www.wikidata.org/wiki/Q2597433",
             "heightCm": "https://www.wikidata.org/wiki/Q2597433",
             "country": "https://www.wikidata.org/wiki/Q2597433",
             "countryBasis": "citizenship"
           },
           "id": 83700,
-          "name": "German Pacheco"
+          "name": "German Pacheco",
+          "position": "F"
         }
       },
       "team": {
@@ -50190,13 +50518,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q23795285",
           "fetchedAt": "2026-12-04T01:47:05.486Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q23795285",
             "birthDate": "https://www.wikidata.org/wiki/Q23795285",
             "heightCm": "https://www.wikidata.org/wiki/Q23795285",
             "country": "https://www.wikidata.org/wiki/Q23795285",
             "countryBasis": "citizenship"
           },
           "id": 883926,
-          "name": "Juan Manuel Vazquez"
+          "name": "Juan Manuel Vazquez",
+          "position": "F"
         }
       },
       "team": {
@@ -52122,13 +52452,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q92446219",
           "fetchedAt": "2026-12-04T01:48:07.439Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q92446219",
             "birthDate": "https://www.wikidata.org/wiki/Q92446219",
             "heightCm": "https://www.wikidata.org/wiki/Q92446219",
             "country": "https://www.wikidata.org/wiki/Q92446219",
             "countryBasis": "citizenship"
           },
           "id": 1018462,
-          "name": "Sebastián Cocimano"
+          "name": "Sebastián Cocimano",
+          "position": "F"
         }
       },
       "team": {
@@ -52258,11 +52590,13 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5934188",
           "fetchedAt": "2026-12-04T01:45:57.488Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5934188",
             "birthDate": "https://www.wikidata.org/wiki/Q5934188",
             "heightCm": "https://www.wikidata.org/wiki/Q5934188"
           },
           "id": 246161,
-          "name": "Hugo Soria"
+          "name": "Hugo Soria",
+          "position": "M"
         }
       },
       "team": {
@@ -52639,12 +52973,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q28006762",
           "fetchedAt": "2026-12-04T01:46:51.796Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q28006762",
             "birthDate": "https://www.wikidata.org/wiki/Q28006762",
             "heightCm": "https://www.wikidata.org/wiki/Q28006762",
             "country": "https://www.wikidata.org/wiki/Q28006762"
           },
           "id": 848616,
-          "name": "Juan Andrada"
+          "name": "Juan Andrada",
+          "position": "M"
         }
       },
       "team": {
@@ -52776,12 +53112,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q17037449",
           "fetchedAt": "2026-12-04T01:46:51.796Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q17037449",
             "birthDate": "https://www.wikidata.org/wiki/Q17037449",
             "heightCm": "https://www.wikidata.org/wiki/Q17037449",
             "country": "https://www.wikidata.org/wiki/Q17037449"
           },
           "id": 846568,
-          "name": "Jonathan Menéndez"
+          "name": "Jonathan Menéndez",
+          "position": "F"
         }
       },
       "team": {
@@ -53036,13 +53374,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q106918491",
           "fetchedAt": "2026-12-04T01:48:29.090Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q106918491",
             "birthDate": "https://www.wikidata.org/wiki/Q106918491",
             "heightCm": "https://www.wikidata.org/wiki/Q106918491",
             "country": "https://www.wikidata.org/wiki/Q106918491",
             "countryBasis": "citizenship"
           },
           "id": 1111886,
-          "name": "Milton Leyendeker"
+          "name": "Milton Leyendeker",
+          "position": "D"
         }
       },
       "team": {
@@ -53297,13 +53637,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q62107510",
           "fetchedAt": "2026-12-04T01:48:12.165Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q62107510",
             "birthDate": "https://www.wikidata.org/wiki/Q62107510",
             "heightCm": "https://www.wikidata.org/wiki/Q62107510",
             "country": "https://www.wikidata.org/wiki/Q62107510",
             "countryBasis": "citizenship"
           },
           "id": 1021875,
-          "name": "Daniel Juárez"
+          "name": "Daniel Juárez",
+          "position": "M"
         }
       },
       "team": {
@@ -53967,13 +54309,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q100390391",
           "fetchedAt": "2026-12-04T01:48:07.439Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q100390391",
             "birthDate": "https://www.wikidata.org/wiki/Q100390391",
             "heightCm": "https://www.wikidata.org/wiki/Q100390391",
             "country": "https://www.wikidata.org/wiki/Q100390391",
             "countryBasis": "citizenship"
           },
           "id": 1020055,
-          "name": "Nicolás Ramos"
+          "name": "Nicolás Ramos",
+          "position": "D"
         }
       },
       "team": {
@@ -54368,12 +54712,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q61595034",
           "fetchedAt": "2026-12-04T01:47:10.834Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q61595034",
             "birthDate": "https://www.wikidata.org/wiki/Q61595034",
             "country": "https://www.wikidata.org/wiki/Q61595034",
             "countryBasis": "citizenship"
           },
           "id": 895231,
-          "name": "Ignacio Antonio"
+          "name": "Ignacio Antonio",
+          "position": "M"
         }
       },
       "team": {
@@ -54506,12 +54852,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q85149904",
           "fetchedAt": "2026-12-04T01:48:07.439Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q85149904",
             "birthDate": "https://www.wikidata.org/wiki/Q85149904",
             "country": "https://www.wikidata.org/wiki/Q85149904",
             "countryBasis": "sporting national association"
           },
           "id": 1016652,
-          "name": "Tiago Banega"
+          "name": "Tiago Banega",
+          "position": "M"
         }
       },
       "team": {
@@ -54783,13 +55131,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q19985110",
           "fetchedAt": "2026-12-04T01:46:02.327Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q19985110",
             "birthDate": "https://www.wikidata.org/wiki/Q19985110",
             "heightCm": "https://www.wikidata.org/wiki/Q19985110",
             "country": "https://www.wikidata.org/wiki/Q19985110",
             "countryBasis": "citizenship"
           },
           "id": 290003,
-          "name": "Pablo Mauricio Rosales"
+          "name": "Pablo Mauricio Rosales",
+          "position": "D"
         }
       },
       "team": {
@@ -55536,12 +55886,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q2538695",
           "fetchedAt": "2026-12-04T01:45:44.854Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q2538695",
             "birthDate": "https://www.wikidata.org/wiki/Q2538695",
             "heightCm": "https://www.wikidata.org/wiki/Q2538695",
             "country": "https://www.wikidata.org/wiki/Q2538695"
           },
           "id": 122618,
-          "name": "Leonel Galeano"
+          "name": "Leonel Galeano",
+          "position": "D"
         }
       },
       "team": {
@@ -55674,12 +56026,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q26407988",
           "fetchedAt": "2026-12-04T01:46:51.796Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q26407988",
             "birthDate": "https://www.wikidata.org/wiki/Q26407988",
             "country": "https://www.wikidata.org/wiki/Q26407988",
             "countryBasis": "citizenship"
           },
           "id": 849139,
-          "name": "Gabriel Ramirez"
+          "name": "Gabriel Ramirez",
+          "position": "M"
         }
       },
       "team": {
@@ -55813,13 +56167,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5413381",
           "fetchedAt": "2026-12-04T01:46:46.794Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5413381",
             "birthDate": "https://www.wikidata.org/wiki/Q5413381",
             "heightCm": "https://www.wikidata.org/wiki/Q5413381",
             "country": "https://www.wikidata.org/wiki/Q5413381",
             "countryBasis": "citizenship"
           },
           "id": 841958,
-          "name": "Emiliano Méndez"
+          "name": "Emiliano Méndez",
+          "position": "M"
         }
       },
       "team": {
@@ -56318,12 +56674,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q85636852",
           "fetchedAt": "2026-12-04T01:47:53.402Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q85636852",
             "birthDate": "https://www.wikidata.org/wiki/Q85636852",
             "country": "https://www.wikidata.org/wiki/Q85636852",
             "countryBasis": "citizenship"
           },
           "id": 988856,
-          "name": "Sebastián Ramírez"
+          "name": "Sebastián Ramírez",
+          "position": "M"
         }
       },
       "team": {
@@ -57099,13 +57457,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q16297594",
           "fetchedAt": "2026-12-04T01:46:29.699Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q16297594",
             "birthDate": "https://www.wikidata.org/wiki/Q16297594",
             "heightCm": "https://www.wikidata.org/wiki/Q16297594",
             "country": "https://www.wikidata.org/wiki/Q16297594",
             "countryBasis": "citizenship"
           },
           "id": 789949,
-          "name": "Lucas Baldunciel"
+          "name": "Lucas Baldunciel",
+          "position": "F"
         }
       },
       "team": {
@@ -57237,13 +57597,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q63226696",
           "fetchedAt": "2026-12-04T01:48:29.090Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q63226696",
             "birthDate": "https://www.wikidata.org/wiki/Q63226696",
             "heightCm": "https://www.wikidata.org/wiki/Q63226696",
             "country": "https://www.wikidata.org/wiki/Q63226696",
             "countryBasis": "citizenship"
           },
           "id": 1110288,
-          "name": "Agustín Dáttola"
+          "name": "Agustín Dáttola",
+          "position": "D"
         }
       },
       "team": {
@@ -57734,13 +58096,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q116777502",
           "fetchedAt": "2026-12-04T01:48:33.039Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q116777502",
             "birthDate": "https://www.wikidata.org/wiki/Q116777502",
             "heightCm": "https://www.wikidata.org/wiki/Q116777502",
             "country": "https://www.wikidata.org/wiki/Q116777502",
             "countryBasis": "citizenship"
           },
           "id": 1115981,
-          "name": "Agustin Toledo"
+          "name": "Agustin Toledo",
+          "position": "M"
         }
       },
       "team": {
@@ -57873,12 +58237,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q64009419",
           "fetchedAt": "2026-12-04T01:48:12.165Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q64009419",
             "birthDate": "https://www.wikidata.org/wiki/Q64009419",
             "country": "https://www.wikidata.org/wiki/Q64009419",
             "countryBasis": "citizenship"
           },
           "id": 1020531,
-          "name": "Franco Toloza"
+          "name": "Franco Toloza",
+          "position": "F"
         }
       },
       "team": {
@@ -58134,12 +58500,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5883282",
           "fetchedAt": "2026-12-04T01:46:17.332Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5883282",
             "birthDate": "https://www.wikidata.org/wiki/Q5883282",
             "country": "https://www.wikidata.org/wiki/Q5883282",
             "countryBasis": "citizenship"
           },
           "id": 385424,
-          "name": "Gonzalo Manuel Soto"
+          "name": "Gonzalo Manuel Soto",
+          "position": "D"
         }
       },
       "team": {
@@ -58543,12 +58911,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q61013292",
           "fetchedAt": "2026-12-04T01:47:32.680Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q61013292",
             "heightCm": "https://www.wikidata.org/wiki/Q61013292",
             "country": "https://www.wikidata.org/wiki/Q61013292",
             "countryBasis": "citizenship"
           },
           "id": 946161,
-          "name": "Lautaro Parisi"
+          "name": "Lautaro Parisi",
+          "position": "F"
         }
       },
       "team": {
@@ -58803,13 +59173,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5677833",
           "fetchedAt": "2026-12-04T01:45:57.488Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5677833",
             "birthDate": "https://www.wikidata.org/wiki/Q5677833",
             "heightCm": "https://www.wikidata.org/wiki/Q5677833",
             "country": "https://www.wikidata.org/wiki/Q5677833",
             "countryBasis": "citizenship"
           },
           "id": 226544,
-          "name": "Juan Sánchez Sotelo"
+          "name": "Juan Sánchez Sotelo",
+          "position": "F"
         }
       },
       "team": {
@@ -59309,12 +59681,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q60735072",
           "fetchedAt": "2026-12-04T01:47:32.680Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q60735072",
             "birthDate": "https://www.wikidata.org/wiki/Q60735072",
             "country": "https://www.wikidata.org/wiki/Q60735072",
             "countryBasis": "citizenship"
           },
           "id": 946179,
-          "name": "Iván Ramírez"
+          "name": "Iván Ramírez",
+          "position": "M"
         }
       },
       "team": {
@@ -59832,12 +60206,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q61854956",
           "fetchedAt": "2026-12-04T01:47:41.392Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q61854956",
             "birthDate": "https://www.wikidata.org/wiki/Q61854956",
             "country": "https://www.wikidata.org/wiki/Q61854956",
             "countryBasis": "citizenship"
           },
           "id": 971173,
-          "name": "Camilo Machado"
+          "name": "Camilo Machado",
+          "position": "M"
         }
       },
       "team": {
@@ -60614,12 +60990,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q84498726",
           "fetchedAt": "2026-12-04T01:48:07.439Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q84498726",
             "birthDate": "https://www.wikidata.org/wiki/Q84498726",
             "heightCm": "https://www.wikidata.org/wiki/Q84498726",
             "country": "https://www.wikidata.org/wiki/Q84498726"
           },
           "id": 1017181,
-          "name": "Francisco Gerometta"
+          "name": "Francisco Gerometta",
+          "position": "D"
         }
       },
       "team": {
@@ -60874,12 +61252,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q108136530",
           "fetchedAt": "2026-12-04T01:48:12.165Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q108136530",
             "birthDate": "https://www.wikidata.org/wiki/Q108136530",
             "heightCm": "https://www.wikidata.org/wiki/Q108136530",
             "country": "https://www.wikidata.org/wiki/Q108136530"
           },
           "id": 1022263,
-          "name": "Enzo Roldán"
+          "name": "Enzo Roldán",
+          "position": "M"
         }
       },
       "team": {
@@ -61771,12 +62151,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q18170715",
           "fetchedAt": "2026-12-04T01:46:02.327Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q18170715",
             "heightCm": "https://www.wikidata.org/wiki/Q18170715",
             "country": "https://www.wikidata.org/wiki/Q18170715",
             "countryBasis": "citizenship"
           },
           "id": 249999,
-          "name": "Guillermo Ferracutti"
+          "name": "Guillermo Ferracutti",
+          "position": "D"
         }
       },
       "team": {
@@ -62901,11 +63283,13 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q43257193",
           "fetchedAt": "2026-12-04T01:46:51.796Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q43257193",
             "birthDate": "https://www.wikidata.org/wiki/Q43257193",
             "heightCm": "https://www.wikidata.org/wiki/Q43257193"
           },
           "id": 859698,
-          "name": "Emiliano Purita"
+          "name": "Emiliano Purita",
+          "position": "M"
         }
       },
       "team": {
@@ -63038,12 +63422,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q23668692",
           "fetchedAt": "2026-12-04T01:46:29.699Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q23668692",
             "birthDate": "https://www.wikidata.org/wiki/Q23668692",
             "country": "https://www.wikidata.org/wiki/Q23668692",
             "countryBasis": "citizenship"
           },
           "id": 790190,
-          "name": "Rodrigo Ayala"
+          "name": "Rodrigo Ayala",
+          "position": "D"
         }
       },
       "team": {
@@ -63298,13 +63684,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q50809722",
           "fetchedAt": "2026-12-04T01:46:38.869Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q50809722",
             "birthDate": "https://www.wikidata.org/wiki/Q50809722",
             "heightCm": "https://www.wikidata.org/wiki/Q50809722",
             "country": "https://www.wikidata.org/wiki/Q50809722",
             "countryBasis": "citizenship"
           },
           "id": 817519,
-          "name": "Braian Rivero"
+          "name": "Braian Rivero",
+          "position": "M"
         }
       },
       "team": {
@@ -63561,13 +63949,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q62522834",
           "fetchedAt": "2026-12-04T01:47:05.486Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q62522834",
             "birthDate": "https://www.wikidata.org/wiki/Q62522834",
             "heightCm": "https://www.wikidata.org/wiki/Q62522834",
             "country": "https://www.wikidata.org/wiki/Q62522834",
             "countryBasis": "citizenship"
           },
           "id": 885010,
-          "name": "Sergio Quiroga"
+          "name": "Sergio Quiroga",
+          "position": "F"
         }
       },
       "team": {
@@ -63700,12 +64090,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q61750253",
           "fetchedAt": "2026-12-04T01:47:05.486Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q61750253",
             "birthDate": "https://www.wikidata.org/wiki/Q61750253",
             "country": "https://www.wikidata.org/wiki/Q61750253",
             "countryBasis": "citizenship"
           },
           "id": 882841,
-          "name": "Gonzalo Baglivo"
+          "name": "Gonzalo Baglivo",
+          "position": "M"
         }
       },
       "team": {
@@ -64243,12 +64635,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5830311",
           "fetchedAt": "2026-12-04T01:46:02.327Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5830311",
             "birthDate": "https://www.wikidata.org/wiki/Q5830311",
             "heightCm": "https://www.wikidata.org/wiki/Q5830311",
             "country": "https://www.wikidata.org/wiki/Q5830311"
           },
           "id": 250345,
-          "name": "Emanuel Insua"
+          "name": "Emanuel Insua",
+          "position": "D"
         }
       },
       "team": {
@@ -65137,12 +65531,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q20165499",
           "fetchedAt": "2026-12-04T01:47:10.834Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q20165499",
             "birthDate": "https://www.wikidata.org/wiki/Q20165499",
             "country": "https://www.wikidata.org/wiki/Q20165499",
             "countryBasis": "citizenship"
           },
           "id": 895230,
-          "name": "Emiliano Endrizzi"
+          "name": "Emiliano Endrizzi",
+          "position": "M"
         }
       },
       "team": {
@@ -65651,13 +66047,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q98569631",
           "fetchedAt": "2026-12-04T01:48:12.165Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q98569631",
             "birthDate": "https://www.wikidata.org/wiki/Q98569631",
             "heightCm": "https://www.wikidata.org/wiki/Q98569631",
             "country": "https://www.wikidata.org/wiki/Q98569631",
             "countryBasis": "citizenship"
           },
           "id": 1020990,
-          "name": "Mathias Silvera"
+          "name": "Mathias Silvera",
+          "position": "D"
         }
       },
       "team": {
@@ -65790,12 +66188,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q30122793",
           "fetchedAt": "2026-12-04T01:46:56.375Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q30122793",
             "birthDate": "https://www.wikidata.org/wiki/Q30122793",
             "country": "https://www.wikidata.org/wiki/Q30122793",
             "countryBasis": "citizenship"
           },
           "id": 868706,
-          "name": "Alejandro Gabriel Quintana"
+          "name": "Alejandro Gabriel Quintana",
+          "position": "F"
         }
       },
       "team": {
@@ -66051,12 +66451,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q122789725",
           "fetchedAt": "2026-12-04T01:49:03.300Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q122789725",
             "birthDate": "https://www.wikidata.org/wiki/Q122789725",
             "heightCm": "https://www.wikidata.org/wiki/Q122789725",
             "country": "https://www.wikidata.org/wiki/Q122789725"
           },
           "id": 1199248,
-          "name": "Sergio Ortiz"
+          "name": "Sergio Ortiz",
+          "position": "M"
         }
       },
       "team": {
@@ -66571,12 +66973,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q26710854",
           "fetchedAt": "2026-12-04T01:46:22.744Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q26710854",
             "birthDate": "https://www.wikidata.org/wiki/Q26710854",
             "heightCm": "https://www.wikidata.org/wiki/Q26710854",
             "country": "https://www.wikidata.org/wiki/Q26710854"
           },
           "id": 789358,
-          "name": "Jonathan Bay"
+          "name": "Jonathan Bay",
+          "position": "D"
         }
       },
       "team": {
@@ -68334,13 +68738,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5857685",
           "fetchedAt": "2026-12-04T01:46:02.327Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5857685",
             "birthDate": "https://www.wikidata.org/wiki/Q5857685",
             "heightCm": "https://www.wikidata.org/wiki/Q5857685",
             "country": "https://www.wikidata.org/wiki/Q5857685",
             "countryBasis": "citizenship"
           },
           "id": 249899,
-          "name": "Federico Jourdan"
+          "name": "Federico Jourdan",
+          "position": "M"
         }
       },
       "team": {
@@ -68473,12 +68879,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q55375403",
           "fetchedAt": "2026-12-04T01:47:01.178Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q55375403",
             "birthDate": "https://www.wikidata.org/wiki/Q55375403",
             "country": "https://www.wikidata.org/wiki/Q55375403",
             "countryBasis": "citizenship"
           },
           "id": 875893,
-          "name": "Santiago Camacho"
+          "name": "Santiago Camacho",
+          "position": "M"
         }
       },
       "team": {
@@ -68998,12 +69406,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q58008189",
           "fetchedAt": "2026-12-04T01:47:15.779Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q58008189",
             "birthDate": "https://www.wikidata.org/wiki/Q58008189",
             "country": "https://www.wikidata.org/wiki/Q58008189",
             "countryBasis": "citizenship"
           },
           "id": 901022,
-          "name": "Maximiliano Ribero"
+          "name": "Maximiliano Ribero",
+          "position": "M"
         }
       },
       "team": {
@@ -69137,12 +69547,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q71332593",
           "fetchedAt": "2026-12-04T01:47:53.402Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q71332593",
             "birthDate": "https://www.wikidata.org/wiki/Q71332593",
             "heightCm": "https://www.wikidata.org/wiki/Q71332593",
             "country": "https://www.wikidata.org/wiki/Q71332593"
           },
           "id": 989829,
-          "name": "Darío Sarmiento"
+          "name": "Darío Sarmiento",
+          "position": "M"
         }
       },
       "team": {
@@ -69644,12 +70056,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q116954297",
           "fetchedAt": "2026-12-04T01:47:10.834Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q116954297",
             "birthDate": "https://www.wikidata.org/wiki/Q116954297",
             "country": "https://www.wikidata.org/wiki/Q116954297",
             "countryBasis": "citizenship"
           },
           "id": 896937,
-          "name": "Leandro CiccolIini"
+          "name": "Leandro CiccolIini",
+          "position": "F"
         }
       },
       "team": {
@@ -69916,12 +70330,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q47087286",
           "fetchedAt": "2026-12-04T01:47:10.834Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q47087286",
             "heightCm": "https://www.wikidata.org/wiki/Q47087286",
             "country": "https://www.wikidata.org/wiki/Q47087286",
             "countryBasis": "sporting national association"
           },
           "id": 895338,
-          "name": "Fernando Bersano"
+          "name": "Fernando Bersano",
+          "position": "D"
         }
       },
       "team": {
@@ -70177,12 +70593,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q16573913",
           "fetchedAt": "2026-12-04T01:45:57.488Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q16573913",
             "birthDate": "https://www.wikidata.org/wiki/Q16573913",
             "heightCm": "https://www.wikidata.org/wiki/Q16573913",
             "country": "https://www.wikidata.org/wiki/Q16573913"
           },
           "id": 246313,
-          "name": "Lucas Cano"
+          "name": "Lucas Cano",
+          "position": "F"
         }
       },
       "team": {
@@ -70561,12 +70979,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q53911796",
           "fetchedAt": "2026-12-04T01:46:56.375Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q53911796",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q53911796",
             "birthDate": "https://www.wikidata.org/wiki/Q53911796",
             "country": "https://www.wikidata.org/wiki/Q53911796",
             "countryBasis": "sporting national association"
           },
           "id": 873185,
-          "name": "Jerónimo Pourtau"
+          "name": "Jerónimo Pourtau",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -72258,12 +72682,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q57304459",
           "fetchedAt": "2026-12-04T01:47:41.392Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q57304459",
             "birthDate": "https://www.wikidata.org/wiki/Q57304459",
             "country": "https://www.wikidata.org/wiki/Q57304459",
             "countryBasis": "sporting national association"
           },
           "id": 971199,
-          "name": "Rodrigo Melo"
+          "name": "Rodrigo Melo",
+          "position": "M"
         }
       },
       "team": {
@@ -72520,13 +72946,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q60678523",
           "fetchedAt": "2026-12-04T01:46:46.794Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q60678523",
             "birthDate": "https://www.wikidata.org/wiki/Q60678523",
             "heightCm": "https://www.wikidata.org/wiki/Q60678523",
             "country": "https://www.wikidata.org/wiki/Q60678523",
             "countryBasis": "citizenship"
           },
           "id": 844534,
-          "name": "Mateo Acosta"
+          "name": "Mateo Acosta",
+          "position": "F"
         }
       },
       "team": {
@@ -72660,13 +73088,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q49094611",
           "fetchedAt": "2026-12-04T01:47:19.986Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q49094611",
             "birthDate": "https://www.wikidata.org/wiki/Q49094611",
             "heightCm": "https://www.wikidata.org/wiki/Q49094611",
             "country": "https://www.wikidata.org/wiki/Q49094611",
             "countryBasis": "citizenship"
           },
           "id": 922452,
-          "name": "Andrés Lioi"
+          "name": "Andrés Lioi",
+          "position": "M"
         }
       },
       "team": {
@@ -75277,13 +75707,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q28503415",
           "fetchedAt": "2026-12-04T01:47:05.486Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q28503415",
             "birthDate": "https://www.wikidata.org/wiki/Q28503415",
             "heightCm": "https://www.wikidata.org/wiki/Q28503415",
             "country": "https://www.wikidata.org/wiki/Q28503415",
             "countryBasis": "citizenship"
           },
           "id": 879625,
-          "name": "Alexis Domínguez"
+          "name": "Alexis Domínguez",
+          "position": "F"
         }
       },
       "team": {
@@ -75661,13 +76093,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q55367722",
           "fetchedAt": "2026-12-04T01:47:01.178Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q55367722",
             "birthDate": "https://www.wikidata.org/wiki/Q55367722",
             "heightCm": "https://www.wikidata.org/wiki/Q55367722",
             "country": "https://www.wikidata.org/wiki/Q55367722",
             "countryBasis": "citizenship"
           },
           "id": 875325,
-          "name": "Gabriel Carrasco"
+          "name": "Gabriel Carrasco",
+          "position": "D"
         }
       },
       "team": {
@@ -75800,12 +76234,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q122937953",
           "fetchedAt": "2026-12-04T01:49:27.334Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q122937953",
             "birthDate": "https://www.wikidata.org/wiki/Q122937953",
             "country": "https://www.wikidata.org/wiki/Q122937953",
             "countryBasis": "citizenship"
           },
           "id": 1486752,
-          "name": "Thiago Calone"
+          "name": "Thiago Calone",
+          "position": "F"
         }
       },
       "team": {
@@ -76954,12 +77390,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q23679915",
           "fetchedAt": "2026-12-04T01:47:01.178Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q23679915",
             "birthDate": "https://www.wikidata.org/wiki/Q23679915",
             "heightCm": "https://www.wikidata.org/wiki/Q23679915",
             "country": "https://www.wikidata.org/wiki/Q23679915"
           },
           "id": 877592,
-          "name": "Joaquín Ardaiz"
+          "name": "Joaquín Ardaiz",
+          "position": "F"
         }
       },
       "team": {
@@ -77867,12 +78305,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q16491967",
           "fetchedAt": "2026-12-04T01:45:57.488Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q16491967",
             "birthDate": "https://www.wikidata.org/wiki/Q16491967",
             "country": "https://www.wikidata.org/wiki/Q16491967",
             "countryBasis": "citizenship"
           },
           "id": 249357,
-          "name": "Diego Garcia"
+          "name": "Diego Garcia",
+          "position": "M"
         }
       },
       "team": {
@@ -78750,13 +79190,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q3758619",
           "fetchedAt": "2026-12-04T01:45:53.495Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q3758619",
             "birthDate": "https://www.wikidata.org/wiki/Q3758619",
             "heightCm": "https://www.wikidata.org/wiki/Q3758619",
             "country": "https://www.wikidata.org/wiki/Q3758619",
             "countryBasis": "citizenship"
           },
           "id": 155700,
-          "name": "Gaspar Iñíguez"
+          "name": "Gaspar Iñíguez",
+          "position": "M"
         }
       },
       "team": {
@@ -79263,10 +79705,16 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q135470819",
           "fetchedAt": "2026-12-04T01:48:57.965Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q135470819",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q135470819",
             "birthDate": "https://www.wikidata.org/wiki/Q135470819"
           },
           "id": 1183942,
-          "name": "Juan Yangali"
+          "name": "Juan Yangali",
+          "position": "M",
+          "positionsDetailed": [
+            "DM"
+          ]
         }
       },
       "team": {
@@ -79891,12 +80339,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q61757714",
           "fetchedAt": "2026-12-04T01:47:24.198Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q61757714",
             "birthDate": "https://www.wikidata.org/wiki/Q61757714",
             "heightCm": "https://www.wikidata.org/wiki/Q61757714",
             "country": "https://www.wikidata.org/wiki/Q61757714"
           },
           "id": 929000,
-          "name": "Agustín Aleo"
+          "name": "Agustín Aleo",
+          "position": "D"
         }
       },
       "team": {
@@ -80293,13 +80743,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q17630711",
           "fetchedAt": "2026-12-04T01:46:17.332Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q17630711",
             "birthDate": "https://www.wikidata.org/wiki/Q17630711",
             "heightCm": "https://www.wikidata.org/wiki/Q17630711",
             "country": "https://www.wikidata.org/wiki/Q17630711",
             "countryBasis": "citizenship"
           },
           "id": 581732,
-          "name": "Enzo Trinidad"
+          "name": "Enzo Trinidad",
+          "position": "F"
         }
       },
       "team": {
@@ -80555,12 +81007,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q30437661",
           "fetchedAt": "2026-12-04T01:46:56.375Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q30437661",
             "birthDate": "https://www.wikidata.org/wiki/Q30437661",
             "country": "https://www.wikidata.org/wiki/Q30437661",
             "countryBasis": "citizenship"
           },
           "id": 864074,
-          "name": "Tomas Attis"
+          "name": "Tomas Attis",
+          "position": "F"
         }
       },
       "team": {
@@ -81452,12 +81906,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q42905254",
           "fetchedAt": "2026-12-04T01:47:10.834Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q42905254",
             "birthDate": "https://www.wikidata.org/wiki/Q42905254",
             "heightCm": "https://www.wikidata.org/wiki/Q42905254",
             "country": "https://www.wikidata.org/wiki/Q42905254"
           },
           "id": 897094,
-          "name": "Matías Ramírez"
+          "name": "Matías Ramírez",
+          "position": "F"
         }
       },
       "team": {
@@ -81589,13 +82045,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q17364186",
           "fetchedAt": "2026-12-04T01:46:29.699Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q17364186",
             "birthDate": "https://www.wikidata.org/wiki/Q17364186",
             "heightCm": "https://www.wikidata.org/wiki/Q17364186",
             "country": "https://www.wikidata.org/wiki/Q17364186",
             "countryBasis": "citizenship"
           },
           "id": 795362,
-          "name": "Alejandro Melo"
+          "name": "Alejandro Melo",
+          "position": "M"
         }
       },
       "team": {
@@ -82757,12 +83215,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q52419957",
           "fetchedAt": "2026-12-04T01:47:15.779Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q52419957",
             "birthDate": "https://www.wikidata.org/wiki/Q52419957",
             "country": "https://www.wikidata.org/wiki/Q52419957",
             "countryBasis": "citizenship"
           },
           "id": 913649,
-          "name": "Lucas Delgado"
+          "name": "Lucas Delgado",
+          "position": "F"
         }
       },
       "team": {
@@ -83755,13 +84215,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q22676592",
           "fetchedAt": "2026-12-04T01:46:22.744Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q22676592",
             "birthDate": "https://www.wikidata.org/wiki/Q22676592",
             "heightCm": "https://www.wikidata.org/wiki/Q22676592",
             "country": "https://www.wikidata.org/wiki/Q22676592",
             "countryBasis": "citizenship"
           },
           "id": 789383,
-          "name": "Ezequiel Montagna"
+          "name": "Ezequiel Montagna",
+          "position": "F"
         }
       },
       "team": {
@@ -84508,12 +84970,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q123198143",
           "fetchedAt": "2026-12-04T01:47:32.680Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q123198143",
             "birthDate": "https://www.wikidata.org/wiki/Q123198143",
             "country": "https://www.wikidata.org/wiki/Q123198143",
             "countryBasis": "citizenship"
           },
           "id": 946165,
-          "name": "Álvaro Veliez"
+          "name": "Álvaro Veliez",
+          "position": "F"
         }
       },
       "team": {
@@ -85182,12 +85646,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q64009219",
           "fetchedAt": "2026-12-04T01:49:03.300Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q64009219",
             "birthDate": "https://www.wikidata.org/wiki/Q64009219",
             "country": "https://www.wikidata.org/wiki/Q64009219",
             "countryBasis": "citizenship"
           },
           "id": 1213804,
-          "name": "Diego Magallanes"
+          "name": "Diego Magallanes",
+          "position": "D"
         }
       },
       "team": {
@@ -85319,13 +85785,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q3838675",
           "fetchedAt": "2026-12-04T01:46:22.744Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q3838675",
             "birthDate": "https://www.wikidata.org/wiki/Q3838675",
             "heightCm": "https://www.wikidata.org/wiki/Q3838675",
             "country": "https://www.wikidata.org/wiki/Q3838675",
             "countryBasis": "citizenship"
           },
           "id": 789678,
-          "name": "Luciano Nieto"
+          "name": "Luciano Nieto",
+          "position": "M"
         }
       },
       "team": {
@@ -85961,13 +86429,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q24449725",
           "fetchedAt": "2026-12-04T01:46:51.796Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q24449725",
             "birthDate": "https://www.wikidata.org/wiki/Q24449725",
             "heightCm": "https://www.wikidata.org/wiki/Q24449725",
             "country": "https://www.wikidata.org/wiki/Q24449725",
             "countryBasis": "citizenship"
           },
           "id": 849040,
-          "name": "Gabriel Gudiño"
+          "name": "Gabriel Gudiño",
+          "position": "M"
         }
       },
       "team": {
@@ -86375,13 +86845,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q60736097",
           "fetchedAt": "2026-12-04T01:47:10.834Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q60736097",
             "birthDate": "https://www.wikidata.org/wiki/Q60736097",
             "heightCm": "https://www.wikidata.org/wiki/Q60736097",
             "country": "https://www.wikidata.org/wiki/Q60736097",
             "countryBasis": "citizenship"
           },
           "id": 895207,
-          "name": "Matías Pardo"
+          "name": "Matías Pardo",
+          "position": "M"
         }
       },
       "team": {
@@ -86912,12 +87384,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5856847",
           "fetchedAt": "2026-12-04T01:45:57.488Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5856847",
             "birthDate": "https://www.wikidata.org/wiki/Q5856847",
             "heightCm": "https://www.wikidata.org/wiki/Q5856847",
             "country": "https://www.wikidata.org/wiki/Q5856847"
           },
           "id": 249331,
-          "name": "Fausto Montero"
+          "name": "Fausto Montero",
+          "position": "M"
         }
       },
       "team": {
@@ -87297,13 +87771,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q57753148",
           "fetchedAt": "2026-12-04T01:47:28.322Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q57753148",
             "birthDate": "https://www.wikidata.org/wiki/Q57753148",
             "heightCm": "https://www.wikidata.org/wiki/Q57753148",
             "country": "https://www.wikidata.org/wiki/Q57753148",
             "countryBasis": "citizenship"
           },
           "id": 940609,
-          "name": "Franco Sivetti"
+          "name": "Franco Sivetti",
+          "position": "M"
         }
       },
       "team": {
@@ -87437,13 +87913,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q60734751",
           "fetchedAt": "2026-12-04T01:47:19.986Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q60734751",
             "birthDate": "https://www.wikidata.org/wiki/Q60734751",
             "heightCm": "https://www.wikidata.org/wiki/Q60734751",
             "country": "https://www.wikidata.org/wiki/Q60734751",
             "countryBasis": "citizenship"
           },
           "id": 915163,
-          "name": "Diego Mercado"
+          "name": "Diego Mercado",
+          "position": "M"
         }
       },
       "team": {
@@ -89961,12 +90439,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q111976975",
           "fetchedAt": "2026-12-04T01:48:57.965Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q111976975",
             "birthDate": "https://www.wikidata.org/wiki/Q111976975",
             "country": "https://www.wikidata.org/wiki/Q111976975",
             "countryBasis": "citizenship"
           },
           "id": 1183525,
-          "name": "Octavio Bianchi"
+          "name": "Octavio Bianchi",
+          "position": "F"
         }
       },
       "team": {
@@ -90354,13 +90834,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q16298823",
           "fetchedAt": "2026-12-04T01:46:02.327Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q16298823",
             "birthDate": "https://www.wikidata.org/wiki/Q16298823",
             "heightCm": "https://www.wikidata.org/wiki/Q16298823",
             "country": "https://www.wikidata.org/wiki/Q16298823",
             "countryBasis": "citizenship"
           },
           "id": 288317,
-          "name": "Diego Diellos"
+          "name": "Diego Diellos",
+          "position": "F"
         }
       },
       "team": {
@@ -90498,12 +90980,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q37015426",
           "fetchedAt": "2026-12-04T01:47:10.834Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q37015426",
             "birthDate": "https://www.wikidata.org/wiki/Q37015426",
             "heightCm": "https://www.wikidata.org/wiki/Q37015426",
             "country": "https://www.wikidata.org/wiki/Q37015426"
           },
           "id": 892444,
-          "name": "Miguel Mellado"
+          "name": "Miguel Mellado",
+          "position": "M"
         }
       },
       "team": {
@@ -90882,13 +91366,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q17364297",
           "fetchedAt": "2026-12-04T01:48:20.176Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q17364297",
             "birthDate": "https://www.wikidata.org/wiki/Q17364297",
             "heightCm": "https://www.wikidata.org/wiki/Q17364297",
             "country": "https://www.wikidata.org/wiki/Q17364297",
             "countryBasis": "citizenship"
           },
           "id": 1085228,
-          "name": "Gabriel Esparza"
+          "name": "Gabriel Esparza",
+          "position": "F"
         }
       },
       "team": {
@@ -93353,12 +93839,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q120204435",
           "fetchedAt": "2026-12-04T01:47:57.323Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q120204435",
             "birthDate": "https://www.wikidata.org/wiki/Q120204435",
             "country": "https://www.wikidata.org/wiki/Q120204435",
             "countryBasis": "citizenship"
           },
           "id": 992978,
-          "name": "Óscar Garrido"
+          "name": "Óscar Garrido",
+          "position": "D"
         }
       },
       "team": {
@@ -93615,12 +94103,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q20306735",
           "fetchedAt": "2026-12-04T01:46:29.699Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q20306735",
             "birthDate": "https://www.wikidata.org/wiki/Q20306735",
             "heightCm": "https://www.wikidata.org/wiki/Q20306735",
             "country": "https://www.wikidata.org/wiki/Q20306735"
           },
           "id": 790806,
-          "name": "Sergio Gonzalez"
+          "name": "Sergio Gonzalez",
+          "position": "F"
         }
       },
       "team": {
@@ -93876,12 +94366,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q87414293",
           "fetchedAt": "2026-12-04T01:48:07.439Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q87414293",
             "birthDate": "https://www.wikidata.org/wiki/Q87414293",
             "country": "https://www.wikidata.org/wiki/Q87414293",
             "countryBasis": "sporting national association"
           },
           "id": 1017173,
-          "name": "Tobías Zárate"
+          "name": "Tobías Zárate",
+          "position": "F"
         }
       },
       "team": {
@@ -94873,12 +95365,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q47482870",
           "fetchedAt": "2026-12-04T01:47:10.834Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q47482870",
             "birthDate": "https://www.wikidata.org/wiki/Q47482870",
             "country": "https://www.wikidata.org/wiki/Q47482870",
             "countryBasis": "citizenship"
           },
           "id": 895355,
-          "name": "Maximiliano Casa"
+          "name": "Maximiliano Casa",
+          "position": "F"
         }
       },
       "team": {
@@ -95388,12 +95882,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q52419963",
           "fetchedAt": "2026-12-04T01:47:19.986Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q52419963",
             "birthDate": "https://www.wikidata.org/wiki/Q52419963",
             "country": "https://www.wikidata.org/wiki/Q52419963",
             "countryBasis": "citizenship"
           },
           "id": 922443,
-          "name": "Agustín Sosa"
+          "name": "Agustín Sosa",
+          "position": "D"
         }
       },
       "team": {
@@ -96031,12 +96527,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5806352",
           "fetchedAt": "2026-12-04T01:46:42.749Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5806352",
             "heightCm": "https://www.wikidata.org/wiki/Q5806352",
             "country": "https://www.wikidata.org/wiki/Q5806352",
             "countryBasis": "sporting national association"
           },
           "id": 829754,
-          "name": "Diego Martinez"
+          "name": "Diego Martinez",
+          "position": "D"
         }
       },
       "team": {
@@ -96296,12 +96794,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q1149797",
           "fetchedAt": "2026-12-04T01:45:49.152Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q1149797",
             "birthDate": "https://www.wikidata.org/wiki/Q1149797",
             "heightCm": "https://www.wikidata.org/wiki/Q1149797",
             "country": "https://www.wikidata.org/wiki/Q1149797"
           },
           "id": 128388,
-          "name": "Carlos Auzqui"
+          "name": "Carlos Auzqui",
+          "position": "M"
         }
       },
       "team": {
@@ -96682,12 +97182,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q57088017",
           "fetchedAt": "2026-12-04T01:48:33.039Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q57088017",
             "birthDate": "https://www.wikidata.org/wiki/Q57088017",
             "heightCm": "https://www.wikidata.org/wiki/Q57088017",
             "country": "https://www.wikidata.org/wiki/Q57088017"
           },
           "id": 1113642,
-          "name": "Lisandro Cabrera"
+          "name": "Lisandro Cabrera",
+          "position": "F"
         }
       },
       "team": {
@@ -97201,12 +97703,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q61819626",
           "fetchedAt": "2026-12-04T01:47:41.392Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q61819626",
             "birthDate": "https://www.wikidata.org/wiki/Q61819626",
             "country": "https://www.wikidata.org/wiki/Q61819626",
             "countryBasis": "citizenship"
           },
           "id": 974670,
-          "name": "Pablo Palacio"
+          "name": "Pablo Palacio",
+          "position": "M"
         }
       },
       "team": {
@@ -99047,12 +99551,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q85713522",
           "fetchedAt": "2026-12-04T01:47:57.323Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q85713522",
             "birthDate": "https://www.wikidata.org/wiki/Q85713522",
             "heightCm": "https://www.wikidata.org/wiki/Q85713522",
             "country": "https://www.wikidata.org/wiki/Q85713522"
           },
           "id": 1003008,
-          "name": "Francisco Flores"
+          "name": "Francisco Flores",
+          "position": "D"
         }
       },
       "team": {
@@ -99186,13 +99692,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q108796988",
           "fetchedAt": "2026-12-04T01:48:03.220Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q108796988",
             "birthDate": "https://www.wikidata.org/wiki/Q108796988",
             "heightCm": "https://www.wikidata.org/wiki/Q108796988",
             "country": "https://www.wikidata.org/wiki/Q108796988",
             "countryBasis": "citizenship"
           },
           "id": 1015255,
-          "name": "Abel Bustos"
+          "name": "Abel Bustos",
+          "position": "M"
         }
       },
       "team": {
@@ -99449,13 +99957,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q108532948",
           "fetchedAt": "2026-12-04T01:48:33.039Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q108532948",
             "birthDate": "https://www.wikidata.org/wiki/Q108532948",
             "heightCm": "https://www.wikidata.org/wiki/Q108532948",
             "country": "https://www.wikidata.org/wiki/Q108532948",
             "countryBasis": "citizenship"
           },
           "id": 1119881,
-          "name": "Federico Paradela"
+          "name": "Federico Paradela",
+          "position": "M"
         }
       },
       "team": {
@@ -99710,12 +100220,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q3779965",
           "fetchedAt": "2026-12-04T01:45:40.155Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q3779965",
             "birthDate": "https://www.wikidata.org/wiki/Q3779965",
             "heightCm": "https://www.wikidata.org/wiki/Q3779965",
             "country": "https://www.wikidata.org/wiki/Q3779965"
           },
           "id": 47451,
-          "name": "Gustavo Martin Fernandez"
+          "name": "Gustavo Martin Fernandez",
+          "position": "F"
         }
       },
       "team": {
@@ -100725,13 +101237,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q50647843",
           "fetchedAt": "2026-12-04T01:46:56.375Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q50647843",
             "birthDate": "https://www.wikidata.org/wiki/Q50647843",
             "heightCm": "https://www.wikidata.org/wiki/Q50647843",
             "country": "https://www.wikidata.org/wiki/Q50647843",
             "countryBasis": "citizenship"
           },
           "id": 868363,
-          "name": "Gonzalo Asis"
+          "name": "Gonzalo Asis",
+          "position": "D"
         }
       },
       "team": {
@@ -101109,12 +101623,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q47581233",
           "fetchedAt": "2026-12-04T01:48:07.439Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q47581233",
             "birthDate": "https://www.wikidata.org/wiki/Q47581233",
             "heightCm": "https://www.wikidata.org/wiki/Q47581233",
             "country": "https://www.wikidata.org/wiki/Q47581233"
           },
           "id": 1017376,
-          "name": "Favio Cabral"
+          "name": "Favio Cabral",
+          "position": "F"
         }
       },
       "team": {
@@ -101371,13 +101887,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q28006769",
           "fetchedAt": "2026-12-04T01:46:42.749Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q28006769",
             "birthDate": "https://www.wikidata.org/wiki/Q28006769",
             "heightCm": "https://www.wikidata.org/wiki/Q28006769",
             "country": "https://www.wikidata.org/wiki/Q28006769",
             "countryBasis": "citizenship"
           },
           "id": 829936,
-          "name": "Luciano Perdomo"
+          "name": "Luciano Perdomo",
+          "position": "M"
         }
       },
       "team": {
@@ -101510,12 +102028,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q116411299",
           "fetchedAt": "2026-12-04T01:47:32.680Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q116411299",
             "birthDate": "https://www.wikidata.org/wiki/Q116411299",
             "country": "https://www.wikidata.org/wiki/Q116411299",
             "countryBasis": "citizenship"
           },
           "id": 941485,
-          "name": "Franco García"
+          "name": "Franco García",
+          "position": "F"
         }
       },
       "team": {
@@ -102518,12 +103038,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q65972737",
           "fetchedAt": "2026-12-04T01:47:53.402Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q65972737",
             "birthDate": "https://www.wikidata.org/wiki/Q65972737",
             "heightCm": "https://www.wikidata.org/wiki/Q65972737",
             "country": "https://www.wikidata.org/wiki/Q65972737"
           },
           "id": 988953,
-          "name": "Elías López"
+          "name": "Elías López",
+          "position": "D"
         }
       },
       "team": {
@@ -104172,12 +104694,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q26255086",
           "fetchedAt": "2026-12-04T01:46:42.749Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q26255086",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q26255086",
             "birthDate": "https://www.wikidata.org/wiki/Q26255086",
             "country": "https://www.wikidata.org/wiki/Q26255086",
             "countryBasis": "citizenship"
           },
           "id": 830706,
-          "name": "Maximiliano Velazco"
+          "name": "Maximiliano Velazco",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -105056,12 +105584,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q22082583",
           "fetchedAt": "2026-12-04T01:46:51.796Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q22082583",
             "birthDate": "https://www.wikidata.org/wiki/Q22082583",
             "country": "https://www.wikidata.org/wiki/Q22082583",
             "countryBasis": "citizenship"
           },
           "id": 849028,
-          "name": "Ivo Chaves"
+          "name": "Ivo Chaves",
+          "position": "M"
         }
       },
       "team": {
@@ -105194,12 +105724,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q129428546",
           "fetchedAt": "2026-12-04T01:48:37.222Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q129428546",
             "birthDate": "https://www.wikidata.org/wiki/Q129428546",
             "country": "https://www.wikidata.org/wiki/Q129428546",
             "countryBasis": "citizenship"
           },
           "id": 1130221,
-          "name": "Agustin Gallo"
+          "name": "Agustin Gallo",
+          "position": "F"
         }
       },
       "team": {
@@ -105333,13 +105865,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q20726534",
           "fetchedAt": "2026-12-04T01:46:17.332Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q20726534",
             "birthDate": "https://www.wikidata.org/wiki/Q20726534",
             "heightCm": "https://www.wikidata.org/wiki/Q20726534",
             "country": "https://www.wikidata.org/wiki/Q20726534",
             "countryBasis": "citizenship"
           },
           "id": 581778,
-          "name": "Maximiliano González"
+          "name": "Maximiliano González",
+          "position": "M"
         }
       },
       "team": {
@@ -105720,13 +106254,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q25408801",
           "fetchedAt": "2026-12-04T01:46:46.794Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q25408801",
             "birthDate": "https://www.wikidata.org/wiki/Q25408801",
             "heightCm": "https://www.wikidata.org/wiki/Q25408801",
             "country": "https://www.wikidata.org/wiki/Q25408801",
             "countryBasis": "citizenship"
           },
           "id": 838304,
-          "name": "Nicolás Servetto"
+          "name": "Nicolás Servetto",
+          "position": "F"
         }
       },
       "team": {
@@ -105858,12 +106394,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q42905263",
           "fetchedAt": "2026-12-04T01:47:10.834Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q42905263",
             "birthDate": "https://www.wikidata.org/wiki/Q42905263",
             "country": "https://www.wikidata.org/wiki/Q42905263",
             "countryBasis": "citizenship"
           },
           "id": 897115,
-          "name": "Matías Muñoz"
+          "name": "Matías Muñoz",
+          "position": "D"
         }
       },
       "team": {
@@ -105996,12 +106534,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q55743813",
           "fetchedAt": "2026-12-04T01:46:42.749Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q55743813",
             "birthDate": "https://www.wikidata.org/wiki/Q55743813",
             "country": "https://www.wikidata.org/wiki/Q55743813",
             "countryBasis": "citizenship"
           },
           "id": 830586,
-          "name": "Matias Garcia"
+          "name": "Matias Garcia",
+          "position": "M"
         }
       },
       "team": {
@@ -106870,12 +107410,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q118592617",
           "fetchedAt": "2026-12-04T01:48:24.964Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q118592617",
             "birthDate": "https://www.wikidata.org/wiki/Q118592617",
             "country": "https://www.wikidata.org/wiki/Q118592617",
             "countryBasis": "citizenship"
           },
           "id": 1095005,
-          "name": "Leonardo Monje"
+          "name": "Leonardo Monje",
+          "position": "M"
         }
       },
       "team": {
@@ -107267,13 +107809,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q118096842",
           "fetchedAt": "2026-12-04T01:48:33.039Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q118096842",
             "birthDate": "https://www.wikidata.org/wiki/Q118096842",
             "heightCm": "https://www.wikidata.org/wiki/Q118096842",
             "country": "https://www.wikidata.org/wiki/Q118096842",
             "countryBasis": "citizenship"
           },
           "id": 1117035,
-          "name": "Genaro Rossi"
+          "name": "Genaro Rossi",
+          "position": "F"
         }
       },
       "team": {
@@ -108530,12 +109074,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q17565516",
           "fetchedAt": "2026-12-04T01:46:17.332Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q17565516",
             "birthDate": "https://www.wikidata.org/wiki/Q17565516",
             "heightCm": "https://www.wikidata.org/wiki/Q17565516",
             "country": "https://www.wikidata.org/wiki/Q17565516"
           },
           "id": 584064,
-          "name": "Mauricio Tevez"
+          "name": "Mauricio Tevez",
+          "position": "F"
         }
       },
       "team": {
@@ -109170,13 +109716,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q28816066",
           "fetchedAt": "2026-12-04T01:46:51.796Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q28816066",
             "birthDate": "https://www.wikidata.org/wiki/Q28816066",
             "heightCm": "https://www.wikidata.org/wiki/Q28816066",
             "country": "https://www.wikidata.org/wiki/Q28816066",
             "countryBasis": "citizenship"
           },
           "id": 859658,
-          "name": "Javier Iritier"
+          "name": "Javier Iritier",
+          "position": "M"
         }
       },
       "team": {
@@ -109429,12 +109977,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q18221639",
           "fetchedAt": "2026-12-04T01:47:24.198Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q18221639",
             "birthDate": "https://www.wikidata.org/wiki/Q18221639",
             "country": "https://www.wikidata.org/wiki/Q18221639",
             "countryBasis": "citizenship"
           },
           "id": 925193,
-          "name": "Emanuel Cuello"
+          "name": "Emanuel Cuello",
+          "position": "M"
         }
       },
       "team": {
@@ -109815,13 +110365,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q19346639",
           "fetchedAt": "2026-12-04T01:48:07.439Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q19346639",
             "birthDate": "https://www.wikidata.org/wiki/Q19346639",
             "heightCm": "https://www.wikidata.org/wiki/Q19346639",
             "country": "https://www.wikidata.org/wiki/Q19346639",
             "countryBasis": "citizenship"
           },
           "id": 1018449,
-          "name": "Pablo Argañaraz"
+          "name": "Pablo Argañaraz",
+          "position": "F"
         }
       },
       "team": {
@@ -109953,12 +110505,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q61996574",
           "fetchedAt": "2026-12-04T01:47:45.313Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q61996574",
             "birthDate": "https://www.wikidata.org/wiki/Q61996574",
             "heightCm": "https://www.wikidata.org/wiki/Q61996574",
             "country": "https://www.wikidata.org/wiki/Q61996574"
           },
           "id": 978872,
-          "name": "Yvo Calleros"
+          "name": "Yvo Calleros",
+          "position": "M"
         }
       },
       "team": {
@@ -110857,12 +111411,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q97124088",
           "fetchedAt": "2026-12-04T01:48:20.176Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q97124088",
             "birthDate": "https://www.wikidata.org/wiki/Q97124088",
             "country": "https://www.wikidata.org/wiki/Q97124088",
             "countryBasis": "citizenship"
           },
           "id": 1086944,
-          "name": "Cristian Núñez"
+          "name": "Cristian Núñez",
+          "position": "M"
         }
       },
       "team": {
@@ -111114,12 +111670,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q61159875",
           "fetchedAt": "2026-12-04T01:47:15.779Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q61159875",
             "birthDate": "https://www.wikidata.org/wiki/Q61159875",
             "country": "https://www.wikidata.org/wiki/Q61159875",
             "countryBasis": "citizenship"
           },
           "id": 898989,
-          "name": "Raúl Zules Caicedo"
+          "name": "Raúl Zules Caicedo",
+          "position": "D"
         }
       },
       "team": {
@@ -111507,13 +112065,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q50379631",
           "fetchedAt": "2026-12-04T01:46:56.375Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q50379631",
             "birthDate": "https://www.wikidata.org/wiki/Q50379631",
             "heightCm": "https://www.wikidata.org/wiki/Q50379631",
             "country": "https://www.wikidata.org/wiki/Q50379631",
             "countryBasis": "citizenship"
           },
           "id": 869620,
-          "name": "Gabriel Risso Patrón"
+          "name": "Gabriel Risso Patrón",
+          "position": "D"
         }
       },
       "team": {
@@ -112170,13 +112730,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q24258637",
           "fetchedAt": "2026-12-04T01:46:22.744Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q24258637",
             "birthDate": "https://www.wikidata.org/wiki/Q24258637",
             "heightCm": "https://www.wikidata.org/wiki/Q24258637",
             "country": "https://www.wikidata.org/wiki/Q24258637",
             "countryBasis": "citizenship"
           },
           "id": 603758,
-          "name": "Nicolás Contín"
+          "name": "Nicolás Contín",
+          "position": "F"
         }
       },
       "team": {
@@ -112816,12 +113378,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q19341980",
           "fetchedAt": "2026-12-04T01:46:38.869Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q19341980",
             "birthDate": "https://www.wikidata.org/wiki/Q19341980",
             "country": "https://www.wikidata.org/wiki/Q19341980",
             "countryBasis": "citizenship"
           },
           "id": 822596,
-          "name": "Gianluca Mancuso"
+          "name": "Gianluca Mancuso",
+          "position": "M"
         }
       },
       "team": {
@@ -114483,13 +115047,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q98669426",
           "fetchedAt": "2026-12-04T01:47:32.680Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q98669426",
             "birthDate": "https://www.wikidata.org/wiki/Q98669426",
             "heightCm": "https://www.wikidata.org/wiki/Q98669426",
             "country": "https://www.wikidata.org/wiki/Q98669426",
             "countryBasis": "citizenship"
           },
           "id": 941404,
-          "name": "Joaquín Trasante"
+          "name": "Joaquín Trasante",
+          "position": "M"
         }
       },
       "team": {
@@ -115374,13 +115940,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q105825567",
           "fetchedAt": "2026-12-04T01:48:07.439Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q105825567",
             "birthDate": "https://www.wikidata.org/wiki/Q105825567",
             "heightCm": "https://www.wikidata.org/wiki/Q105825567",
             "country": "https://www.wikidata.org/wiki/Q105825567",
             "countryBasis": "citizenship"
           },
           "id": 1018417,
-          "name": "Imanol Enriquez"
+          "name": "Imanol Enriquez",
+          "position": "F"
         }
       },
       "team": {
@@ -115635,13 +116203,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5233425",
           "fetchedAt": "2026-12-04T01:47:49.480Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5233425",
             "birthDate": "https://www.wikidata.org/wiki/Q5233425",
             "heightCm": "https://www.wikidata.org/wiki/Q5233425",
             "country": "https://www.wikidata.org/wiki/Q5233425",
             "countryBasis": "citizenship"
           },
           "id": 986502,
-          "name": "David Escalante"
+          "name": "David Escalante",
+          "position": "F"
         }
       },
       "team": {
@@ -116536,12 +117106,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q61827465",
           "fetchedAt": "2026-12-04T01:47:41.392Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q61827465",
             "birthDate": "https://www.wikidata.org/wiki/Q61827465",
             "country": "https://www.wikidata.org/wiki/Q61827465",
             "countryBasis": "citizenship"
           },
           "id": 974746,
-          "name": "José Barreto"
+          "name": "José Barreto",
+          "position": "F"
         }
       },
       "team": {
@@ -116674,12 +117246,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q42384526",
           "fetchedAt": "2026-12-04T01:47:10.834Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q42384526",
             "birthDate": "https://www.wikidata.org/wiki/Q42384526",
             "country": "https://www.wikidata.org/wiki/Q42384526",
             "countryBasis": "citizenship"
           },
           "id": 894138,
-          "name": "Facundo Juárez"
+          "name": "Facundo Juárez",
+          "position": "M"
         }
       },
       "team": {
@@ -117334,12 +117908,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q33687517",
           "fetchedAt": "2026-12-04T01:46:29.699Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q33687517",
             "birthDate": "https://www.wikidata.org/wiki/Q33687517",
             "heightCm": "https://www.wikidata.org/wiki/Q33687517",
             "country": "https://www.wikidata.org/wiki/Q33687517"
           },
           "id": 796999,
-          "name": "Ijiel Cesar Protti"
+          "name": "Ijiel Cesar Protti",
+          "position": "F"
         }
       },
       "team": {
@@ -117596,13 +118172,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q38681522",
           "fetchedAt": "2026-12-04T01:47:28.322Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q38681522",
             "birthDate": "https://www.wikidata.org/wiki/Q38681522",
             "heightCm": "https://www.wikidata.org/wiki/Q38681522",
             "country": "https://www.wikidata.org/wiki/Q38681522",
             "countryBasis": "citizenship"
           },
           "id": 932899,
-          "name": "Gonzalo Rodríguez"
+          "name": "Gonzalo Rodríguez",
+          "position": "F"
         }
       },
       "team": {
@@ -117979,12 +118557,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q29419494",
           "fetchedAt": "2026-12-04T01:47:01.178Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q29419494",
             "birthDate": "https://www.wikidata.org/wiki/Q29419494",
             "country": "https://www.wikidata.org/wiki/Q29419494",
             "countryBasis": "citizenship"
           },
           "id": 877903,
-          "name": "Lucas Pruzzo"
+          "name": "Lucas Pruzzo",
+          "position": "D"
         }
       },
       "team": {
@@ -118273,13 +118853,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q3327896",
           "fetchedAt": "2026-12-04T01:45:49.152Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q3327896",
             "birthDate": "https://www.wikidata.org/wiki/Q3327896",
             "heightCm": "https://www.wikidata.org/wiki/Q3327896",
             "country": "https://www.wikidata.org/wiki/Q3327896",
             "countryBasis": "citizenship"
           },
           "id": 129862,
-          "name": "Mauro Quiroga"
+          "name": "Mauro Quiroga",
+          "position": "F"
         }
       },
       "team": {
@@ -122916,12 +123498,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5951887",
           "fetchedAt": "2026-12-04T01:47:05.486Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5951887",
             "birthDate": "https://www.wikidata.org/wiki/Q5951887",
             "country": "https://www.wikidata.org/wiki/Q5951887",
             "countryBasis": "citizenship"
           },
           "id": 881250,
-          "name": "Juan Pablo Zarate"
+          "name": "Juan Pablo Zarate",
+          "position": "F"
         }
       },
       "team": {
@@ -123055,12 +123639,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5855235",
           "fetchedAt": "2026-12-04T01:46:07.030Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5855235",
             "birthDate": "https://www.wikidata.org/wiki/Q5855235",
             "heightCm": "https://www.wikidata.org/wiki/Q5855235",
             "country": "https://www.wikidata.org/wiki/Q5855235"
           },
           "id": 340731,
-          "name": "Facundo Quignon"
+          "name": "Facundo Quignon",
+          "position": "M"
         }
       },
       "team": {
@@ -123586,13 +124172,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q37643486",
           "fetchedAt": "2026-12-04T01:47:10.834Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q37643486",
             "birthDate": "https://www.wikidata.org/wiki/Q37643486",
             "heightCm": "https://www.wikidata.org/wiki/Q37643486",
             "country": "https://www.wikidata.org/wiki/Q37643486",
             "countryBasis": "citizenship"
           },
           "id": 895357,
-          "name": "Matías Rodríguez"
+          "name": "Matías Rodríguez",
+          "position": "M"
         }
       },
       "team": {
@@ -123848,12 +124436,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q18619363",
           "fetchedAt": "2026-12-04T01:46:29.699Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q18619363",
             "birthDate": "https://www.wikidata.org/wiki/Q18619363",
             "heightCm": "https://www.wikidata.org/wiki/Q18619363",
             "country": "https://www.wikidata.org/wiki/Q18619363"
           },
           "id": 800243,
-          "name": "Facundo Castro"
+          "name": "Facundo Castro",
+          "position": "F"
         }
       },
       "team": {
@@ -123985,12 +124575,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q125246628",
           "fetchedAt": "2026-12-04T01:48:57.965Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q125246628",
             "birthDate": "https://www.wikidata.org/wiki/Q125246628",
             "country": "https://www.wikidata.org/wiki/Q125246628",
             "countryBasis": "sporting national association"
           },
           "id": 1185976,
-          "name": "Nicolas Fernandez"
+          "name": "Nicolas Fernandez",
+          "position": "D"
         }
       },
       "team": {
@@ -124123,12 +124715,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q63111603",
           "fetchedAt": "2026-12-04T01:47:19.986Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q63111603",
             "birthDate": "https://www.wikidata.org/wiki/Q63111603",
             "country": "https://www.wikidata.org/wiki/Q63111603",
             "countryBasis": "citizenship"
           },
           "id": 922447,
-          "name": "Juan Zurbriggen"
+          "name": "Juan Zurbriggen",
+          "position": "F"
         }
       },
       "team": {
@@ -124506,13 +125100,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q116258976",
           "fetchedAt": "2026-12-04T01:46:56.375Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q116258976",
             "birthDate": "https://www.wikidata.org/wiki/Q116258976",
             "heightCm": "https://www.wikidata.org/wiki/Q116258976",
             "country": "https://www.wikidata.org/wiki/Q116258976",
             "countryBasis": "citizenship"
           },
           "id": 872142,
-          "name": "Axel Bordon"
+          "name": "Axel Bordon",
+          "position": "D"
         }
       },
       "team": {
@@ -124645,12 +125241,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q89452987",
           "fetchedAt": "2026-12-04T01:48:03.220Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q89452987",
             "birthDate": "https://www.wikidata.org/wiki/Q89452987",
             "country": "https://www.wikidata.org/wiki/Q89452987",
             "countryBasis": "citizenship"
           },
           "id": 1009157,
-          "name": "Mateo Montenegro"
+          "name": "Mateo Montenegro",
+          "position": "M"
         }
       },
       "team": {
@@ -125027,12 +125625,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q6007164",
           "fetchedAt": "2026-12-04T01:45:53.495Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q6007164",
             "heightCm": "https://www.wikidata.org/wiki/Q6007164",
             "country": "https://www.wikidata.org/wiki/Q6007164",
             "countryBasis": "citizenship"
           },
           "id": 174509,
-          "name": "Mauro Fernández"
+          "name": "Mauro Fernández",
+          "position": "F"
         }
       },
       "team": {
@@ -127791,12 +128391,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q26811665",
           "fetchedAt": "2026-12-04T01:46:29.699Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q26811665",
             "birthDate": "https://www.wikidata.org/wiki/Q26811665",
             "country": "https://www.wikidata.org/wiki/Q26811665",
             "countryBasis": "citizenship"
           },
           "id": 789927,
-          "name": "Juan Cruz Monteagudo"
+          "name": "Juan Cruz Monteagudo",
+          "position": "D"
         }
       },
       "team": {
@@ -128051,13 +128653,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q59179731",
           "fetchedAt": "2026-12-04T01:47:32.680Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q59179731",
             "birthDate": "https://www.wikidata.org/wiki/Q59179731",
             "heightCm": "https://www.wikidata.org/wiki/Q59179731",
             "country": "https://www.wikidata.org/wiki/Q59179731",
             "countryBasis": "citizenship"
           },
           "id": 943996,
-          "name": "Fernando Torrent"
+          "name": "Fernando Torrent",
+          "position": "M"
         }
       },
       "team": {
@@ -129156,12 +129760,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q3852360",
           "fetchedAt": "2026-12-04T01:45:49.152Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q3852360",
             "birthDate": "https://www.wikidata.org/wiki/Q3852360",
             "heightCm": "https://www.wikidata.org/wiki/Q3852360",
             "country": "https://www.wikidata.org/wiki/Q3852360"
           },
           "id": 146950,
-          "name": "Matías Laba"
+          "name": "Matías Laba",
+          "position": "M"
         }
       },
       "team": {
@@ -129417,12 +130023,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q61835363",
           "fetchedAt": "2026-12-04T01:47:45.313Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q61835363",
             "birthDate": "https://www.wikidata.org/wiki/Q61835363",
             "country": "https://www.wikidata.org/wiki/Q61835363",
             "countryBasis": "citizenship"
           },
           "id": 981347,
-          "name": "Juan Cruz Esquivel"
+          "name": "Juan Cruz Esquivel",
+          "position": "M"
         }
       },
       "team": {
@@ -130293,12 +130901,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q63169217",
           "fetchedAt": "2026-12-04T01:47:05.486Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q63169217",
             "birthDate": "https://www.wikidata.org/wiki/Q63169217",
             "country": "https://www.wikidata.org/wiki/Q63169217",
             "countryBasis": "citizenship"
           },
           "id": 883930,
-          "name": "Brian Guerra"
+          "name": "Brian Guerra",
+          "position": "M"
         }
       },
       "team": {
@@ -130800,12 +131410,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q61891169",
           "fetchedAt": "2026-12-04T01:47:15.779Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q61891169",
             "birthDate": "https://www.wikidata.org/wiki/Q61891169",
             "country": "https://www.wikidata.org/wiki/Q61891169",
             "countryBasis": "citizenship"
           },
           "id": 906813,
-          "name": "Gaspar Vega"
+          "name": "Gaspar Vega",
+          "position": "M"
         }
       },
       "team": {
@@ -131052,6 +131664,16 @@
             "ar": "ت. بلانكو",
             "ru": "Т. Бланко"
           }
+        },
+        "profile": {
+          "position": "F",
+          "sourceUrl": "https://www.wikidata.org/wiki/Q65162172",
+          "fetchedAt": "2026-12-04T06:51:23.729Z",
+          "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q65162172"
+          },
+          "id": 971174,
+          "name": "Tomás Blanco"
         }
       },
       "team": {
@@ -131184,12 +131806,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q17477928",
           "fetchedAt": "2026-12-04T01:46:22.744Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q17477928",
             "birthDate": "https://www.wikidata.org/wiki/Q17477928",
             "country": "https://www.wikidata.org/wiki/Q17477928",
             "countryBasis": "citizenship"
           },
           "id": 789424,
-          "name": "Tomas Bolzicco"
+          "name": "Tomas Bolzicco",
+          "position": "F"
         }
       },
       "team": {
@@ -131813,13 +132437,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q55161926",
           "fetchedAt": "2026-12-04T01:47:10.834Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q55161926",
             "birthDate": "https://www.wikidata.org/wiki/Q55161926",
             "heightCm": "https://www.wikidata.org/wiki/Q55161926",
             "country": "https://www.wikidata.org/wiki/Q55161926",
             "countryBasis": "citizenship"
           },
           "id": 897060,
-          "name": "Claudio Pombo"
+          "name": "Claudio Pombo",
+          "position": "M"
         }
       },
       "team": {
@@ -132316,12 +132942,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q50840040",
           "fetchedAt": "2026-12-04T01:46:42.749Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q50840040",
             "birthDate": "https://www.wikidata.org/wiki/Q50840040",
             "country": "https://www.wikidata.org/wiki/Q50840040",
             "countryBasis": "citizenship"
           },
           "id": 830888,
-          "name": "Emiliano Franco"
+          "name": "Emiliano Franco",
+          "position": "M"
         }
       },
       "team": {
@@ -132454,12 +133082,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q62686169",
           "fetchedAt": "2026-12-04T01:47:32.680Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q62686169",
             "birthDate": "https://www.wikidata.org/wiki/Q62686169",
             "country": "https://www.wikidata.org/wiki/Q62686169",
             "countryBasis": "citizenship"
           },
           "id": 941421,
-          "name": "Francisco Nouet"
+          "name": "Francisco Nouet",
+          "position": "F"
         }
       },
       "team": {
@@ -134563,12 +135193,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q125661973",
           "fetchedAt": "2026-12-04T01:49:23.411Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q125661973",
             "birthDate": "https://www.wikidata.org/wiki/Q125661973",
             "country": "https://www.wikidata.org/wiki/Q125661973",
             "countryBasis": "citizenship"
           },
           "id": 1471245,
-          "name": "Julian Carrasco"
+          "name": "Julian Carrasco",
+          "position": "F"
         }
       },
       "team": {
@@ -136543,12 +137175,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q6007507",
           "fetchedAt": "2026-12-04T01:45:53.495Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q6007507",
             "birthDate": "https://www.wikidata.org/wiki/Q6007507",
             "country": "https://www.wikidata.org/wiki/Q6007507",
             "countryBasis": "citizenship"
           },
           "id": 155708,
-          "name": "Maximiliano Padilla"
+          "name": "Maximiliano Padilla",
+          "position": "D"
         }
       },
       "team": {
@@ -137295,12 +137929,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q59209531",
           "fetchedAt": "2026-12-04T01:48:03.220Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q59209531",
             "birthDate": "https://www.wikidata.org/wiki/Q59209531",
             "heightCm": "https://www.wikidata.org/wiki/Q59209531",
             "country": "https://www.wikidata.org/wiki/Q59209531"
           },
           "id": 1003016,
-          "name": "Matías Godoy"
+          "name": "Matías Godoy",
+          "position": "F"
         }
       },
       "team": {
@@ -137920,13 +138556,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q56702396",
           "fetchedAt": "2026-12-04T01:46:56.375Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q56702396",
             "birthDate": "https://www.wikidata.org/wiki/Q56702396",
             "heightCm": "https://www.wikidata.org/wiki/Q56702396",
             "country": "https://www.wikidata.org/wiki/Q56702396",
             "countryBasis": "citizenship"
           },
           "id": 863307,
-          "name": "Facundo Rizzi"
+          "name": "Facundo Rizzi",
+          "position": "D"
         }
       },
       "team": {
@@ -141631,12 +142269,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q65029355",
           "fetchedAt": "2026-12-04T01:47:15.779Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q65029355",
             "birthDate": "https://www.wikidata.org/wiki/Q65029355",
             "country": "https://www.wikidata.org/wiki/Q65029355",
             "countryBasis": "sporting national association"
           },
           "id": 898756,
-          "name": "Mateo Ramirez"
+          "name": "Mateo Ramirez",
+          "position": "M"
         }
       },
       "team": {
@@ -142260,12 +142900,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q21515113",
           "fetchedAt": "2026-12-04T01:46:46.794Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q21515113",
             "birthDate": "https://www.wikidata.org/wiki/Q21515113",
             "heightCm": "https://www.wikidata.org/wiki/Q21515113",
             "country": "https://www.wikidata.org/wiki/Q21515113"
           },
           "id": 846419,
-          "name": "Nicolás Fernández"
+          "name": "Nicolás Fernández",
+          "position": "M"
         }
       },
       "team": {
@@ -143361,12 +144003,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q56377881",
           "fetchedAt": "2026-12-04T01:47:19.986Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q56377881",
             "birthDate": "https://www.wikidata.org/wiki/Q56377881",
             "heightCm": "https://www.wikidata.org/wiki/Q56377881",
             "country": "https://www.wikidata.org/wiki/Q56377881"
           },
           "id": 922455,
-          "name": "Julián López"
+          "name": "Julián López",
+          "position": "M"
         }
       },
       "team": {
@@ -143896,12 +144540,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q65786123",
           "fetchedAt": "2026-12-04T01:47:15.779Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q65786123",
             "birthDate": "https://www.wikidata.org/wiki/Q65786123",
             "heightCm": "https://www.wikidata.org/wiki/Q65786123",
             "country": "https://www.wikidata.org/wiki/Q65786123"
           },
           "id": 913596,
-          "name": "Nazareno Colombo"
+          "name": "Nazareno Colombo",
+          "position": "D"
         }
       },
       "team": {
@@ -144039,12 +144685,18 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q19333417",
           "fetchedAt": "2026-12-04T01:46:38.869Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q19333417",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q19333417",
             "birthDate": "https://www.wikidata.org/wiki/Q19333417",
             "heightCm": "https://www.wikidata.org/wiki/Q19333417",
             "country": "https://www.wikidata.org/wiki/Q19333417"
           },
           "id": 822590,
-          "name": "Franco Petroli"
+          "name": "Franco Petroli",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
@@ -144175,12 +144827,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q19519947",
           "fetchedAt": "2026-12-04T01:46:34.675Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q19519947",
             "heightCm": "https://www.wikidata.org/wiki/Q19519947",
             "country": "https://www.wikidata.org/wiki/Q19519947",
             "countryBasis": "sporting national association"
           },
           "id": 805132,
-          "name": "Juan Escobar"
+          "name": "Juan Escobar",
+          "position": "D"
         }
       },
       "team": {
@@ -144860,12 +145514,16 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q124433622",
           "fetchedAt": "2026-12-04T01:48:20.176Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q124433622",
+            "preferredFoot": "https://www.wikidata.org/wiki/Q124433622",
             "birthDate": "https://www.wikidata.org/wiki/Q124433622",
             "heightCm": "https://www.wikidata.org/wiki/Q124433622",
             "country": "https://www.wikidata.org/wiki/Q124433622"
           },
           "id": 1086985,
-          "name": "Santiago Flores"
+          "name": "Santiago Flores",
+          "position": "D",
+          "preferredFoot": "Right"
         }
       },
       "team": {
@@ -150417,12 +151075,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q42389805",
           "fetchedAt": "2026-12-04T01:47:28.322Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q42389805",
             "birthDate": "https://www.wikidata.org/wiki/Q42389805",
             "country": "https://www.wikidata.org/wiki/Q42389805",
             "countryBasis": "citizenship"
           },
           "id": 938555,
-          "name": "Lucas Meza"
+          "name": "Lucas Meza",
+          "position": "D"
         }
       },
       "team": {

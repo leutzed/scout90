@@ -725,13 +725,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q39701258",
           "fetchedAt": "2026-12-04T01:47:01.178Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q39701258",
             "birthDate": "https://www.wikidata.org/wiki/Q39701258",
             "heightCm": "https://www.wikidata.org/wiki/Q39701258",
             "country": "https://www.wikidata.org/wiki/Q39701258",
             "countryBasis": "citizenship"
           },
           "id": 877530,
-          "name": "Ferddy Roca"
+          "name": "Ferddy Roca",
+          "position": "F"
         }
       },
       "team": {
@@ -9860,13 +9862,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q5849114",
           "fetchedAt": "2026-12-04T01:45:57.488Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q5849114",
             "birthDate": "https://www.wikidata.org/wiki/Q5849114",
             "heightCm": "https://www.wikidata.org/wiki/Q5849114",
             "country": "https://www.wikidata.org/wiki/Q5849114",
             "countryBasis": "citizenship"
           },
           "id": 223728,
-          "name": "Esteban Orfano"
+          "name": "Esteban Orfano",
+          "position": "M"
         }
       },
       "team": {
@@ -10740,12 +10744,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q62759530",
           "fetchedAt": "2026-12-04T01:47:41.392Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q62759530",
             "birthDate": "https://www.wikidata.org/wiki/Q62759530",
             "country": "https://www.wikidata.org/wiki/Q62759530",
             "countryBasis": "sporting national association"
           },
           "id": 975109,
-          "name": "Omar Siles"
+          "name": "Omar Siles",
+          "position": "M"
         }
       },
       "team": {
@@ -19329,13 +19335,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q61996637",
           "fetchedAt": "2026-12-04T01:48:07.439Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q61996637",
             "birthDate": "https://www.wikidata.org/wiki/Q61996637",
             "heightCm": "https://www.wikidata.org/wiki/Q61996637",
             "country": "https://www.wikidata.org/wiki/Q61996637",
             "countryBasis": "citizenship"
           },
           "id": 1017913,
-          "name": "Richard Dorrego"
+          "name": "Richard Dorrego",
+          "position": "M"
         }
       },
       "team": {
@@ -20453,12 +20461,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q20994216",
           "fetchedAt": "2026-12-04T01:47:10.834Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q20994216",
             "birthDate": "https://www.wikidata.org/wiki/Q20994216",
             "country": "https://www.wikidata.org/wiki/Q20994216",
             "countryBasis": "citizenship"
           },
           "id": 893508,
-          "name": "Nahuel Cisneros"
+          "name": "Nahuel Cisneros",
+          "position": "M"
         }
       },
       "team": {
@@ -28451,13 +28461,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q20090136",
           "fetchedAt": "2026-12-04T01:47:28.322Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q20090136",
             "birthDate": "https://www.wikidata.org/wiki/Q20090136",
             "heightCm": "https://www.wikidata.org/wiki/Q20090136",
             "country": "https://www.wikidata.org/wiki/Q20090136",
             "countryBasis": "citizenship"
           },
           "id": 931429,
-          "name": "Paul Arano"
+          "name": "Paul Arano",
+          "position": "M"
         }
       },
       "team": {
@@ -42476,13 +42488,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q20994188",
           "fetchedAt": "2026-12-04T01:46:38.869Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q20994188",
             "birthDate": "https://www.wikidata.org/wiki/Q20994188",
             "heightCm": "https://www.wikidata.org/wiki/Q20994188",
             "country": "https://www.wikidata.org/wiki/Q20994188",
             "countryBasis": "citizenship"
           },
           "id": 822097,
-          "name": "Jesús Marimón"
+          "name": "Jesús Marimón",
+          "position": "M"
         }
       },
       "team": {
@@ -47369,13 +47383,15 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q100266616",
           "fetchedAt": "2026-12-04T01:47:10.834Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q100266616",
             "birthDate": "https://www.wikidata.org/wiki/Q100266616",
             "heightCm": "https://www.wikidata.org/wiki/Q100266616",
             "country": "https://www.wikidata.org/wiki/Q100266616",
             "countryBasis": "citizenship"
           },
           "id": 893093,
-          "name": "Luis Fernando Saldías"
+          "name": "Luis Fernando Saldías",
+          "position": "F"
         }
       },
       "team": {
@@ -49500,12 +49516,14 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q47494098",
           "fetchedAt": "2026-12-04T01:46:34.675Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q47494098",
             "birthDate": "https://www.wikidata.org/wiki/Q47494098",
             "country": "https://www.wikidata.org/wiki/Q47494098",
             "countryBasis": "citizenship"
           },
           "id": 805339,
-          "name": "Jorge Leonardo Toco Arredondo"
+          "name": "Jorge Leonardo Toco Arredondo",
+          "position": "D"
         }
       },
       "team": {
@@ -58227,13 +58245,19 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q64576649",
           "fetchedAt": "2026-12-04T01:46:34.675Z",
           "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q64576649",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q64576649",
             "birthDate": "https://www.wikidata.org/wiki/Q64576649",
             "heightCm": "https://www.wikidata.org/wiki/Q64576649",
             "country": "https://www.wikidata.org/wiki/Q64576649",
             "countryBasis": "citizenship"
           },
           "id": 805225,
-          "name": "Javier Rojas Iguaro"
+          "name": "Javier Rojas Iguaro",
+          "position": "G",
+          "positionsDetailed": [
+            "GK"
+          ]
         }
       },
       "team": {
