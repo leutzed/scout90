@@ -410,11 +410,15 @@ function drawGlobalBars() {
   }
 }
 
+let globalReportRequested = 0;
+
 async function showGlobalComparison(chosen,preferredMetric = "goals") {
   const dialog = $("global-compare-dialog");
   const request = ++globalCompareRequest;
   const status = $("global-compare-status");
   globalComparison = [];
+  globalReportRequested = chosen.length;
+  $("export-global-report").disabled = true;
   $("global-compare-charts").hidden = true;
   status.textContent = "Carregando as estatísticas dos recortes selecionados…";
   dialog.showModal();
@@ -437,6 +441,7 @@ async function showGlobalComparison(chosen,preferredMetric = "goals") {
     h(metricLabel(key,"rate")) + '</th>' + globalComparison.map(({row})=>'<td>' + h(cell(row,key,"rate")) + '</td>').join("") +
     '</tr>').join("") + '</tbody>';
   $("global-compare-charts").hidden = false;
+  $("export-global-report").disabled = false;
   drawGlobalBars();
 }
 
@@ -529,6 +534,17 @@ $("global-open-league").addEventListener("click",async()=>{
   } else {
     button.disabled = false;
     notice("A base deste recorte não carregou.");
+  }
+});
+$("export-global-report").addEventListener("click",()=>{
+  if ($("export-global-report").disabled || !$("global-compare-dialog").open) return;
+  const items = globalComparison.map(({record,row})=>({
+    row,entry:record.entry,
+    bio:{...globalBiography(record),...normalizePlayerProfile(row.player,row.player.id),
+      ...normalizePlayerProfile(row.player.profile,row.player.id),...storedProfiles.get(row.player.id)}
+  }));
+  if (scoutReport.download(items,{origin:"Comparação entre ligas",requested:globalReportRequested})) {
+    notice("Relatório exportado. Abra o HTML para imprimir ou salvar em PDF.");
   }
 });
 $("global-compare-button").addEventListener("click",()=>{

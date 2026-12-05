@@ -160,6 +160,8 @@ function renderPicked() {
     (outside ? " · " + number.format(outside) + " fora do filtro atual" : "");
   $("hide-picked").disabled = !total;
   $("explore-picked").hidden = !total;
+  $("export-picked-report").hidden = !total;
+  $("export-picked-report").disabled = !total;
   $("clear-picked").hidden = !total;
 }
 
@@ -215,6 +217,7 @@ function renderCompare() {
       }).join("") + '</select></label>';
   }).join("");
   $("clear-compare").disabled = !players.length;
+  $("export-compare-report").disabled = !players.length;
   $("compare-card").hidden = !players.length;
   $("compare-note").textContent = "Referência dos percentis: " + profiles[profile].label + " · " +
     benchmark.length + " registros que atendem aos filtros do ranking. Cada métrica indica seu n válido.";
@@ -498,6 +501,18 @@ $("restore-hidden").addEventListener("click",() => {
   $("hidden-dialog").querySelector("[data-close]").focus();
 });
 
+function exportLocalScoutReport(players,origin) {
+  if (scoutReport.download(players.map(row=>({row,entry:base})),{profileKey:profile,origin})) {
+    notice("Relatório exportado. Abra o HTML para imprimir ou salvar em PDF.");
+  }
+}
+
+$("export-picked-report").addEventListener("click",()=>{
+  exportLocalScoutReport(base.results.filter(row=>pickedPlayers.has(row.player.id) && !hiddenPlayers.has(row.player.id)),"Ranking");
+});
+$("export-compare-report").addEventListener("click",()=>{
+  exportLocalScoutReport(selection.map(key=>rows.get(key)).filter(Boolean),"Comparador");
+});
 $("clear-compare").addEventListener("click", () => { selection = []; render(); });
 $("compare-select").addEventListener("change", event => {
   const slot = Number(event.target.dataset.compareSlot);

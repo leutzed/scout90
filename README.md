@@ -45,3 +45,9 @@ A busca global usa um índice compacto por competição e temporada. O padrão �
 Na aba **Todas as ligas**, os filtros de continente e país restringem as competições disponíveis. Para classificar novas bases, escolha **País da competição** na importação ou informe `country` no catálogo ao publicar direto pelo Git. O filtro de nacionalidade do jogador fica em **Mais filtros**.
 
 A importação pela interface publica índice, consolidado, partes originais e catálogo no mesmo commit. Se você alterar estatísticas ou fichas diretamente pelo Git, rode `node scripts/update-search-index.cjs` antes de publicar e inclua os índices alterados e `campeonatos.json` no commit. O navegador consulta o consolidado individual quando uma entrada ainda não tem índice.
+
+## Exportar relatório de scouting
+
+Marque os jogadores no ranking e clique em **Exportar relatório**, ou use o botão no **Comparador** (inclusive na comparação entre ligas). Cada recorte mantém clube, competição e temporada. O relatório traz resumo por jogador, métricas lado a lado, alertas de amostra e cobertura. Ele não inclui salários, valores cadastrados nem anotações privadas.
+
+O arquivo HTML abre no navegador sem internet. Para gerar PDF, abra o arquivo e clique em **Imprimir / salvar em PDF**. O relatório é gerado no seu navegador e não faz upload da seleção.

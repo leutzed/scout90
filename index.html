@@ -62,6 +62,7 @@
 <div class="toolbar" id="batch-toolbar">
 <div class="bulk-controls"><span id="batch-count" class="bulk-count" aria-live="polite">0 selecionados</span><button type="button" class="btn" id="hide-picked" disabled>Ocultar selecionados</button><button type="button" class="btn" id="clear-picked" hidden>Desmarcar</button></div>
 <button type="button" class="btn" id="explore-picked" hidden>Ver mapa de calor</button>
+<button type="button" class="btn" id="export-picked-report" hidden disabled>Exportar relatório</button>
 <span class="bulk-tip">Shift + clique para marcar um intervalo.</span>
 </div>
 <div class="toolbar"><span class="scale" title="A escala vai do percentil 5 ao 95 quando há variação. As cores indicam a grandeza do valor em cada coluna."><span>Baixo</span><i aria-hidden="true"></i><span>Alto · escala de cada coluna no grupo filtrado</span></span><label class="heat-control"><input id="heat-toggle" type="checkbox" checked> Colorir células</label></div>
@@ -157,7 +158,7 @@
 </article>
 </section>
 <section class="workspace" id="compare" hidden>
-<div class="section-head"><h2 tabindex="-1">Comparador</h2><button type="button" class="btn" id="clear-compare">Limpar seleção</button></div>
+<div class="section-head"><h2 tabindex="-1">Comparador</h2><div class="actions"><button type="button" class="btn primary" id="export-compare-report" disabled>Exportar relatório</button><button type="button" class="btn" id="clear-compare">Limpar seleção</button></div></div>
 <p class="muted">Adicione até quatro jogadores pelo ranking ou pelos seletores abaixo.</p>
 <div class="panel section-card"><div class="compare-select" id="compare-select"></div><p class="hint" id="compare-note"></p></div>
 <div id="charts" hidden>
@@ -275,7 +276,7 @@
 <div class="actions"><button type="button" id="global-open-league" class="btn" disabled>Abrir ficha na liga</button></div>
 </dialog>
 <dialog id="global-compare-dialog" class="global-dialog" aria-labelledby="global-compare-title">
-<div class="section-head"><h2 id="global-compare-title">Comparação entre ligas</h2><button type="button" class="btn" data-close="global-compare-dialog">Fechar</button></div>
+<div class="section-head"><h2 id="global-compare-title">Comparação entre ligas</h2><div class="actions"><button type="button" class="btn primary" id="export-global-report" disabled>Exportar relatório</button><button type="button" class="btn" data-close="global-compare-dialog">Fechar</button></div></div>
 <p class="hint" id="global-compare-status" role="status"></p>
 <div id="global-compare-charts" hidden>
 <label>Métrica do gráfico<select id="global-chart-metric"></select></label>
@@ -288,13 +289,14 @@
 <script defer src="./scout90-profiles.js"></script>
 <script defer src="./scout90-metrics.js?v=percentuais-1"></script>
 <script defer src="./scout90-charts.js"></script>
-<script defer src="./scout90-ui.js?v=percentuais-1"></script>
+<script defer src="./scout90-report.js?v=1"></script>
+<script defer src="./scout90-ui.js?v=relatorio-1"></script>
 <script defer src="./scout90-similarity.js?v=2"></script>
 <script defer src="./scout90-explore.js"></script>
 <script defer src="./scout90-search-data.js?v=2"></script>
 <script defer src="./scout90-library.js?v=2"></script>
 <script defer src="./scout90-github.js"></script>
-<script defer src="./scout90-global-search.js?v=2"></script>
+<script defer src="./scout90-global-search.js?v=relatorio-1"></script>
 <script defer src="./scout90-start.js"></script>
 </body>
 </html>
