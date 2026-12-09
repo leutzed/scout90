@@ -7,7 +7,7 @@ const globalHiddenKey = "scout90.global-hidden.v1";
 const globalHidden = new Set(readLocal(globalHiddenKey,[]));
 const globalRowHeight = 60;
 const globalFilterIds = ["global-query","global-continent","global-league-country","global-competition","global-season","global-position","global-minutes",
-  "global-club","global-country","global-foot","global-min-age","global-max-age","global-birth-from","global-birth-to",
+  "global-club","global-country","global-where","global-foot","global-min-age","global-max-age","global-birth-from","global-birth-to",
   "global-min-height","global-max-height","global-metric","global-threshold","global-order"];
 const globalSort = new Intl.Collator("pt-BR",{numeric:true,sensitivity:"base"});
 const globalDetailedMetrics = Object.keys(fields).filter(key=>["count","rate","decimal","percent"].includes(fields[key][1]) &&
@@ -174,6 +174,15 @@ function globalPosition(record,bio) {
   return {group,roles,manual,label:manual || roles.map(role=>exploreRoles[role] || role).join(" / ") || positionLabels[group] || "—"};
 }
 
+function matchesGlobalNationality(nationality, country, abroad, leagueCountry) {
+  if (country && country !== (nationality || "unknown")) return false;
+  if (!abroad) return true;
+  if (!leagueCountry || leagueCountry === country) return false;
+  // A generic UK label cannot establish that a player is abroad in a UK home nation.
+  return !(country === "gb" && leagueCountry.startsWith("gb-") ||
+    leagueCountry === "gb" && country.startsWith("gb-"));
+}
+
 function applyGlobalFilters(resetScroll = true) {
   if (globalLoading) return;
   const countriesByCompetition = new Map();
@@ -227,8 +236,18 @@ function applyGlobalFilters(resetScroll = true) {
     candidates.push({record,bio,position});
   }
   const club = globalOptionList("global-club",[["","Todos os clubes"],...[...clubOptions].sort((a,b)=>globalSort.compare(a[1],b[1]))]);
+  // Retain an explicit nationality when a league or season filter yields no matches.
+  const priorNationality = profileCountry($("global-country").value);
+  if (priorNationality) countries.add(priorNationality);
   const country = globalOptionList("global-country",[["","Todas"],...[...countries].map(code=>[code,countryName(code)])
     .sort((a,b)=>globalSort.compare(a[1],b[1])),["unknown","Sem dado"]]);
+  const where = $("global-where");
+  where.disabled = !country || country === "unknown";
+  if (where.disabled) where.value = "";
+  const abroad = where.value === "abroad";
+  $("global-where-help").textContent = abroad ?
+    "Exclui ligas de " + countryName(country) + " e ligas sem país cadastrado." :
+    "Selecione uma nacionalidade para filtrar quem joga em ligas de outros países.";
   const position = globalOptionList("global-position",[["","Todas"],...[...positions].sort((a,b)=>globalSort.compare(a[1],b[1]))]);
   const metric = $("global-metric").value;
   const query = normalized($("global-query").value.trim());
@@ -246,7 +265,8 @@ function applyGlobalFilters(resetScroll = true) {
     const {row,name,date} = record;
     if (row.minutesPlayed < minutes || (club && String(row.team.id) !== club) ||
         (query && !name.includes(query) && !String(row.player.id).includes(query))) continue;
-    if ((country && country !== (bio.nationality || "unknown")) || (foot && foot !== (bio.preferredFoot || "unknown")) ||
+    if (!matchesGlobalNationality(bio.nationality,country,abroad,abroad ? leagueCountry(record.entry) : null) ||
+        (foot && foot !== (bio.preferredFoot || "unknown")) ||
         (from && !(bio.birthDate >= from)) || (to && !(bio.birthDate && bio.birthDate <= to))) continue;
     if (position && !["group:"+role.group,"manual:"+role.manual,...role.roles.map(code=>"role:"+code)].includes(position)) continue;
     const age = ageAtDate(bio.birthDate,date);

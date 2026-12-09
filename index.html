@@ -80,14 +80,16 @@
 </div>
 <div class="global-filters">
 <label>Buscar jogador<input id="global-query" type="search" placeholder="Nome ou ID" autocomplete="off"></label>
+<label>Nacionalidade<select id="global-country"></select></label>
+<label>Onde joga<select id="global-where" aria-describedby="global-where-help" disabled><option value="">Qualquer liga</option><option value="abroad">Jogando no exterior</option></select></label>
 <label>Posição ou função<select id="global-position"></select></label>
 <label>Minutos mínimos<input id="global-minutes" type="number" min="0" step="1" value="900"></label>
 </div>
+<p id="global-where-help" class="hint">Selecione uma nacionalidade para filtrar quem joga em ligas de outros países.</p>
 <details class="global-extra">
 <summary>Mais filtros</summary>
 <div class="global-filters">
 <label>Clube<select id="global-club"></select></label>
-<label>Nacionalidade<select id="global-country"></select></label>
 <label>Pé preferido<select id="global-foot"><option value="">Todos</option><option value="right">Direito</option><option value="left">Esquerdo</option><option value="both">Ambos</option><option value="unknown">Sem dado</option></select></label>
 <label>Idade mínima na temporada<input id="global-min-age" type="number" min="0" step="1"></label>
 <label>Idade máxima na temporada<input id="global-max-age" type="number" min="0" step="1"></label>
@@ -296,7 +298,7 @@
 <script defer src="./scout90-search-data.js?v=2"></script>
 <script defer src="./scout90-library.js?v=2"></script>
 <script defer src="./scout90-github.js"></script>
-<script defer src="./scout90-global-search.js?v=relatorio-2"></script>
+<script defer src="./scout90-global-search.js?v=exterior-1"></script>
 <script defer src="./scout90-start.js"></script>
 </body>
 </html>
