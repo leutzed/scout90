@@ -412,6 +412,10 @@ function drawGlobalBars() {
 
 let globalReportRequested = 0;
 
+function globalComparisonMetrics() {
+  return globalDetailedMetrics.filter(key=>globalComparison.some(({row})=>Number.isFinite(measurement(row,key,"rate"))));
+}
+
 async function showGlobalComparison(chosen,preferredMetric = "goals") {
   const dialog = $("global-compare-dialog");
   const request = ++globalCompareRequest;
@@ -429,7 +433,7 @@ async function showGlobalComparison(chosen,preferredMetric = "goals") {
     status.textContent = "Não foi possível carregar pelo menos dois recortes para comparar.";
     return;
   }
-  const metrics = globalDetailedMetrics.filter(key=>globalComparison.some(({row})=>Number.isFinite(measurement(row,key,"rate"))));
+  const metrics = globalComparisonMetrics();
   status.textContent = "Cada coluna representa um clube, competição e temporada. Contagens de ações são exibidas por 90 minutos." +
     (globalComparison.length < chosen.length ? " Alguns recortes não carregaram." : "");
   globalOptionList("global-chart-metric",metrics.map(key=>[key,metricLabel(key,"rate")]),
@@ -543,7 +547,8 @@ $("export-global-report").addEventListener("click",()=>{
     bio:{...globalBiography(record),...normalizePlayerProfile(row.player,row.player.id),
       ...normalizePlayerProfile(row.player.profile,row.player.id),...storedProfiles.get(row.player.id)}
   }));
-  if (scoutReport.download(items,{origin:"Comparação entre ligas",requested:globalReportRequested})) {
+  if (scoutReport.download(items,{origin:"Comparação entre ligas",requested:globalReportRequested,
+    columns:globalComparisonMetrics(),mode:"rate",viewLabel:"Todas as ligas"})) {
     notice("Relatório exportado. Abra o HTML para imprimir ou salvar em PDF.");
   }
 });

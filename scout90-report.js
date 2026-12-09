@@ -28,9 +28,13 @@ const scoutReport = (() => {
     return "";
   }
 
-  function build(records,{profileKey="overview",origin="Comparador",requested=records.length,now=new Date()}={}) {
+  function build(records,{profileKey="overview",origin="Comparador",requested=records.length,now=new Date(),
+    columns,mode="rate",viewLabel="",withTotals=false}={}) {
     if (!records.length) throw new Error("Selecione pelo menos um jogador.");
-    const metricKeys = [...new Set([...core,...(profiles[profileKey]?.cols || []).filter(key=>extra.has(key))])];
+    const explicitView = Array.isArray(columns);
+    const selection = explicitView ? columns : [...core,...(profiles[profileKey]?.cols || []).filter(key=>extra.has(key))];
+    const metricKeys = [...new Set(selection)].filter(key=>Object.hasOwn(fields,key) && !financeColumns.includes(key));
+    const omittedFinance = selection.some(key=>financeColumns.includes(key));
     const entries = records.map(({row,entry,bio})=>{
       // Deliberately omit local scouting notes and financial fields.
       const p = bio ?? athlete(row);
@@ -41,17 +45,19 @@ const scoutReport = (() => {
       const descriptors = [role[String(p.position ?? "").toUpperCase()] || (goalkeeper ? "Goleiro" : ""),
         ...(p.positionsDetailed ?? []),foot[p.preferredFoot] && "Pé " + foot[p.preferredFoot].toLowerCase()];
       const values = new Map(metricKeys.map(key=>{
-        const value = measurement(row,key,"rate");
-        return [key,{value, text:Number.isFinite(value) ? formatted(value,key,"rate") : "—",sample:sample(row,key)}];
+        const value = measurement(row,key,mode);
+        const total = withTotals && mode === "rate" && fields[key][1] === "rate" && raw(row,key) !== null ?
+          cell(row,key,"count") + " total" : "";
+        return [key,{value,text:cell(row,key,mode),sample:sample(row,key),total}];
       }));
       return {name:String(row.player.name),club:String(row.team.name),league,season,goalkeeper,descriptors:descriptors.filter(Boolean),
         minutes:row.minutesPlayed,values};
     });
-    const activeKeys = metricKeys.filter(key=>key === "min" || key === "aerialPct" || key === "tacklePct" ||
+    const activeKeys = explicitView ? metricKeys : metricKeys.filter(key=>key === "min" || key === "aerialPct" || key === "tacklePct" ||
       entries.some(p=>Number.isFinite(p.values.get(key).value)));
     const across = new Set(entries.map(p=>JSON.stringify([p.league,p.season]))).size > 1;
     const mixed = new Set(entries.map(p=>p.goalkeeper)).size > 1;
-    const metricPriority = [...new Set([...(profiles[profileKey]?.cols || []),...activeKeys])]
+    const metricPriority = (explicitView ? activeKeys : [...new Set([...(profiles[profileKey]?.cols || []),...activeKeys])])
       .filter(key=>activeKeys.includes(key) && highlightable.has(key));
     function highlights(p) {
       if (across || mixed || entries.length < 2 || !(p.minutes >= 900)) return [];
@@ -71,14 +77,14 @@ const scoutReport = (() => {
     }
     const details = entries.map(p=>{
       const standout = highlights(p);
-      const visible = activeKeys.filter(key=>Number.isFinite(p.values.get(key).value));
+      const visible = activeKeys.filter(key=>p.values.get(key).text !== "—");
       const fallback = metricPriority.filter(key=>visible.includes(key)).slice(0,3);
       const quick = standout.length ? standout : fallback;
       const unavailable = activeKeys.filter(key=>!visible.includes(key)).length;
       return '<article><h3>'+h(p.name)+'</h3><p class="meta">'+h([p.club,p.league,p.season].join(" · "))+'</p>'+
         '<p>'+h(p.descriptors.join(" · ") || "Posição e pé não informados")+'</p>'+
         (quick.length ? '<p><strong>'+ (standout.length ? "Maiores valores nesta seleção" : "Valores para observar")+
-          ':</strong> '+quick.map(key=>h(metricLabel(key,"rate")+": "+p.values.get(key).text)).join(" · ")+'</p>' : "")+
+          ':</strong> '+quick.map(key=>h(metricLabel(key,mode)+": "+p.values.get(key).text)).join(" · ")+'</p>' : "")+
         '<p class="meta">'+h(visible.length+"/"+activeKeys.length+" métricas disponíveis"+
           (unavailable ? " · "+unavailable+" sem valor exibido" : "")+
           (p.minutes >= 900 ? "" : " · Minutagem abaixo de 900 min ou não informada"))+'</p></article>';
@@ -88,14 +94,18 @@ const scoutReport = (() => {
       const group=entries.slice(i,i+4);
       tables.push('<div class="table"><table><thead><tr><th scope="col">Métrica</th>'+group.map(p=>
         '<th scope="col">'+h(p.name)+'<small>'+h([p.club,p.league,p.season].join(" · "))+'</small></th>').join("")+
-        '</tr></thead><tbody>'+activeKeys.map(key=>'<tr><th scope="row">'+h(metricLabel(key,"rate"))+'</th>'+group.map(p=>{
-          const {text,sample}=p.values.get(key);
-          return '<td>'+h(text)+(sample ? '<small>'+h(sample)+'</small>' : "")+'</td>';
+        '</tr></thead><tbody>'+activeKeys.map(key=>'<tr><th scope="row">'+h(metricLabel(key,mode))+'</th>'+group.map(p=>{
+          const {text,sample,total}=p.values.get(key);
+          return '<td>'+h(text)+(total ? '<small>'+h(total)+'</small>' : "")+(sample ? '<small>'+h(sample)+'</small>' : "")+'</td>';
         }).join("")+'</tr>').join("")+'</tbody></table></div>');
     }
-    const caveats = ["Traço significa que o painel não exibe o valor: pode faltar dado, denominador ou amostra suficiente. Não significa zero.",
-      "Contagens de desempenho são por 90 minutos quando indicado; percentuais usam as tentativas do recorte, não a minutagem.",
-      "O total de duelos aéreos é marcado como estimado quando pode ser recuperado unicamente da taxa arredondada da fonte."];
+    const caveats = ["Traço significa que o painel não exibe o valor: pode faltar dado, denominador ou amostra suficiente. Não significa zero."];
+    if (activeKeys.some(key=>fields[key][1] === "rate") && mode === "rate") {
+      caveats.push("As métricas com /90 são normalizadas por 90 minutos.");
+    }
+    if (activeKeys.includes("aerialPct")) caveats.push(
+      "A taxa de vitória aérea usa duelos ganhos sobre tentativas, não a minutagem. O total é estimado quando a taxa arredondada permite recuperar um único valor.");
+    if (omittedFinance) caveats.push("Colunas financeiras ficam fora do relatório compartilhável.");
     if (across) caveats.push("A seleção mistura ligas ou temporadas. Os números não são ajustados pelo nível da competição.");
     if (mixed) caveats.push("Goleiros e jogadores de linha têm funções diferentes; seus números não devem definir um ranking único.");
     if (requested > entries.length) caveats.push((requested-entries.length)+" registro(s) selecionado(s) não carregaram e ficaram fora deste arquivo.");
@@ -112,6 +122,7 @@ const scoutReport = (() => {
       'thead{display:table-header-group}.table{overflow:visible}table{table-layout:fixed;font-size:9pt}}' +
       '</style></head><body><main><header><p class="meta">SCOUT90 · RELATÓRIO DE SCOUTING</p><h1>Jogadores selecionados</h1>'+
       '<p>'+h(entries.length+" registro(s) · "+origin+" · "+fmtDate.format(now))+'</p>'+
+      (explicitView ? '<p class="meta">'+h(['Visualização',viewLabel,({rate:'Por 90',count:'Totais',percent:'Só %'})[mode]].filter(Boolean).join(' · '))+'</p>' : '')+
       '<button type="button" onclick="window.print()">Imprimir / salvar em PDF</button></header>'+
       '<section><h2>Resumo por jogador</h2><div class="cards">'+details+'</div></section>'+
       '<section><h2>Comparação lado a lado</h2>'+tables.join("")+'</section>'+

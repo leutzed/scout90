@@ -117,8 +117,12 @@ function statCell(row,key,scales) {
     h(cell(row,key)) + "</td>";
 }
 
+function rankingColumns() {
+  return ["min", ...activeColumns()];
+}
+
 function renderRanking() {
-  const columns = ["min", ...activeColumns()];
+  const columns = rankingColumns();
   if (!columns.includes(order.key)) order = {key:"min",asc:false};
   lastResults = filtered();
   const total = lastResults.length;
@@ -195,13 +199,17 @@ function renderHidden() {
 }
 
 function compareMetric(row, key) {
-  const value = measurement(row, key, "rate");
+  const value = measurement(row, key);
   if (value === null || ["money","date","text","valuation"].includes(fields[key][1]) || !benchmark.includes(row)) return null;
-  const values = benchmark.map(item => measurement(item, key, "rate")).filter(item => item !== null);
+  const values = benchmark.map(item => measurement(item, key)).filter(item => item !== null);
   if (values.length < 2) return null;
   const below = values.filter(item => item < value).length;
   const equal = values.filter(item => item === value).length;
   return {p:Math.round((below + (equal - 1) / 2) / (values.length - 1) * 100), n:values.length};
+}
+
+function compareColumns() {
+  return [...new Set(unit === "percent" ? rankingColumns() : ["min","appearances",...activeColumns(),"rating"])];
 }
 
 function renderCompare() {
@@ -223,16 +231,16 @@ function renderCompare() {
     benchmark.length + " registros que atendem aos filtros do ranking. Cada métrica indica seu n válido.";
   renderCharts(players);
   if (!players.length) return;
-  const columns = [...new Set(["min", "appearances", ...activeColumns(), "rating"])];
-  const scales = heatScales(columns,"rate");
+  const columns = compareColumns();
+  const scales = heatScales(columns);
   const header = "<thead><tr><th scope='col'>Métrica</th>" + players.map(row => '<th scope="col"><div class="compare-player">' + portrait(row) + '<div>' + playerButton(row) +
     '<span class="sub">' + h(row.team.name) + '</span><button type="button" class="btn compare-similar" data-similar-reference="' +
     playerKey(row) + '" aria-label="Encontrar semelhantes a ' + h(row.player.name) +
     '">Semelhantes</button></div></div></th>').join("") + "</tr></thead>";
-  const content = columns.map(key => "<tr><th scope='row'>" + h(metricLabel(key, "rate")) + "</th>" + players.map(row => {
-    const both = fields[key][1] === "rate" && raw(row, key) !== null ? " · " + h(cell(row, key, "count")) + " total" : "";
+  const content = columns.map(key => "<tr><th scope='row'>" + h(metricLabel(key)) + "</th>" + players.map(row => {
+    const both = unit === "rate" && fields[key][1] === "rate" && raw(row, key) !== null ? " · " + h(cell(row, key, "count")) + " total" : "";
     const pct = key === "min" ? null : compareMetric(row, key);
-    return "<td" + statAttributes(row,key,scales,"","rate") + ">" + h(cell(row, key, "rate")) + both + (pct ? '<span class="percentile"><span class="bar" aria-hidden="true"><i style="width:' +
+    return "<td" + statAttributes(row,key,scales,"") + ">" + h(cell(row, key)) + both + (pct ? '<span class="percentile"><span class="bar" aria-hidden="true"><i style="width:' +
       pct.p + '%"></i></span>P' + pct.p + ' · n=' + pct.n + '</span>' : "") + "</td>";
   }).join("") + "</tr>").join("");
   $("compare-table").innerHTML = header + "<tbody>" + content + "</tbody>";
@@ -366,7 +374,7 @@ function csvMetric(row, key) {
 }
 
 function exportRanking() {
-  const columns = ["min", ...activeColumns()];
+  const columns = rankingColumns();
   writeCsv("scout90-ranking.csv", ["ID jogador","Jogador","ID clube","Clube","Posição", ...columns.map(key => metricLabel(key))],
     lastResults.map(row => [row.player.id,row.player.name,row.team.id,row.team.name,scout(row).position,
       ...columns.map(key => csvMetric(row, key))]));
@@ -501,17 +509,18 @@ $("restore-hidden").addEventListener("click",() => {
   $("hidden-dialog").querySelector("[data-close]").focus();
 });
 
-function exportLocalScoutReport(players,origin) {
-  if (scoutReport.download(players.map(row=>({row,entry:base})),{profileKey:profile,origin})) {
+function exportLocalScoutReport(players,origin,columns,withTotals=false) {
+  if (scoutReport.download(players.map(row=>({row,entry:base})),
+    {origin,columns,mode:unit,viewLabel:profiles[profile].label,withTotals})) {
     notice("Relatório exportado. Abra o HTML para imprimir ou salvar em PDF.");
   }
 }
 
 $("export-picked-report").addEventListener("click",()=>{
-  exportLocalScoutReport(base.results.filter(row=>pickedPlayers.has(row.player.id) && !hiddenPlayers.has(row.player.id)),"Ranking");
+  exportLocalScoutReport(base.results.filter(row=>pickedPlayers.has(row.player.id) && !hiddenPlayers.has(row.player.id)),"Ranking",rankingColumns());
 });
 $("export-compare-report").addEventListener("click",()=>{
-  exportLocalScoutReport(selection.map(key=>rows.get(key)).filter(Boolean),"Comparador");
+  exportLocalScoutReport(selection.map(key=>rows.get(key)).filter(Boolean),"Comparador",compareColumns(),true);
 });
 $("clear-compare").addEventListener("click", () => { selection = []; render(); });
 $("compare-select").addEventListener("change", event => {

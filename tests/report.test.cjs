@@ -61,3 +61,28 @@ test("tested against the original published Brasileirão dataset",()=>{
   assert.match(html,/Brasileirão Série A · 2026/);
   assert.match(html,/Vitória em duelos aéreos \(%\)/);
 });
+
+const reportHeaders = html => [...html.matchAll(/<th scope="row">([^<]*)<\/th>/g)].map(match=>match[1]);
+
+test("Só % exports the same custom columns in order, even when one column has no data",()=>{
+  const html=build([make("Seleção")],{columns:["min","aerialPct","tacklePct","passPct"],mode:"percent",viewLabel:"Zagueiros"});
+  assert.deepEqual(reportHeaders(html),["Minutos","Vitória em duelos aéreos (%)","Acerto em desarmes (%)","Acerto no passe (%)"]);
+  assert.match(html,/Visualização · Zagueiros · Só %/);
+  assert.match(html,/60,00%<small>18\/30 · total estimado/);
+  assert.match(html,/Acerto em desarmes \(%\)<\/th><td>—/);
+  assert.doesNotMatch(html,/Gols\/90|Gols: /);
+});
+
+test("Totais and Por 90 reuse table values and keep private financial columns out",()=>{
+  const players=[make("Seleção",{minutesPlayed:900,totalShots:0})];
+  const columns=["goals","salary","xg","profileMarketValue","assists"];
+  const totals=build(players,{columns,mode:"count",withTotals:true});
+  const rates=build(players,{columns,mode:"rate",withTotals:true});
+  assert.deepEqual(reportHeaders(totals),["Gols","xG","Assistências"]);
+  assert.deepEqual(reportHeaders(rates),["Gols/90","xG/90","Assistências/90"]);
+  assert.match(totals,/Gols<\/th><td>4<\/td>/);
+  assert.match(rates,/Gols\/90<\/th><td>0,40<small>4 total/);
+  assert.match(totals,/xG<\/th><td>Sem finalizações/);
+  assert.match(totals,/Colunas financeiras ficam fora/);
+  assert.doesNotMatch(totals,/Salário mensal|Valor estimado/);
+});

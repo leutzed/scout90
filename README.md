@@ -51,3 +51,5 @@ A importação pela interface publica índice, consolidado, partes originais e c
 Marque os jogadores no ranking e clique em **Exportar relatório**, ou use o botão no **Comparador** (inclusive na comparação entre ligas). Cada recorte mantém clube, competição e temporada. O relatório traz resumo por jogador, métricas lado a lado, alertas de amostra e cobertura. Ele não inclui salários, valores cadastrados nem anotações privadas.
 
 O arquivo HTML abre no navegador sem internet. Para gerar PDF, abra o arquivo e clique em **Imprimir / salvar em PDF**. O relatório é gerado no seu navegador e não faz upload da seleção.
+
+O relatório HTML respeita a ordem e as métricas da tabela que o gerou, incluindo colunas personalizadas e o modo **Por 90**, **Totais** ou **Só %**. Na comparação entre ligas, segue as métricas do comparador global. Colunas financeiras continuam fora do relatório compartilhável.
