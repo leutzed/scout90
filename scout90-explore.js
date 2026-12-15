@@ -291,8 +291,8 @@ function renderExploreHeatmap(cohort,candidates,metrics) {
       "Marque jogadores com as caixas de seleção da aba Jogadores.";
     return;
   }
-  note.textContent = number.format(candidates.length) + " candidatos · Vermelho a verde indica percentil baixo a alto do valor. " +
-    "Cinza indica dado ausente ou percentil indisponível (fora do recorte ou amostra insuficiente).";
+  note.textContent = number.format(candidates.length) + " candidatos · Verde indica o lado favorável da métrica, não necessariamente valor alto. " +
+    "Sem cor: métrica neutra, dado ausente ou percentil indisponível (fora do recorte ou amostra insuficiente).";
   const reference = new Set(cohort);
   const metricValues = metrics.map(key=>cohort.map(row=>measurement(row,key,"rate")).filter(Number.isFinite).sort((a,b)=>a-b));
   const body = candidates.map(row=>'<tr><th scope="row">' + playerButton(row) + '<span class="sub">' + h(row.team.name) +
@@ -301,7 +301,8 @@ function renderExploreHeatmap(cohort,candidates,metrics) {
     const values = metricValues[index];
     const hasValue = Number.isFinite(value);
     const p = hasValue && reference.has(row) && values.length > 1 ? Math.round(100*percentile(values,value)) : null;
-    const attrs = p === null ? 'class="heat-missing num"' : 'class="heat num" style="--heat:' + Math.round(5+p*1.27) + '"';
+    const attrs = p === null ? 'class="heat-missing num"' : !metricDirection(key) || values[0] === values.at(-1) ?
+      'class="num"' : 'class="heat num" style="--heat:' + scoutingHeatHue(key,p/100) + '"';
     return '<td ' + attrs + '>' + (hasValue ? h(formatted(value,key,"rate")) : "Sem dado") +
       (p === null ? "" : '<span class="sub">P' + p + ' · n=' + values.length + '</span>') + '</td>';
   }).join("") + '</tr>').join("");

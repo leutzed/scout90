@@ -321,3 +321,29 @@ function positionMatches(row,position) {
   return codes?.some(code=>data.positionsDetailed?.some(role=>code === role.toUpperCase())) ||
     (position === "Goleiro" && !data.position && !data.positionsDetailed?.length && row.saves > 0);
 }
+
+// Direction expresses a favorable outcome, not how much playing time or opportunity a player had.
+// Unclassified fields stay neutral: volume, profile, budget and tactical mix require context.
+const lowerIsBetter = new Set([
+  "possessionLost","dispossessed","dribbledPast","wrongPassPct","fouls","yellows","reds","totalCards",
+  "penaltyConceded","ownGoals","errorsGoal","errorsShot","notClaimed","concededInside","concededOutside",
+  "goalsConceded","concededPerGame","minutesPerGoal","minutesPerContribution","shotsPerGoal",
+  "shotsOnPerGoal","minutesPerKey","minutesPerChance","costPerGoal","costPerAssist","contributionCost","saveCost"
+]);
+const higherIsBetter = new Set([
+  "goals","nonPen","assists","key","chances","crossPct","aerialPct","passPct","rating","penaltyPct",
+  "shotAccuracy","goalPct","setPct","longPct","dribblePct","groundPct","duelsPct","runsPct","savesPct",
+  "tacklePct","nonPenaltyShotPct","inBoxSavePct","outBoxSavePct","contributions","nonPenaltyContributions",
+  "contributionsPerGame","minutesPerPossessionLoss","minutesPerWrongPass","goalsPerGame","assistsPerGame",
+  "goalsOverXg","nonPenaltyOverXg","minutesPerConceded","saveRate","cleanRate"
+]);
+function metricDirection(key) {
+  return lowerIsBetter.has(key) ? -1 : higherIsBetter.has(key) ? 1 : 0;
+}
+function scoutingHeatHue(key, fraction) {
+  return Math.round(5 + 127 * (metricDirection(key) < 0 ? 1-fraction : fraction));
+}
+function metricDirectionLabel(key) {
+  const direction = metricDirection(key);
+  return direction < 0 ? "Menor é melhor" : direction > 0 ? "Maior é melhor" : "Sem direção de desempenho";
+}

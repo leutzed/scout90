@@ -234,3 +234,10 @@ td.heat.highlight{font-weight:800}
   .global-filters>label:has(#global-query,#global-competition,#global-season),.global-order>label:first-child{grid-column:1/-1}
   #global-table .global-col-player{width:190px}
 }
+
+#ranking-table .ranking-range{display:flex;gap:4px;justify-content:flex-end;margin-top:5px}
+#ranking-table .ranking-range input{width:64px;min-width:0;padding:4px;color:var(--text)}
+#ranking-table .ranking-range input[type="date"]{width:120px}
+#ranking-table .identity .ranking-range{justify-content:flex-start}
+#ranking-table .identity .ranking-range input{width:100%}
+#ranking-table .ranking-range select{width:65px;min-width:0;padding:4px}

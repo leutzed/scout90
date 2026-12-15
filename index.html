@@ -4,12 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scout 90 | Análise de jogadores</title>
-<link rel="stylesheet" href="./scout90.css">
+<link rel="stylesheet" href="./scout90.css?v=filtros-coluna-1">
+<link rel="stylesheet" href="./scout90-studio.css?v=1">
 </head>
 <body>
 <div class="layout">
 <aside>
-<div class="brand"><i aria-hidden="true">90</i> <div>Scout<span>90</span></div></div>
+<a class="skip-link" href="#ranking-scroll">Ir para a tabela</a>
+<div class="brand"><i aria-hidden="true"><svg viewBox="0 0 32 32" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="7" width="26" height="18" rx="2"/><path d="M16 7v18M3 12h5v8H3m26-8h-5v8h5"/><circle cx="16" cy="16" r="3"/></svg></i><div>Scout<span>90</span><small>INTELIGÊNCIA DE FUTEBOL</small></div></div>
+<p class="nav-caption">Área de trabalho</p>
 <nav aria-label="Navegação">
 <button type="button" data-view="ranking" aria-current="page"><span class="nav-icon" aria-hidden="true">▤</span> Jogadores</button>
 <button type="button" data-view="global-search"><span class="nav-icon" aria-hidden="true">⊞</span> Todas as ligas</button>
@@ -18,28 +21,29 @@
 <button type="button" data-view="similar"><span class="nav-icon" aria-hidden="true">≈</span> Semelhantes</button>
 <button type="button" data-view="shortlist"><span class="nav-icon" aria-hidden="true">☆</span> Observação <b id="shortlist-counter"></b></button>
 </nav>
-<footer>Painel local de scouting</footer>
+<footer><span class="status-dot" aria-hidden="true"></span> Estação de scouting</footer>
 </aside>
-<main>
-<div class="top">
+<main id="workspace-main">
+<div class="top"><div class="top-kicker"><span class="status-dot" aria-hidden="true"></span> BASE ATIVA</div>
 <div class="base-controls">
 <label class="competition-control">Competição<select id="competition-select" disabled><option>Carregando bases…</option></select></label>
 <label class="season-control">Temporada<select id="dataset" disabled><option>—</option></select></label>
-<button type="button" class="btn" id="export-dataset" disabled>Baixar JSON</button>
+<details class="data-actions"><summary>Gerenciar dados</summary><div class="data-menu"><button type="button" class="btn" id="export-dataset" disabled>Baixar JSON</button>
 <button type="button" class="btn" id="open-player-import" disabled>Importar perfis</button>
-<button type="button" class="btn primary" id="open-import" disabled>Importar base</button>
+<button type="button" class="btn primary" id="open-import" disabled>Importar base</button></div></details>
 </div>
 <div class="source" id="source" role="status"></div>
 </div>
 <p class="hint" id="library-status" role="status"></p><p class="hint" id="publish-result" role="status"></p>
 <header class="hero">
-<h1>Análise de jogadores</h1>
-<div class="kpis" id="kpis"></div>
+<div class="hero-copy"><p class="eyebrow">SCOUTING DE FUTEBOL</p><h1>Análise de jogadores</h1><p class="hero-description">Encontre perfis, compare desempenho e monte teu próximo recorte.</p></div>
+<svg class="pitch-art" viewBox="0 0 320 170" fill="none" aria-hidden="true"><rect x="18" y="12" width="284" height="146" rx="4"/><path d="M160 12v146M18 41h53v88H18m284-88h-53v88h53M18 65h21v40H18m284-40h-21v40h21"/><circle cx="160" cy="85" r="27"/><circle cx="160" cy="85" r="2"/><path d="m74 118 42-45 48 37 52-57 26 12" class="pitch-route"/><g class="pitch-points"><circle cx="74" cy="118" r="4"/><circle cx="116" cy="73" r="4"/><circle cx="164" cy="110" r="4"/><circle cx="216" cy="53" r="4"/><circle cx="242" cy="65" r="4"/></g></svg>
+<div class="kpis" id="kpis" aria-label="Cobertura da base"></div>
 </header>
 <section class="workspace" id="ranking">
-<div class="section-head"><h2>Ranking de desempenho</h2></div>
-<div id="profiles" class="tabs" role="group" aria-label="Conjuntos de métricas"></div>
-<div class="panel filters">
+<div class="section-head ranking-heading"><div><p class="eyebrow">01 / JOGADORES</p><h2>Ranking de desempenho</h2></div><span class="section-meta">Escolha as métricas por função</span></div>
+<div class="lens-rail"><div id="profiles" class="tabs" role="group" aria-label="Conjuntos de métricas"></div></div>
+<div class="panel filters ranking-filters">
 <label>Buscar jogador<input id="search" type="search" placeholder="Nome ou ID" autocomplete="off"></label>
 <label>Clube<select id="team"></select></label>
 <label id="ranking-position-filter">Posição ou função<select id="position"></select></label>
@@ -47,7 +51,7 @@
 <div><span class="muted unit-label">Unidade</span><div class="switch" id="unit" aria-label="Unidade das métricas"></div></div>
 <label id="budget-filter" hidden>Teto salarial mensal (R$)<input id="budget" type="number" min="0" step=".01" placeholder="Sem teto"></label>
 </div>
-<div class="panel filters personal-filters" role="group" aria-label="Filtros do perfil do jogador">
+<details class="advanced-filters"><summary>Mais filtros <span>Nacionalidade, pé, altura e nascimento</span></summary><div class="panel filters personal-filters" role="group" aria-label="Filtros do perfil do jogador">
 <label>Nacionalidade<select id="nationality-filter"><option value="">Todas</option></select></label>
 <label>Nascimento a partir de<input id="birth-from" type="date"></label>
 <label>Nascimento até<input id="birth-to" type="date"></label>
@@ -55,18 +59,18 @@
 <label>Altura mínima (cm)<input id="height-from" type="number" min="1" max="300" step="1" placeholder="Ex.: 170"></label>
 <label>Altura máxima (cm)<input id="height-to" type="number" min="1" max="300" step="1" placeholder="Ex.: 195"></label>
 </div>
-<p class="hint" id="profile-filter-note" hidden>Nesta base, os dados de perfil aparecem após importar as fichas dos jogadores.</p>
+<p class="hint" id="profile-filter-note" hidden>Nesta base, os dados de perfil aparecem após importar as fichas dos jogadores.</p></details>
 <p class="hint" id="profile-note"></p>
 <div class="panel table-card">
-<div class="toolbar"><strong id="result-count" aria-live="polite"></strong><div class="actions"><button type="button" class="btn" id="clear-filters">Limpar filtros</button><button type="button" class="btn" id="open-hidden">Ocultos (0)</button><button type="button" class="btn" id="open-columns">Colunas</button><button type="button" class="btn" id="open-charts" hidden>Gráficos</button><button type="button" class="btn" id="export-ranking">Exportar CSV</button></div></div>
+<div class="toolbar results-toolbar"><div class="results-title"><span class="eyebrow">RESULTADOS</span><strong id="result-count" aria-live="polite"></strong></div><div class="actions"><button type="button" class="btn" id="toggle-ranking-filters" aria-controls="ranking-table" aria-expanded="false">Filtros por coluna</button><button type="button" class="btn" id="clear-filters">Limpar filtros</button><button type="button" class="btn" id="open-hidden">Ocultos (0)</button><button type="button" class="btn" id="open-columns">Colunas</button><button type="button" class="btn" id="open-charts" hidden>Gráficos</button><button type="button" class="btn primary" id="export-ranking">Exportar CSV</button></div></div>
 <div class="toolbar" id="batch-toolbar">
 <div class="bulk-controls"><span id="batch-count" class="bulk-count" aria-live="polite">0 selecionados</span><button type="button" class="btn" id="hide-picked" disabled>Ocultar selecionados</button><button type="button" class="btn" id="clear-picked" hidden>Desmarcar</button></div>
 <button type="button" class="btn" id="explore-picked" hidden>Ver mapa de calor</button>
 <button type="button" class="btn" id="export-picked-report" hidden disabled>Exportar relatório</button>
 <span class="bulk-tip">Shift + clique para marcar um intervalo.</span>
 </div>
-<div class="toolbar"><span class="scale" title="A escala vai do percentil 5 ao 95 quando há variação. As cores indicam a grandeza do valor em cada coluna."><span>Baixo</span><i aria-hidden="true"></i><span>Alto · escala de cada coluna no grupo filtrado</span></span><label class="heat-control"><input id="heat-toggle" type="checkbox" checked> Colorir células</label></div>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Ranking completo, com rolagem horizontal e vertical"><table id="ranking-table" aria-label="Ranking de jogadores"></table></div>
+<div class="toolbar color-toolbar"><span class="scale" title="A escala vai do percentil 5 ao 95 quando há variação. A cor segue a direção da métrica; colunas neutras não são coloridas."><span>Menos favorável</span><i aria-hidden="true"></i><span>Mais favorável<span class="scale-context"> · no grupo de comparação</span></span></span><label class="heat-control"><input id="heat-toggle" type="checkbox" checked> Colorir células</label></div>
+<div id="ranking-scroll" class="table-scroll" tabindex="0" role="region" aria-label="Ranking completo, com rolagem horizontal e vertical"><table id="ranking-table" aria-label="Ranking de jogadores"></table></div>
 </div>
 </section>
 <section class="workspace" id="global-search" hidden>
@@ -289,12 +293,12 @@
 <script defer src="./scout90-flags.js"></script>
 <script defer src="./scout90-state.js"></script>
 <script defer src="./scout90-profiles.js"></script>
-<script defer src="./scout90-metrics.js?v=percentuais-1"></script>
+<script defer src="./scout90-metrics.js?v=filtros-coluna-1"></script>
 <script defer src="./scout90-charts.js"></script>
 <script defer src="./scout90-report.js?v=2"></script>
-<script defer src="./scout90-ui.js?v=relatorio-2"></script>
-<script defer src="./scout90-similarity.js?v=2"></script>
-<script defer src="./scout90-explore.js"></script>
+<script defer src="./scout90-ui.js?v=filtros-coluna-1"></script>
+<script defer src="./scout90-similarity.js?v=filtros-coluna-1"></script>
+<script defer src="./scout90-explore.js?v=filtros-coluna-1"></script>
 <script defer src="./scout90-search-data.js?v=2"></script>
 <script defer src="./scout90-library.js?v=2"></script>
 <script defer src="./scout90-github.js"></script>

@@ -41,7 +41,74 @@ function renderControls() {
   $("profile-note").textContent = [profiles[profile].note,coverage,rateNote].filter(Boolean).join(" ");
 }
 
-function filtered() {
+const rankingFilters = new Map();
+let showRankingFilters = false;
+
+function rankingFilterId(key, bound) {
+  const mode = key !== "identity" && fields[key][1] === "rate" ? unit : "fixed";
+  return [mode,key,bound].join(":");
+}
+
+function rankingFilterValue(key, bound) {
+  return rankingFilters.get(rankingFilterId(key,bound)) || "";
+}
+
+function rankingFilterInput(key,bound,type,label,placeholder) {
+  return '<input type="' + type + '" data-ranking-filter="' + key + '" data-bound="' + bound +
+    '" aria-label="' + h(label) + '" title="' + h(label) + '" placeholder="' + placeholder +
+    '" value="' + h(rankingFilterValue(key,bound)) + '"' + (type === "number" ? ' step="any" inputmode="decimal"' : '') + '>';
+}
+
+function rankingRange(key) {
+  if (!showRankingFilters) return "";
+  const type = fields[key][1];
+  const label = metricLabel(key);
+  if (type === "text") return '<div class="ranking-range">' +
+    rankingFilterInput(key,"text","search","Filtrar " + label,"Contém") + '</div>';
+  const inputType = type === "date" ? "date" : "number";
+  const currencies = type === "valuation" ? [...new Set(["BRL", ...base.results.map(row=>measurement(row,key)?.currency).filter(Boolean)])].sort() : [];
+  const selected = rankingFilterValue(key,"currency") || "BRL";
+  if (currencies.length && !currencies.includes(selected)) currencies.push(selected);
+  const currencyPicker = currencies.length ? '<select data-ranking-filter="' + key +
+    '" data-bound="currency" aria-label="Moeda: ' + h(label) + '">' +
+    currencies.map(code=>'<option value="' + h(code) + '"' + (code === selected ? ' selected' : '') + '>' +
+      h(code) + '</option>').join("") + '</select>' : "";
+  return '<div class="ranking-range">' + currencyPicker +
+    rankingFilterInput(key,"min",inputType,"Mínimo: " + label,"Mín.") +
+    rankingFilterInput(key,"max",inputType,"Máximo: " + label,"Máx.") + '</div>';
+}
+
+function rankingColumnPredicates(columns) {
+  const who = normalized(rankingFilterValue("identity","text").trim());
+  const predicates = who ? [row=>normalized(row.player.name + " " + row.team.name).includes(who)] : [];
+  for (const key of columns) {
+    const type = fields[key][1];
+    if (type === "text") {
+      const text = normalized(rankingFilterValue(key,"text").trim());
+      if (text) predicates.push(row=>{
+        const value = measurement(row,key);
+        return value !== null && normalized(value).includes(text);
+      });
+      continue;
+    }
+    const parse = bound => {
+      const value = rankingFilterValue(key,bound);
+      return !value ? null : type === "date" ? value : Number(value);
+    };
+    const min = parse("min"), max = parse("max");
+    if (min === null && max === null) continue;
+    const currency = rankingFilterValue(key,"currency") || "BRL";
+    predicates.push(row=>{
+      const metric = measurement(row,key);
+      const value = type === "valuation" ? (metric?.currency === currency ? metric.value : null) : metric;
+      if (type === "date" ? !value : !Number.isFinite(value)) return false;
+      return (min === null || value >= min) && (max === null || value <= max);
+    });
+  }
+  return predicates;
+}
+
+function filtered(columns) {
   const club = $("team").value;
   const goalkeeper = profile === "goalkeeper";
   const position = goalkeeper ? "" : $("position").value;
@@ -53,7 +120,9 @@ function filtered() {
     positionMatches(row,"Goleiro") === goalkeeper &&
     (!club || String(row.team.id) === club) && (!position || positionMatches(row,position)) && matchesProfile(row) &&
     (!Number.isFinite(budget) || (financial(row).salary != null && financial(row).salary <= budget)));
-  return benchmark.filter(row => !query || normalized(row.player.name).includes(query) || String(row.player.id).includes(query))
+  const columnPredicates = rankingColumnPredicates(columns);
+  return benchmark.filter(row => (!query || normalized(row.player.name).includes(query) || String(row.player.id).includes(query)) &&
+    columnPredicates.every(matches=>matches(row)))
     .sort((first, second) => {
       const a = measurement(first, order.key);
       const b = measurement(second, order.key);
@@ -87,13 +156,14 @@ function sortHead(key) {
   const active = order.key === key;
   const direction = active ? (order.asc ? "ascending" : "descending") : "";
   return '<th scope="col" class="num"' + (active ? ' aria-sort="' + direction + '"' : "") +
-    '><button type="button" data-sort="' + key + '">' + h(metricLabel(key)) + (active ? (order.asc ? " ↑" : " ↓") : "") + '</button></th>';
+    '><button type="button" data-sort="' + key + '" title="' + metricDirectionLabel(key) + '">' + h(metricLabel(key)) + (active ? (order.asc ? " ↑" : " ↓") : "") + '</button>' + rankingRange(key) + '</th>';
 }
 
 function heatScales(columns, mode = unit) {
   if (!$("heat-toggle").checked) return new Map();
   const scales = new Map();
   for (const key of columns) {
+    if (!metricDirection(key)) continue;
     const values = benchmark.map(row => measurement(row,key,mode)).filter(Number.isFinite).sort((a,b) => a-b);
     if (values.length < 2 || values[0] === values.at(-1)) continue;
     let low = values[Math.floor((values.length - 1) * .05)];
@@ -108,7 +178,7 @@ function statAttributes(row,key,scales,classes,mode = unit) {
   const scale = scales.get(key);
   const value = measurement(row,key,mode);
   if (!scale || !Number.isFinite(value)) return ' class="' + classes.trim() + '"';
-  const hue = Math.round(5 + 127 * Math.min(1,Math.max(0,(value-scale.low)/(scale.high-scale.low))));
+  const hue = scoutingHeatHue(key,Math.min(1,Math.max(0,(value-scale.low)/(scale.high-scale.low))));
   return ' class="' + (classes + " heat").trim() + '" style="--heat:' + hue + '"';
 }
 
@@ -121,13 +191,14 @@ function rankingColumns() {
   return ["min", ...activeColumns()];
 }
 
-function renderRanking() {
+function renderRanking({keepHeader = false} = {}) {
   const columns = rankingColumns();
   if (!columns.includes(order.key)) order = {key:"min",asc:false};
-  lastResults = filtered();
+  lastResults = filtered(columns);
   const total = lastResults.length;
   const scales = heatScales(columns);
-  const header = '<thead><tr><th scope="col" class="identity"><div class="bulk-header"><input type="checkbox" class="pick-player" id="pick-all" aria-label="Selecionar todos os jogadores do filtro" title="Selecionar todos os jogadores do filtro">Jogador e ações</div></th>' +
+  const header = '<thead><tr><th scope="col" class="identity"><div class="bulk-header"><input type="checkbox" class="pick-player" id="pick-all" aria-label="Selecionar todos os jogadores do filtro" title="Selecionar todos os jogadores do filtro">Jogador e ações</div>' +
+    (showRankingFilters ? '<div class="ranking-range">' + rankingFilterInput("identity","text","search","Filtrar jogador ou clube","Jogador ou clube") + '</div>' : '') + '</th>' +
     columns.map(sortHead).join("") + '</tr></thead>';
   const content = lastResults.map((row,index) => {
     const position = scout(row).position;
@@ -144,8 +215,13 @@ function renderRanking() {
   const positional = profile === "goalkeeper" || $("position").value;
   const empty = positional ? "Nenhum jogador nesta posição para os filtros atuais. As posições vêm das fichas importadas ou da classificação manual." :
     "Nenhum jogador para estes filtros.";
-  $("ranking-table").innerHTML = header + "<tbody>" + (content || '<tr><td class="empty" colspan="' + (columns.length + 1) + '">' +
-    h(empty) + '</td></tr>') + "</tbody>";
+  const body = content || '<tr><td class="empty" colspan="' + (columns.length + 1) + '">' + h(empty) + '</td></tr>';
+  const table = $("ranking-table");
+  if (keepHeader && table.tBodies.length) table.tBodies[0].innerHTML = body;
+  else table.innerHTML = header + "<tbody>" + body + "</tbody>";
+  const activeFilters = !!rankingColumnPredicates(columns).length;
+  $("toggle-ranking-filters").setAttribute("aria-expanded",String(showRankingFilters));
+  $("toggle-ranking-filters").textContent = "Filtros por coluna" + (activeFilters ? " · ativos" : "");
   $("result-count").textContent = number.format(total) + (total === 1 ? " resultado" : " resultados");
   $("export-ranking").disabled = !total;
   renderPicked();
@@ -444,9 +520,25 @@ for (const id of ["search","minutes","budget"]) $(id).addEventListener("input", 
 for (const id of ["team","position"]) $(id).addEventListener("change", render);
 for (const id of personalInputs) $(id).addEventListener("input",render);
 
+$("toggle-ranking-filters").addEventListener("click", () => {
+  showRankingFilters = !showRankingFilters;
+  renderRanking();
+});
+
+$("ranking-table").addEventListener("input", event => {
+  const input = event.target;
+  const {rankingFilter, bound} = input.dataset;
+  if (!rankingFilter || input.validity.badInput) return;
+  const id = rankingFilterId(rankingFilter,bound);
+  if (input.value) rankingFilters.set(id,input.value);
+  else rankingFilters.delete(id);
+  renderRanking({keepHeader:true});
+});
+
 $("clear-filters").addEventListener("click", () => {
   for (const id of ["search","team","position","budget",...personalInputs]) $(id).value = "";
   $("minutes").value = 900;
+  rankingFilters.clear();
   render();
 });
 function applyPicked(records, checked) {

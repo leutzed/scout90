@@ -92,20 +92,29 @@ function similarityPlayerButton(record) {
     h(record.key) + '">' + h(record.row.player.name) + '</button>';
 }
 
+function similaritySearchTokens(value) {
+  return normalized(value).match(/[a-z0-9]+/g) ?? [];
+}
+
+function similarityMatches(record,tokens) {
+  const label = normalized(similarityLabel(record) + " " + record.row.player.id);
+  return tokens.every(token=>label.includes(token));
+}
+
 function renderSimilarityChoices() {
   if (globalLoading) return;
-  const query = normalized($("similar-search").value.trim());
-  const matches = query ? similarityRecords.filter(record=>normalized(similarityLabel(record)).includes(query) ||
-    String(record.row.player.id).includes(query)).sort((a,b)=>globalSort.compare(similarityLabel(a),similarityLabel(b))) : [];
+  const tokens = similaritySearchTokens($("similar-search").value);
+  const matches = tokens.length ? similarityRecords.filter(record=>similarityMatches(record,tokens))
+    .sort((a,b)=>globalSort.compare(similarityLabel(a),similarityLabel(b))) : [];
   const options = matches.slice(0,100);
   const reference = globalByKey.get(similarityReference);
   if (reference && similarityRecords.includes(reference) && !options.includes(reference)) options.unshift(reference);
-  globalOptionList("similar-player",[["",query ? "Escolha um jogador" : "Busque um jogador acima"],
+  globalOptionList("similar-player",[["",tokens.length ? "Escolha um recorte" : "Busque um jogador acima"],
     ...options.map(record=>[record.key,similarityLabel(record)])]);
   $("similar-player").value = options.includes(reference) ? similarityReference : "";
   $("similar-player").disabled = !options.length;
   $("similar-search-status").textContent = "A busca inclui todas as ligas e temporadas do catálogo." +
-    (query && !matches.length ? " Nenhum jogador encontrado." : matches.length > 100 ? " Refine a busca para ver mais resultados." : "");
+    (tokens.length && !matches.length ? " Nenhum jogador encontrado." : matches.length > 100 ? " Refine a busca para ver mais resultados." : "");
 }
 
 function renderSimilarity() {
