@@ -116,6 +116,8 @@ dialog{border-color:#465875}
  #ranking-table .identity-line .actions{grid-column:2}
  #ranking-table .icon-btn{min-width:27px;min-height:25px}
 }
+.similar-market{padding:9px 10px 10px;margin:12px 0 7px;border:1px solid var(--line);border-radius:8px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:630px}
+.similar-market legend{color:var(--accent);font-size:11px;font-weight:750;padding:0 5px}
 @media(min-width:761px){
  .base-controls{flex-wrap:nowrap;min-width:0}
  .top-kicker,.top .source{align-self:flex-end;padding-bottom:8px}

@@ -117,6 +117,54 @@ function renderSimilarityChoices() {
     (tokens.length && !matches.length ? " Nenhum jogador encontrado." : matches.length > 100 ? " Refine a busca para ver mais resultados." : "");
 }
 
+function similarityLeagueRegions() {
+  return {...leagueContinents,europe:{...leagueContinents.europe,countries:[...leagueContinents.europe.countries,"gb"]},
+    "north-america":{label:"América do Norte e Central",countries:"ca cr cu do gt hn ht jm mx ni pa sv tt us".split(" ")},
+    asia:{label:"Ásia",countries:"ae bh cn hk id in iq ir jo jp kr kw kz lb my om ph qa sa sg th uz vn".split(" ")},
+    africa:{label:"África",countries:"ao cm dz eg gh ke ma ng sn tn tz za".split(" ")},
+    oceania:{label:"Oceania",countries:"au fj nz pg sb vu".split(" ")}};
+}
+
+function similarityCompetitionRegion(entry,countriesByCompetition,regions) {
+  const country = profileCountry(entry.country) || countriesByCompetition.get(baseLabelKey(entry.competition));
+  if (!country) return "unknown";
+  return Object.keys(regions).find(key=>regions[key].countries.includes(country)) || "other";
+}
+
+function similarityMarketMatch(candidate,nationality,region) {
+  return (!nationality || candidate.nationality === nationality) && (!region || candidate.region === region);
+}
+
+function similarityMarket(records) {
+  const regions = similarityLeagueRegions();
+  const entries = new Map();
+  const countriesByCompetition = new Map();
+  for (const entry of globalInputs) {
+    const country = profileCountry(entry.country);
+    if (country) countriesByCompetition.set(baseLabelKey(entry.competition),country);
+  }
+  const markets = new Map();
+  const nationalities = new Set(), competitionRegions = new Set();
+  for (const record of records) {
+    const entry = record.entry;
+    if (!entries.has(entry)) entries.set(entry,similarityCompetitionRegion(entry,countriesByCompetition,regions));
+    const nationality = profileCountry(globalBiography(record).nationality) || "unknown";
+    const region = entries.get(entry);
+    nationalities.add(nationality);
+    competitionRegions.add(region);
+    markets.set(record,{nationality,region});
+  }
+  const nationalOptions = [...nationalities].filter(code=>code !== "unknown").map(code=>[code,countryName(code)])
+    .sort((a,b)=>globalSort.compare(a[1],b[1]));
+  if (nationalities.has("unknown")) nationalOptions.push(["unknown","Sem informação"]);
+  const regionOptions = Object.entries(regions).filter(([key])=>competitionRegions.has(key)).map(([key,{label}])=>[key,label]);
+  if (competitionRegions.has("other")) regionOptions.push(["other","Outras regiões"]);
+  if (competitionRegions.has("unknown")) regionOptions.push(["unknown","Sem região identificada"]);
+  const nationality = globalOptionList("similar-nationality",[["","Todas"],...nationalOptions]);
+  const region = globalOptionList("similar-region",[["","Todas"],...regionOptions]);
+  return {markets,nationality,region};
+}
+
 function renderSimilarity() {
   refreshGlobalIndexes();
   $("similar-reference").hidden = true;
@@ -125,6 +173,7 @@ function renderSimilarity() {
   $("similar-breakdown").hidden = true;
   $("similar-retry").hidden = globalLoading || !globalFailed.length;
   const samePosition = $("similar-position");
+  for (const id of ["similar-nationality","similar-region"]) $(id).disabled = globalLoading;
   if (globalLoading) {
     $("similar-player").disabled = true;
     samePosition.disabled = true;
@@ -136,6 +185,7 @@ function renderSimilarity() {
   const record = globalByKey.get(similarityReference);
   const reference = record && similarityRecords.includes(record) ? record : null;
   renderSimilarityChoices();
+  const {markets,nationality,region} = similarityMarket(similarityRecords);
   $("similar-reference").hidden = !reference;
   const group = reference && similarityRecordPosition(reference);
   samePosition.disabled = !group;
@@ -153,6 +203,7 @@ function renderSimilarity() {
   const lens = $("similar-profile").value;
   const pool = similarityRecords.filter(candidate=>{
     if (candidate.row.player.id === reference.row.player.id || candidate.row.minutesPlayed < minimum) return false;
+    if (!similarityMarketMatch(markets.get(candidate),nationality,region)) return false;
     const position = similarityRecordPosition(candidate);
     return (!(group && samePosition.checked) || position === group) && (position === "G") === (lens === "goalkeeper");
   });
@@ -233,7 +284,7 @@ $("similar-player").addEventListener("change",event=>{
   renderSimilarity();
 });
 $("similar-search").addEventListener("input",renderSimilarityChoices);
-for (const id of ["similar-profile","similar-minutes","similar-position"]) $(id).addEventListener("input",renderSimilarity);
+for (const id of ["similar-profile","similar-minutes","similar-position","similar-nationality","similar-region"]) $(id).addEventListener("input",renderSimilarity);
 $("similar-candidate").addEventListener("change",renderSimilarityBreakdown);
 $("similar-retry").addEventListener("click",()=>retryGlobalIndexes());
 

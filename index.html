@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scout 90 | Análise de jogadores</title>
 <link rel="stylesheet" href="./scout90.css?v=filtros-coluna-1">
-<link rel="stylesheet" href="./scout90-studio.css?v=1">
+<link rel="stylesheet" href="./scout90-studio.css?v=2">
 </head>
 <body>
 <div class="layout">
@@ -187,11 +187,15 @@
 <label>Minutos mínimos dos candidatos<input id="similar-minutes" type="number" min="0" step="1" value="900"></label>
 </div>
 <p class="hint" id="similar-search-status" role="status">A busca inclui todas as ligas e temporadas do catálogo.</p>
+<fieldset class="similar-market similar-filters"><legend>Mercado dos candidatos</legend>
+<label>Nacionalidade do jogador<select id="similar-nationality"><option value="">Todas</option></select></label>
+<label>Região da competição<select id="similar-region"><option value="">Todas</option></select></label>
+</fieldset>
 <label class="similar-position"><input type="checkbox" id="similar-position" disabled><span id="similar-position-label">Mesmo grupo de posição</span></label>
 <div id="similar-reference" hidden></div>
 </div>
 <div class="panel section-card">
-<h3>Mais próximos em todas as ligas</h3>
+<h3>Jogadores mais próximos</h3>
 <p id="similar-message" class="hint" role="status"></p>
 <button type="button" class="btn" id="similar-retry" hidden>Tentar carregar as bases novamente</button>
 <ol id="similar-chart" aria-label="Gráfico de similaridade dos jogadores"></ol>
@@ -297,7 +301,7 @@
 <script defer src="./scout90-charts.js"></script>
 <script defer src="./scout90-report.js?v=2"></script>
 <script defer src="./scout90-ui.js?v=filtros-coluna-1"></script>
-<script defer src="./scout90-similarity.js?v=filtros-coluna-1"></script>
+<script defer src="./scout90-similarity.js?v=mercado-1"></script>
 <script defer src="./scout90-explore.js?v=filtros-coluna-1"></script>
 <script defer src="./scout90-search-data.js?v=2"></script>
 <script defer src="./scout90-library.js?v=2"></script>
