@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scout 90 | Análise de jogadores</title>
 <link rel="stylesheet" href="./scout90.css?v=filtros-coluna-1">
-<link rel="stylesheet" href="./scout90-studio.css?v=2">
+<link rel="stylesheet" href="./scout90-studio.css?v=recortes-1">
 </head>
 <body>
 <div class="layout">
@@ -42,6 +42,7 @@
 </header>
 <section class="workspace" id="ranking">
 <div class="section-head ranking-heading"><div><p class="eyebrow">01 / JOGADORES</p><h2>Ranking de desempenho</h2></div><span class="section-meta">Escolha as métricas por função</span></div>
+<div class="ranking-cut-bar"><button type="button" class="btn" id="show-ranking-cuts" aria-haspopup="dialog">Recortes salvos</button><span id="ranking-cut-result" class="hint" role="status"></span></div>
 <div class="lens-rail"><div id="profiles" class="tabs" role="group" aria-label="Conjuntos de métricas"></div></div>
 <div class="panel filters ranking-filters">
 <label>Buscar jogador<input id="search" type="search" placeholder="Nome ou ID" autocomplete="off"></label>
@@ -294,19 +295,34 @@
 <div class="table-scroll"><table id="global-compare-table" aria-label="Métricas dos jogadores comparados"></table></div>
 </div>
 </dialog>
+<dialog id="ranking-cuts-dialog" aria-labelledby="ranking-cuts-title">
+<div class="section-head"><h2 id="ranking-cuts-title">Recortes salvos</h2><button type="button" class="btn" data-close="ranking-cuts-dialog">Fechar</button></div>
+<p class="hint">Só neste navegador. Salva a base, os filtros, as colunas, a ordem e os jogadores marcados.</p>
+<form id="save-ranking-cut-form" class="ranking-cut-form">
+<label>Nome do recorte<input id="ranking-cut-name" type="text" maxlength="80" required placeholder="Ex.: Camisas 9 – Série B"></label>
+<button type="submit" class="btn primary">Salvar recorte</button></form>
+<hr><label>Recortes guardados<select id="saved-ranking-cuts"></select></label>
+<p class="hint" id="ranking-cut-meta"></p><div class="actions">
+<button type="button" class="btn primary" id="open-ranking-cut" disabled>Reabrir recorte</button>
+<button type="button" class="btn" id="rerun-ranking-cut" disabled>Aplicar só filtros</button>
+<button type="button" class="btn" id="delete-ranking-cut" disabled>Excluir</button></div>
+<p class="hint">Reabrir traz de volta também os marcados. Aplicar só filtros roda a busca sem carregar os marcados.</p>
+<div class="actions"><button type="button" class="btn" id="new-ranking-cut">Nova análise</button></div>
+<p class="hint" id="ranking-cut-message" role="status"></p></dialog>
 <script defer src="./scout90-flags.js"></script>
 <script defer src="./scout90-state.js"></script>
 <script defer src="./scout90-profiles.js"></script>
 <script defer src="./scout90-metrics.js?v=filtros-coluna-1"></script>
 <script defer src="./scout90-charts.js"></script>
 <script defer src="./scout90-report.js?v=2"></script>
-<script defer src="./scout90-ui.js?v=filtros-coluna-1"></script>
+<script defer src="./scout90-ui.js?v=recortes-1"></script>
 <script defer src="./scout90-similarity.js?v=mercado-1"></script>
-<script defer src="./scout90-explore.js?v=filtros-coluna-1"></script>
+<script defer src="./scout90-explore.js?v=recortes-1"></script>
 <script defer src="./scout90-search-data.js?v=2"></script>
 <script defer src="./scout90-library.js?v=2"></script>
 <script defer src="./scout90-github.js"></script>
 <script defer src="./scout90-global-search.js?v=exterior-1"></script>
+<script defer src="./scout90-cuts.js?v=1"></script>
 <script defer src="./scout90-start.js"></script>
 </body>
 </html>

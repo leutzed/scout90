@@ -146,3 +146,11 @@ dialog{border-color:#465875}
  .color-toolbar .scale i{width:24px}
  .color-toolbar .heat-control{font-size:10px;gap:4px}
 }
+.ranking-cut-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ranking-cut-bar .hint{margin:0}
+.ranking-cut-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin:14px 0}
+#ranking-cuts-dialog hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+#ranking-cuts-dialog .actions{flex-wrap:wrap;gap:6px}
+#ranking-table .ranking-bound{display:flex;align-items:center;gap:3px}
+#ranking-table .ranking-bound select{width:44px}
+@media(max-width:420px){.ranking-cut-form{grid-template-columns:1fr}}

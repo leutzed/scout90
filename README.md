@@ -53,3 +53,9 @@ Marque os jogadores no ranking e clique em **Exportar relatório**, ou use o bot
 O arquivo HTML abre no navegador sem internet. Para gerar PDF, abra o arquivo e clique em **Imprimir / salvar em PDF**. O relatório é gerado no seu navegador e não faz upload da seleção.
 
 O relatório HTML respeita a ordem e as métricas da tabela que o gerou, incluindo colunas personalizadas e o modo **Por 90**, **Totais** ou **Só %**. Na comparação entre ligas, segue as métricas do comparador global. Colunas financeiras continuam fora do relatório compartilhável.
+
+## Recortes salvos
+
+Na aba Jogadores, abra **Recortes salvos** e dê um nome ao recorte. Ele guarda competição, temporada, função, unidade, filtros, colunas, ordem e os registros marcados por jogador e clube. Em Filtros por coluna, use ≥/≤ para incluir a fronteira ou >/< para excluir.
+
+**Reabrir recorte** recompõe os filtros e as marcações disponíveis com a base atual. **Aplicar só filtros** roda a busca novamente sem os marcados; não altera o recorte salvo. **Nova análise** limpa a triagem da tela, mantendo a mesma base e preservando tanto os recortes salvos quanto os jogadores ocultos. Os recortes ficam no navegador, sem sincronização e sem exportar anotações ou salários cadastrados.

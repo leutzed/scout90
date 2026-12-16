@@ -59,6 +59,17 @@ function rankingFilterInput(key,bound,type,label,placeholder) {
     '" value="' + h(rankingFilterValue(key,bound)) + '"' + (type === "number" ? ' step="any" inputmode="decimal"' : '') + '>';
 }
 
+function rankingBound(key,bound,type,label) {
+  const minimum = bound === "min";
+  const input = rankingFilterInput(key,bound,type,(minimum ? "Mínimo: " : "Máximo: ") + label,minimum ? "Mín." : "Máx.");
+  if (type === "date") return input;
+  const strict = rankingFilterValue(key,bound + "-op") === "strict";
+  return '<div class="ranking-bound"><select data-ranking-filter="' + key + '" data-bound="' + bound +
+    '-op" aria-label="Operador ' + (minimum ? "mínimo: " : "máximo: ") + h(label) + '">' +
+    '<option value="">' + (minimum ? "≥" : "≤") + '</option><option value="strict"' + (strict ? " selected" : "") + '>' +
+    (minimum ? "&gt;" : "&lt;") + '</option></select>' + input + '</div>';
+}
+
 function rankingRange(key) {
   if (!showRankingFilters) return "";
   const type = fields[key][1];
@@ -74,8 +85,7 @@ function rankingRange(key) {
     currencies.map(code=>'<option value="' + h(code) + '"' + (code === selected ? ' selected' : '') + '>' +
       h(code) + '</option>').join("") + '</select>' : "";
   return '<div class="ranking-range">' + currencyPicker +
-    rankingFilterInput(key,"min",inputType,"Mínimo: " + label,"Mín.") +
-    rankingFilterInput(key,"max",inputType,"Máximo: " + label,"Máx.") + '</div>';
+    rankingBound(key,"min",inputType,label) + rankingBound(key,"max",inputType,label) + '</div>';
 }
 
 function rankingColumnPredicates(columns) {
@@ -98,11 +108,14 @@ function rankingColumnPredicates(columns) {
     const min = parse("min"), max = parse("max");
     if (min === null && max === null) continue;
     const currency = rankingFilterValue(key,"currency") || "BRL";
+    const strictMin = type !== "date" && rankingFilterValue(key,"min-op") === "strict";
+    const strictMax = type !== "date" && rankingFilterValue(key,"max-op") === "strict";
     predicates.push(row=>{
       const metric = measurement(row,key);
       const value = type === "valuation" ? (metric?.currency === currency ? metric.value : null) : metric;
       if (type === "date" ? !value : !Number.isFinite(value)) return false;
-      return (min === null || value >= min) && (max === null || value <= max);
+      return (min === null || (strictMin ? value > min : value >= min)) &&
+        (max === null || (strictMax ? value < max : value <= max));
     });
   }
   return predicates;
@@ -205,7 +218,7 @@ function renderRanking({keepHeader = false} = {}) {
     const label = "Ocultar " + row.player.name;
     return '<tr><td class="identity"><div class="identity-line"><input type="checkbox" class="pick-player" data-pick-player="' +
       row.player.id + '" data-pick-row="' + playerKey(row) + '" aria-label="Selecionar ' + h(row.player.name + " · " + row.team.name) + '"' +
-      (pickedPlayers.has(row.player.id) ? " checked" : "") + '><div style="flex:1"><div class="identity-name"><span class="rank">' +
+      (pickedPlayers.has(playerKey(row)) ? " checked" : "") + '><div style="flex:1"><div class="identity-name"><span class="rank">' +
       (index + 1) + '</span>' + playerButton(row) + '</div><span class="sub">' + h(row.team.name) +
       (position ? " · " + h(position) : "") + '</span></div><div class="actions">' + toggleButton(row,"compare") +
       toggleButton(row,"watch") + '<button type="button" class="icon-btn" data-hide-player="' + row.player.id +
@@ -228,7 +241,7 @@ function renderRanking({keepHeader = false} = {}) {
 }
 
 function renderPicked() {
-  const visible = new Set(lastResults.map(row => row.player.id));
+  const visible = new Set(lastResults.map(playerKey));
   const visiblePicked = [...visible].filter(id => pickedPlayers.has(id)).length;
   const total = pickedPlayers.size;
   const outside = total - visiblePicked;
@@ -248,7 +261,9 @@ function renderPicked() {
 function hidePlayers(ids) {
   for (const id of ids) {
     hiddenPlayers.add(id);
-    pickedPlayers.delete(id);
+  }
+  for (const key of pickedPlayers) {
+    if (hiddenPlayers.has(rows.get(key)?.player.id)) pickedPlayers.delete(key);
   }
   selection = selection.filter(key => !hiddenPlayers.has(rows.get(key)?.player.id));
   if (persist(hiddenKey,[...hiddenPlayers])) {
@@ -543,11 +558,11 @@ $("clear-filters").addEventListener("click", () => {
 });
 function applyPicked(records, checked) {
   for (const row of records) {
-    if (checked) pickedPlayers.add(row.player.id);
-    else pickedPlayers.delete(row.player.id);
+    if (checked) pickedPlayers.add(playerKey(row));
+    else pickedPlayers.delete(playerKey(row));
   }
   for (const input of $("ranking-table").querySelectorAll("[data-pick-player]")) {
-    input.checked = pickedPlayers.has(Number(input.dataset.pickPlayer));
+    input.checked = pickedPlayers.has(input.dataset.pickRow);
   }
   renderPicked();
 }
@@ -576,7 +591,8 @@ $("ranking-table").addEventListener("click", event => {
 });
 
 $("hide-picked").addEventListener("click",() => {
-  if (pickedPlayers.size) hidePlayers([...pickedPlayers]);
+  const ids = [...pickedPlayers].map(key=>rows.get(key)?.player.id).filter(id=>id != null);
+  if (ids.length) hidePlayers([...new Set(ids)]);
 });
 $("clear-picked").addEventListener("click",() => {
   pickedPlayers.clear();
@@ -609,7 +625,8 @@ function exportLocalScoutReport(players,origin,columns,withTotals=false) {
 }
 
 $("export-picked-report").addEventListener("click",()=>{
-  exportLocalScoutReport(base.results.filter(row=>pickedPlayers.has(row.player.id) && !hiddenPlayers.has(row.player.id)),"Ranking",rankingColumns());
+  exportLocalScoutReport([...new Set([...lastResults.map(playerKey),...pickedPlayers])].filter(key=>pickedPlayers.has(key))
+    .map(key=>rows.get(key)).filter(row=>row && !hiddenPlayers.has(row.player.id)),"Ranking",rankingColumns());
 });
 $("export-compare-report").addEventListener("click",()=>{
   exportLocalScoutReport(selection.map(key=>rows.get(key)).filter(Boolean),"Comparador",compareColumns(),true);

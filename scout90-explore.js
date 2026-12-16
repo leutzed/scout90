@@ -125,9 +125,9 @@ function renderExplore(resetAxes = false) {
   }) : [];
   const picked = new Set(pickedPlayers);
   const candidates = [];
-  // Use the ranking order to pick one club record for each checkbox selection.
+  // Preserve the selected competition/club records in ranking order.
   for (const row of [...lastResults,...available]) {
-    if (rows.get(playerKey(row)) === row && picked.delete(row.player.id)) candidates.push(row);
+    if (rows.get(playerKey(row)) === row && picked.delete(playerKey(row))) candidates.push(row);
   }
   const highlights = [...new Set([...selection,exploreHighlighted])].filter(Boolean);
   exploreModel = {points,distribution,highlights,xKey,yKey,distKey,date,marketCurrency};
