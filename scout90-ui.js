@@ -137,10 +137,7 @@ function rankingScopeSteps() {
     passes(row) ? "pass" : missing(row) ? "missing" : "fail"});
   const keeper = profile === "goalkeeper";
   const position = keeper ? "" : $("position").value;
-  const missingPosition = row=>{
-    const bio = athlete(row);
-    return !scout(row).position && !bio.position && !bio.positionsDetailed?.length && !(row.saves > 0);
-  };
+  const missingPosition = row=>!rankingPositionKnown(row);
   add(keeper ? "Apenas goleiros" : "Apenas jogadores de linha",row=>positionMatches(row,"Goleiro") === keeper,
     keeper ? missingPosition : undefined);
   const minutes = Math.max(0, Number($("minutes").value) || 0);
@@ -275,6 +272,12 @@ function renderRanking({keepHeader = false} = {}) {
   renderPicked();
   if ($("ranking-cut-map-panel").open) renderCutMap();
   if ($("ranking-cut-funnel-panel").open) renderCutFunnel();
+  drawRankingCoverage(columns);
+}
+
+function drawRankingCoverage(columns = rankingColumns()) {
+  const cohort = base.results.filter(row=>!hiddenPlayers.has(row.player.id));
+  renderRankingCoverage(cutFunnelModel(cohort,rankingFilterSteps(columns)));
 }
 
 function renderPicked() {
@@ -576,6 +579,16 @@ for (const id of personalInputs) $(id).addEventListener("input",render);
 for (const [panel,draw] of [["ranking-cut-map-panel",()=>renderCutMap()],["ranking-cut-funnel-panel",()=>renderCutFunnel()]]) {
   $(panel).addEventListener("toggle",event=>{ if (event.currentTarget.open) draw(); });
 }
+
+$("ranking-coverage-panel").addEventListener("toggle",event=>{
+  if (event.currentTarget.open) drawRankingCoverage();
+});
+$("open-ranking-coverage").addEventListener("click",()=>{
+  const panel=$("ranking-coverage-panel");
+  panel.open=true;
+  panel.querySelector("summary").focus({preventScroll:true});
+  panel.scrollIntoView({block:"start"});
+});
 
 $("toggle-ranking-filters").addEventListener("click", () => {
   showRankingFilters = !showRankingFilters;

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scout 90 | Análise de jogadores</title>
 <link rel="stylesheet" href="./scout90.css?v=filtros-coluna-1">
-<link rel="stylesheet" href="./scout90-studio.css?v=radar-1">
+<link rel="stylesheet" href="./scout90-studio.css?v=cobertura-1">
 </head>
 <body>
 <div class="layout">
@@ -62,12 +62,14 @@
 </div>
 <p class="hint" id="profile-filter-note" hidden>Nesta base, os dados de perfil aparecem após importar as fichas dos jogadores.</p></details>
 <p class="hint" id="profile-note"></p>
-<div class="cut-chart-panels" role="group" aria-label="Gráficos da triagem">
+<div class="cut-chart-panels" role="group" aria-label="Diagnóstico e gráficos da triagem">
+<details id="ranking-coverage-panel"><summary>Cobertura da base <span>O que tem dado e o que falta</span></summary><section id="ranking-coverage" class="cut-chart" aria-label="Diagnóstico de cobertura da base"></section></details>
 <details id="ranking-cut-map-panel"><summary>Mapa do recorte <span>Dispersão e zona-alvo</span></summary><section id="ranking-cut-map" class="cut-chart" aria-label="Mapa do recorte"></section></details>
 <details id="ranking-cut-funnel-panel"><summary>Passagem pelos filtros <span>Quantos passaram em cada etapa</span></summary><section id="ranking-cut-funnel" class="cut-chart" aria-label="Passagem pelos filtros"></section></details>
 </div>
 <div class="panel table-card">
 <div class="toolbar results-toolbar"><div class="results-title"><span class="eyebrow">RESULTADOS</span><strong id="result-count" aria-live="polite"></strong></div><div class="actions"><button type="button" class="btn" id="toggle-ranking-filters" aria-controls="ranking-table" aria-expanded="false">Filtros por coluna</button><button type="button" class="btn" id="clear-filters">Limpar filtros</button><button type="button" class="btn" id="open-hidden">Ocultos (0)</button><button type="button" class="btn" id="open-columns">Colunas</button><button type="button" class="btn" id="open-charts" hidden>Gráficos</button><button type="button" class="btn primary" id="export-ranking">Exportar CSV</button></div></div>
+<div class="coverage-notice" id="ranking-coverage-notice" hidden><p id="ranking-coverage-alert" role="status"></p><button type="button" class="btn" id="open-ranking-coverage" aria-controls="ranking-coverage-panel">Ver cobertura da base</button></div>
 <div class="toolbar" id="batch-toolbar">
 <div class="bulk-controls"><span id="batch-count" class="bulk-count" aria-live="polite">0 selecionados</span><button type="button" class="btn" id="hide-picked" disabled>Ocultar selecionados</button><button type="button" class="btn" id="clear-picked" hidden>Desmarcar</button></div>
 <button type="button" class="btn" id="explore-picked" hidden>Ver mapa de calor</button>
@@ -326,7 +328,7 @@
 <script defer src="./scout90-metrics.js?v=filtros-coluna-1"></script>
 <script defer src="./scout90-charts.js"></script>
 <script defer src="./scout90-report.js?v=2"></script>
-<script defer src="./scout90-ui.js?v=graficos-1"></script>
+<script defer src="./scout90-ui.js?v=cobertura-1"></script>
 <script defer src="./scout90-similar-radar.js?v=1"></script>
 <script defer src="./scout90-similarity.js?v=radar-1"></script>
 <script defer src="./scout90-explore.js?v=recortes-1"></script>
@@ -337,6 +339,7 @@
 <script defer src="./scout90-cuts.js?v=1"></script>
 <script defer src="./scout90-cut-map.js?v=1"></script>
 <script defer src="./scout90-cut-funnel.js?v=1"></script>
+<script defer src="./scout90-coverage.js?v=1"></script>
 <script defer src="./scout90-history-chart.js?v=1"></script>
 <script defer src="./scout90-start.js"></script>
 </body>
