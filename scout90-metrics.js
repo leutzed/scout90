@@ -234,14 +234,14 @@ const aerialWinRate = row => {
   return wins > 0 && pct > 0 && Math.round(100 * wins / pct) >= 10 ? pct : null;
 };
 
-function raw(row, key) {
+function raw(row, key, bio) {
   if (Object.hasOwn(moneyballMetrics,key)) return moneyballMetrics[key][1](row);
   switch (key) {
     case "min": return row.minutesPlayed;
-    case "nationality": return athlete(row).nationality ? countryName(athlete(row).nationality) : null;
-    case "birthDate": return athlete(row).birthDate ?? null;
-    case "preferredFoot": return footNames[athlete(row).preferredFoot] ?? null;
-    case "heightCm": return athlete(row).heightCm ?? null;
+    case "nationality": return (bio ?? athlete(row)).nationality ? countryName((bio ?? athlete(row)).nationality) : null;
+    case "birthDate": return (bio ?? athlete(row)).birthDate ?? null;
+    case "preferredFoot": return footNames[(bio ?? athlete(row)).preferredFoot] ?? null;
+    case "heightCm": return (bio ?? athlete(row)).heightCm ?? null;
     case "nonPen": return row.goals != null && row.penaltyGoals != null ? row.goals - row.penaltyGoals : null;
     case "aerialPct": return aerialWinRate(row);
     case "passPct": return successPct(row.accuratePasses,row.totalPasses) ?? (row.totalPasses > 0 && row.accuratePasses == null ? row.accuratePassesPercentage : null);
@@ -271,8 +271,8 @@ function raw(row, key) {
   }
 }
 
-function measurement(row, key, mode = unit) {
-  const value = raw(row, key) ?? null;
+function measurement(row, key, mode = unit, bio) {
+  const value = raw(row, key, bio) ?? null;
   if (value === null || fields[key][1] !== "rate" || mode !== "rate") return value;
   return row.minutesPlayed > 0 ? value * 90 / row.minutesPlayed : null;
 }
@@ -292,8 +292,8 @@ function metricLabel(key, mode = unit) {
   return fields[key][0] + (fields[key][1] === "percent" ? " (%)" : fields[key][1] === "rate" && mode === "rate" ? "/90" : "");
 }
 
-function cell(row, key, mode = unit) {
-  const value = measurement(row, key, mode);
+function cell(row, key, mode = unit, bio) {
+  const value = measurement(row, key, mode, bio);
   if (key === "xg" && value === null && row.totalShots === 0) return "Sem finalizações";
   return formatted(value, key, mode);
 }

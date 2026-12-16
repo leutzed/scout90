@@ -35,7 +35,7 @@ const scoutReport = (() => {
     const selection = explicitView ? columns : [...core,...(profiles[profileKey]?.cols || []).filter(key=>extra.has(key))];
     const metricKeys = [...new Set(selection)].filter(key=>Object.hasOwn(fields,key) && !financeColumns.includes(key));
     const omittedFinance = selection.some(key=>financeColumns.includes(key));
-    const entries = records.map(({row,entry,bio})=>{
+    const entries = records.map(({row,entry,bio,pinned,usesSnapshot})=>{
       // Deliberately omit local scouting notes and financial fields.
       const p = bio ?? athlete(row);
       const league = String(entry?.competition || "Competição não informada");
@@ -45,13 +45,13 @@ const scoutReport = (() => {
       const descriptors = [role[String(p.position ?? "").toUpperCase()] || (goalkeeper ? "Goleiro" : ""),
         ...(p.positionsDetailed ?? []),foot[p.preferredFoot] && "Pé " + foot[p.preferredFoot].toLowerCase()];
       const values = new Map(metricKeys.map(key=>{
-        const value = measurement(row,key,mode);
+        const value = measurement(row,key,mode,bio);
         const total = withTotals && mode === "rate" && fields[key][1] === "rate" && raw(row,key) !== null ?
           cell(row,key,"count") + " total" : "";
-        return [key,{value,text:cell(row,key,mode),sample:sample(row,key),total}];
+        return [key,{value,text:cell(row,key,mode,bio),sample:sample(row,key),total}];
       }));
       return {name:String(row.player.name),club:String(row.team.name),league,season,goalkeeper,descriptors:descriptors.filter(Boolean),
-        minutes:row.minutesPlayed,values};
+        minutes:row.minutesPlayed,values,pinned,usesSnapshot};
     });
     const activeKeys = explicitView ? metricKeys : metricKeys.filter(key=>key === "min" || key === "aerialPct" || key === "tacklePct" ||
       entries.some(p=>Number.isFinite(p.values.get(key).value)));
@@ -82,6 +82,7 @@ const scoutReport = (() => {
       const quick = standout.length ? standout : fallback;
       const unavailable = activeKeys.filter(key=>!visible.includes(key)).length;
       return '<article><h3>'+h(p.name)+'</h3><p class="meta">'+h([p.club,p.league,p.season].join(" · "))+'</p>'+
+        (p.pinned ? '<p><strong>Referência fixada</strong>'+(p.usesSnapshot ? ' · dados do recorte salvo' : '')+'</p>' : '')+
         '<p>'+h(p.descriptors.join(" · ") || "Posição e pé não informados")+'</p>'+
         (quick.length ? '<p><strong>'+ (standout.length ? "Maiores valores nesta seleção" : "Valores para observar")+
           ':</strong> '+quick.map(key=>h(metricLabel(key,mode)+": "+p.values.get(key).text)).join(" · ")+'</p>' : "")+
@@ -93,7 +94,7 @@ const scoutReport = (() => {
     for (let i=0;i<entries.length;i+=4) {
       const group=entries.slice(i,i+4);
       tables.push('<div class="table"><table><thead><tr><th scope="col">Métrica</th>'+group.map(p=>
-        '<th scope="col">'+h(p.name)+'<small>'+h([p.club,p.league,p.season].join(" · "))+'</small></th>').join("")+
+        '<th scope="col">'+h(p.name)+'<small>'+h([p.pinned ? "Referência fixada" : "",p.club,p.league,p.season].filter(Boolean).join(" · "))+'</small></th>').join("")+
         '</tr></thead><tbody>'+activeKeys.map(key=>'<tr><th scope="row">'+h(metricLabel(key,mode))+'</th>'+group.map(p=>{
           const {text,sample,total}=p.values.get(key);
           return '<td>'+h(text)+(total ? '<small>'+h(total)+'</small>' : "")+(sample ? '<small>'+h(sample)+'</small>' : "")+'</td>';

@@ -239,12 +239,7 @@ function statCell(row,key,scales,pinnedIndex = -1,value = cell(row,key)) {
 
 function rankingSnapshotValue(row,key) {
   if (financeColumns.includes(key)) return "—";
-  const person = rankReference.athlete || {};
-  if (key === "nationality") return person.nationality ? countryName(person.nationality) : "—";
-  if (key === "preferredFoot") return footNames[person.preferredFoot] || "—";
-  if (key === "birthDate" || key === "heightCm") return formatted(person[key] ?? null,key);
-  if (personalColumns.includes(key)) return "—";
-  return cell(row,key);
+  return cell(row,key,unit,rankReference.athlete ?? {});
 }
 
 function rankingColumns() {
@@ -329,9 +324,11 @@ function renderPicked() {
     (outside ? " · " + number.format(outside) + " fora do filtro atual" : "");
   $("hide-picked").disabled = !total;
   $("explore-picked").hidden = !total;
-  $("export-picked-report").hidden = !total;
-  $("export-picked-report").disabled = !total;
-  $("visual-picked-report").hidden = !total;
+  const canReport = !!total || (rankReference?.row?.player && $("report-reference").checked);
+  $("report-reference-option").hidden = !rankReference?.row?.player;
+  $("export-picked-report").hidden = !canReport;
+  $("export-picked-report").disabled = !canReport;
+  $("visual-picked-report").hidden = !canReport;
   $("clear-picked").hidden = !total;
 }
 
@@ -721,17 +718,22 @@ function exportLocalScoutReport(players,origin,columns,withTotals=false) {
   }
 }
 
+function pickedRankingReportRecords() {
+  const players = [...new Set([...lastResults.map(playerKey),...pickedPlayers])].filter(key=>pickedPlayers.has(key))
+    .map(key=>rows.get(key)).filter(row=>row && !hiddenPlayers.has(row.player.id));
+  return reportRecordsWithRankingReference(players,base,$("report-reference").checked ? rankReference : null,rows);
+}
+$("report-reference").addEventListener("change",renderPicked);
 $("export-picked-report").addEventListener("click",()=>{
-  exportLocalScoutReport([...new Set([...lastResults.map(playerKey),...pickedPlayers])].filter(key=>pickedPlayers.has(key))
-    .map(key=>rows.get(key)).filter(row=>row && !hiddenPlayers.has(row.player.id)),"Ranking",rankingColumns());
+  if (scoutReport.download(pickedRankingReportRecords(),{origin:"Ranking",columns:rankingColumns(),mode:unit,viewLabel:profiles[profile].label})) {
+    notice("Relatório exportado. Abra o HTML para imprimir ou salvar em PDF.");
+  }
 });
 $("export-compare-report").addEventListener("click",()=>{
   exportLocalScoutReport(selection.map(key=>rows.get(key)).filter(Boolean),"Comparador",compareColumns(),true);
 });
 $("visual-picked-report").addEventListener("click",()=>{
-  const picked=[...new Set([...lastResults.map(playerKey),...pickedPlayers])].filter(key=>pickedPlayers.has(key))
-    .map(key=>rows.get(key)).filter(row=>row && !hiddenPlayers.has(row.player.id));
-  openRankingVisualReport(picked,"Jogadores",rankingColumns());
+  openRankingVisualReport([], "Jogadores",rankingColumns(),pickedRankingReportRecords());
 });
 $("visual-compare-report").addEventListener("click",()=>{
   openRankingVisualReport(selection.map(key=>rows.get(key)).filter(Boolean),"Comparador",compareColumns());

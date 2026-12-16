@@ -75,6 +75,7 @@
 <button type="button" class="btn" id="explore-picked" hidden>Ver mapa de calor</button>
 <button type="button" class="btn" id="export-picked-report" hidden disabled>Exportar relatório</button>
 <button type="button" class="btn" id="visual-picked-report" hidden>Resumo visual</button>
+<label class="heat-control" id="report-reference-option" hidden><input type="checkbox" id="report-reference" checked> Incluir jogador fixado no relatório</label>
 <span class="bulk-tip">Shift + clique para marcar um intervalo.</span>
 </div>
 <div class="toolbar color-toolbar"><span class="scale" title="A escala vai do percentil 5 ao 95 quando há variação. A cor segue a direção da métrica; colunas neutras não são coloridas."><span>Menos favorável</span><i aria-hidden="true"></i><span>Mais favorável<span class="scale-context"> · no grupo de comparação</span></span></span><label class="heat-control"><input id="heat-toggle" type="checkbox" checked> Colorir células</label></div>
@@ -333,11 +334,11 @@
 <script defer src="./scout90-flags.js"></script>
 <script defer src="./scout90-state.js"></script>
 <script defer src="./scout90-profiles.js?v=graficos-1"></script>
-<script defer src="./scout90-metrics.js?v=filtros-coluna-1"></script>
+<script defer src="./scout90-metrics.js?v=referencia-relatorio-1"></script>
 <script defer src="./scout90-charts.js"></script>
-<script defer src="./scout90-report.js?v=2"></script>
-<script defer src="./scout90-pins.js?v=1"></script>
-<script defer src="./scout90-ui.js?v=fixar-1"></script>
+<script defer src="./scout90-report.js?v=referencia-1"></script>
+<script defer src="./scout90-pins.js?v=2"></script>
+<script defer src="./scout90-ui.js?v=referencia-relatorio-1"></script>
 <script defer src="./scout90-similar-radar.js?v=1"></script>
 <script defer src="./scout90-similarity.js?v=resumo-visual-1"></script>
 <script defer src="./scout90-explore.js?v=recortes-1"></script>
@@ -350,7 +351,7 @@
 <script defer src="./scout90-cut-funnel.js?v=1"></script>
 <script defer src="./scout90-coverage.js?v=1"></script>
 <script defer src="./scout90-history-chart.js?v=1"></script>
-<script defer src="./scout90-visual-report.js?v=1"></script>
+<script defer src="./scout90-visual-report.js?v=2"></script>
 <script defer src="./scout90-start.js"></script>
 </body>
 </html>

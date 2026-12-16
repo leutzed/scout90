@@ -20,6 +20,16 @@ function rankingReferenceRecord(pin,baseId,byKey,results) {
   return {row,current:Boolean(current),index};
 }
 
+function reportRecordsWithRankingReference(players,entry,pin,byKey) {
+  const records = players.map(row=>({row,entry}));
+  const reference = rankingReferenceRecord(pin,entry.id,byKey,players);
+  if (!reference) return records;
+  if (reference.index >= 0) records.splice(reference.index,1);
+  return [{row:reference.row,entry:reference.current ? entry : {
+    id:pin.baseId,competition:pin.competition,season:pin.season
+  },bio:reference.current ? undefined : pin.athlete ?? {},pinned:true,usesSnapshot:!reference.current},...records];
+}
+
 function rankingPinIcon() {
   return '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 4 5 5-3 1-4 4v3l-6-6h3l4-4zM10 14l-6 6"/></svg>';
 }

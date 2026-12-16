@@ -1,7 +1,8 @@
 "use strict";
 
-const visualReportColors=["#066a59","#185fa0","#a23f0c","#763bbb","#a32759","#674f10"];
+const visualReportColors=["#066a59","#185fa0","#a23f0c","#763bbb","#a32759","#674f10","#365925"];
 const visualReportMax=6;
+const visualReportFits=players=>players.length>0 && players.length<=visualReportMax + Number(players.filter(p=>p.pinned).length===1);
 const visualNumericTypes=new Set(["count","rate","percent","decimal"]);
 
 function visualReportCrop(value,limit=115) {
@@ -75,7 +76,7 @@ function visualReportChart(axes,players) {
 
 function visualReportBuild(model,{preview=false}={}) {
   const {players,axes,keys,mode,origin,viewLabel,scope,filters,radarScope,videoFocus,caveats=[],now=new Date()}=model;
-  if (!players.length||players.length>visualReportMax) throw Error("O resumo visual aceita de 1 a 6 jogadores.");
+  if (!visualReportFits(players)) throw Error("O resumo visual aceita de 1 a 6 jogadores, além de uma referência fixada.");
   const shown=filters.slice(0,10);
   const control=preview?"":'<button type="button" onclick="window.print()">Imprimir / salvar como PDF</button>';
   const fmt=new Intl.NumberFormat("pt-BR");
@@ -90,7 +91,7 @@ function visualReportBuild(model,{preview=false}={}) {
   const table=keys.length ? '<table><thead><tr><th scope="col">Métrica</th>'+players.map((p,i)=>
     '<th scope="col" title="'+h(visualReportCrop(p.name,70))+'">'+(i+1)+'</th>').join("")+'</tr></thead><tbody>'+
     keys.map(key=>'<tr><th scope="row">'+h(visualReportCrop(metricLabel(key,mode),62))+'</th>'+players.map(p=>
-      '<td>'+h(visualReportCrop(cell(p.row,key,mode),26))+'</td>').join("")+'</tr>').join("")+'</tbody></table>':
+      '<td>'+h(visualReportCrop(cell(p.row,key,mode,p.bio),26))+'</td>').join("")+'</tr>').join("")+'</tbody></table>':
     '<p>Não há métricas numéricas disponíveis para este perfil.</p>';
   const missing=axes.some(axis=>axis.percentiles.some(value=>!Number.isFinite(value)));
   const notes=[...caveats,
@@ -112,7 +113,7 @@ function visualReportBuild(model,{preview=false}={}) {
     'aside{border-top:1px solid #cbd7e1;margin-top:8px;padding-top:4px}button{font:inherit;padding:5px 9px;border:1px solid #145e64;border-radius:5px;background:#fff;color:#145e64}'+
     '@media screen and (max-width:480px){main{margin:0;padding:10px}h1{font-size:24px}.graphic{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}table{font-size:11px}}'+
     '@page{size:A4 portrait;margin:10mm}@media print{body{font:9pt/1.22 system-ui,sans-serif;background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{max-width:none;margin:0;padding:0}button{display:none}h1{font-size:22pt}h2{font-size:11pt;margin-top:2.5mm}header,section,aside{break-inside:avoid}'+
-    'td,th{padding:1mm .7mm}.visual-overlay svg{max-height:57mm}.visual-small svg{height:24mm}.criteria{gap:1mm}.criteria li{padding:.45mm 1mm}.people{grid-template-columns:repeat(3,minmax(0,1fr))}}'+
+    'td,th{padding:1mm .7mm}.visual-overlay svg{max-height:57mm}.visual-small{grid-template-columns:repeat(4,minmax(0,1fr))}.visual-small svg{height:24mm}.criteria{gap:1mm}.criteria li{padding:.45mm 1mm}.people{grid-template-columns:repeat(3,minmax(0,1fr))}}'+
     '</style></head><body><main><header><p class="eyebrow">SCOUT90 · TRIAGEM DE JOGADORES</p><h1>Resumo visual</h1><p>'+
     h(visualReportCrop([origin,viewLabel,scope].filter(Boolean).join(" · "),150))+'</p><p class="muted">'+h(players.length+
     (players.length===1?" registro":" registros")+" · "+new Intl.DateTimeFormat("pt-BR",{dateStyle:"short"}).format(now))+'</p>'+control+'</header>'+
@@ -136,9 +137,9 @@ function openVisualReport(model) {
   if (!dialog.open) dialog.showModal();
 }
 
-function openRankingVisualReport(players,origin,columns) {
-  if (!players.length || players.length>visualReportMax) {
-    notice("O resumo visual aceita até 6 jogadores. Para listas maiores, use Exportar relatório.");
+function openRankingVisualReport(players,origin,columns,records=players.map(row=>({row,entry:base}))) {
+  if (!visualReportFits(records)) {
+    notice("O resumo visual aceita até 6 jogadores e uma referência fixada. Para listas maiores, use Exportar relatório.");
     return;
   }
   const scopeSteps=rankingScopeSteps();
@@ -147,9 +148,9 @@ function openRankingVisualReport(players,origin,columns) {
     .map(step=>step.label);
   const priority=resultSteps.filter(step=>!step.private && step.key).map(step=>step.key);
   const allKeys=visualReportKeys(priority,columns).filter(key=>priority.includes(key) ||
-    players.some(row=>measurement(row,key,unit)!=null));
+    records.some(({row,bio})=>measurement(row,key,unit,bio)!=null));
   const keys=allKeys.slice(0,6);
-  const axes=visualReportRankingAxes(players,benchmark,visualReportKeys(priority,columns),unit);
+  const axes=visualReportRankingAxes(records.map(r=>r.row),benchmark,visualReportKeys(priority,columns),unit);
   const competition=$("competition-select").selectedOptions[0]?.textContent;
   const season=$("dataset").selectedOptions[0]?.textContent;
   const modeLabel={rate:"Por 90",count:"Totais",percent:"Só %"}[unit];
@@ -157,8 +158,11 @@ function openRankingVisualReport(players,origin,columns) {
   if ([...scopeSteps,...resultSteps].some(step=>step.private)) notes.push("Filtros financeiros omitidos.");
   if (allKeys.length>keys.length) notes.push("Mais métricas no relatório completo.");
   const passes=new Set(lastResults.map(playerKey));
-  openVisualReport({players:players.map(row=>visualReportPlayer(row,{competition,season},
-    passes.has(playerKey(row))?"Atende ao recorte atual":"Fora do recorte atual")),
+  if (records.some(r=>r.pinned && r.usesSnapshot)) notes.push("A referência de outro recorte usa os valores salvos e não recebe percentis da base ativa.");
+  openVisualReport({players:records.map(({row,entry,bio,pinned,usesSnapshot})=>({
+    ...visualReportPlayer(row,entry,pinned ? (usesSnapshot ? "Referência fixada · recorte salvo" : "Referência fixada") :
+      passes.has(playerKey(row))?"Atende ao recorte atual":"Fora do recorte atual"),bio,pinned
+  })),
     axes,keys,mode:unit,origin,viewLabel:[profiles[profile].label,modeLabel].join(" · "),
     scope:[competition,season].filter(Boolean).join(" · "),filters,
     radarScope:"P0–P100 no grupo de referência do ranking ("+number.format(benchmark.length)+" registros antes dos filtros por coluna).",
