@@ -197,11 +197,16 @@ function toggleButton(row, action) {
     '" aria-label="' + h(label) + '" data-' + action + '="' + key + '">' + icon + '</button>';
 }
 
-function sortHead(key) {
+function sortHead(key,pinnedIndex) {
   const active = order.key === key;
   const direction = active ? (order.asc ? "ascending" : "descending") : "";
-  return '<th scope="col" class="num"' + (active ? ' aria-sort="' + direction + '"' : "") +
-    '><button type="button" data-sort="' + key + '" title="' + metricDirectionLabel(key) + '">' + h(metricLabel(key)) + (active ? (order.asc ? " ↑" : " ↓") : "") + '</button>' + rankingRange(key) + '</th>';
+  const pinned = pinnedIndex >= 0;
+  return '<th scope="col" class="num"' + (pinned ? ' data-pinned-index="' + pinnedIndex + '"' : '') +
+    (active ? ' aria-sort="' + direction + '"' : "") +
+    '><div class="ranking-heading"><button type="button" data-sort="' + key + '" title="' + metricDirectionLabel(key) + '">' +
+    h(metricLabel(key)) + (active ? (order.asc ? " ↑" : " ↓") : "") + '</button>' +
+    rankingPinControl("column",key,(pinned ? "Desfixar coluna: " : "Fixar coluna: ") + metricLabel(key),pinned) +
+    '</div>' + rankingRange(key) + '</th>';
 }
 
 function heatScales(columns, mode = unit) {
@@ -227,9 +232,19 @@ function statAttributes(row,key,scales,classes,mode = unit) {
   return ' class="' + (classes + " heat").trim() + '" style="--heat:' + hue + '"';
 }
 
-function statCell(row,key,scales) {
-  return "<td" + statAttributes(row,key,scales,order.key === key ? "num highlight" : "num") + ">" +
-    h(cell(row,key)) + "</td>";
+function statCell(row,key,scales,pinnedIndex = -1,value = cell(row,key)) {
+  return "<td" + (pinnedIndex >= 0 ? ' data-pinned-index="' + pinnedIndex + '"' : '') +
+    statAttributes(row,key,scales,order.key === key ? "num highlight" : "num") + ">" + h(value) + "</td>";
+}
+
+function rankingSnapshotValue(row,key) {
+  if (financeColumns.includes(key)) return "—";
+  const person = rankReference.athlete || {};
+  if (key === "nationality") return person.nationality ? countryName(person.nationality) : "—";
+  if (key === "preferredFoot") return footNames[person.preferredFoot] || "—";
+  if (key === "birthDate" || key === "heightCm") return formatted(person[key] ?? null,key);
+  if (personalColumns.includes(key)) return "—";
+  return cell(row,key);
 }
 
 function rankingColumns() {
@@ -242,28 +257,49 @@ function renderRanking({keepHeader = false} = {}) {
   lastResults = filtered(columns);
   const total = lastResults.length;
   const scales = heatScales(columns);
+  const shownColumns = orderRankingPins(columns,rankColumnPins);
+  const pinned = rankColumnPins.filter(key=>columns.includes(key));
+  const reference = rankingReferenceRecord(rankReference,activeBaseId,rows,lastResults);
   const header = '<thead><tr><th scope="col" class="identity"><div class="bulk-header"><input type="checkbox" class="pick-player" id="pick-all" aria-label="Selecionar todos os jogadores do filtro" title="Selecionar todos os jogadores do filtro">Jogador e ações</div>' +
     (showRankingFilters ? '<div class="ranking-range">' + rankingFilterInput("identity","text","search","Filtrar jogador ou clube","Jogador ou clube") + '</div>' : '') + '</th>' +
-    columns.map(sortHead).join("") + '</tr></thead>';
-  const content = lastResults.map((row,index) => {
+    shownColumns.map(key=>sortHead(key,pinned.indexOf(key))).join("") + '</tr></thead>';
+  const blankScales = new Map();
+  const renderRow = (row,index,isReference = false) => {
     const position = scout(row).position;
     const label = "Ocultar " + row.player.name;
-    return '<tr><td class="identity"><div class="identity-line"><input type="checkbox" class="pick-player" data-pick-player="' +
+    const inResults = index >= 0;
+    const name = !isReference || reference.current ? playerButton(row) : '<strong>' + h(row.player.name) + '</strong>';
+    const source = isReference ? [rankReference.competition,rankReference.season].filter(Boolean).join(" · ") : "";
+    const refStatus = !isReference ? "" : reference.current ? (inResults ? "Referência" : "Referência · fora do filtro") :
+      "Referência · " + (rankReference.baseId === activeBaseId ? "registro salvo" : "outra base");
+    const playerPin = rankingPinControl("reference",isReference ? "clear" : playerKey(row),
+      (isReference ? "Desfixar referência: " : "Fixar como referência: ") + row.player.name,isReference);
+    const selectionBox = inResults ? '<input type="checkbox" class="pick-player" data-pick-player="' +
       row.player.id + '" data-pick-row="' + playerKey(row) + '" aria-label="Selecionar ' + h(row.player.name + " · " + row.team.name) + '"' +
-      (pickedPlayers.has(playerKey(row)) ? " checked" : "") + '><div style="flex:1"><div class="identity-name"><span class="rank">' +
-      (index + 1) + '</span>' + playerButton(row) + '</div><span class="sub">' + h(row.team.name) +
-      (position ? " · " + h(position) : "") + '</span></div><div class="actions">' + toggleButton(row,"compare") +
-      toggleButton(row,"watch") + '<button type="button" class="icon-btn" data-hide-player="' + row.player.id +
-      '" title="' + h(label) + '" aria-label="' + h(label) + '">×</button></div></div></td>' +
-      columns.map(key => statCell(row,key,scales)).join("") + '</tr>';
-  }).join("");
+      (pickedPlayers.has(playerKey(row)) ? " checked" : "") + '>' : '<span aria-hidden="true"></span>';
+    const actions = inResults ? toggleButton(row,"compare") + toggleButton(row,"watch") +
+      '<button type="button" class="icon-btn" data-hide-player="' + row.player.id + '" title="' + h(label) +
+      '" aria-label="' + h(label) + '">×</button>' : "";
+    return '<tr' + (isReference ? ' class="ranking-reference"' : '') + '><td class="identity"><div class="identity-line">' +
+      selectionBox + '<div class="ranking-identity-main">' +
+      (isReference ? '<span class="ranking-reference-label">' + h(refStatus) + '</span>' : '') +
+      '<div class="identity-name">' + (inResults ? '<span class="rank">' + (index + 1) + '</span>' : '') + name +
+      '</div><span class="sub">' + h([row.team.name,source,position].filter(Boolean).join(" · ")) +
+      '</span></div><div class="actions">' + playerPin + actions + '</div></div></td>' +
+      shownColumns.map(key=>isReference && !reference.current ?
+        statCell(row,key,blankScales,pinned.indexOf(key),rankingSnapshotValue(row,key)) :
+        statCell(row,key,isReference && !inResults ? blankScales : scales,pinned.indexOf(key))).join("") + '</tr>';
+  };
+  const referenceRow = reference ? renderRow(reference.row,reference.index,true) : "";
+  const content = lastResults.map((row,index)=>index === reference?.index ? "" : renderRow(row,index)).join("");
   const positional = profile === "goalkeeper" || $("position").value;
   const empty = positional ? "Nenhum jogador nesta posição para os filtros atuais. As posições vêm das fichas importadas ou da classificação manual." :
     "Nenhum jogador para estes filtros.";
-  const body = content || '<tr><td class="empty" colspan="' + (columns.length + 1) + '">' + h(empty) + '</td></tr>';
+  const body = referenceRow + (total ? content : '<tr><td class="empty" colspan="' + (columns.length + 1) + '">' + h(empty) + '</td></tr>');
   const table = $("ranking-table");
   if (keepHeader && table.tBodies.length) table.tBodies[0].innerHTML = body;
   else table.innerHTML = header + "<tbody>" + body + "</tbody>";
+  layoutRankingPins();
   const activeFilters = !!rankingColumnPredicates(columns).length;
   $("toggle-ranking-filters").setAttribute("aria-expanded",String(showRankingFilters));
   $("toggle-ranking-filters").textContent = "Filtros por coluna" + (activeFilters ? " · ativos" : "");
@@ -479,6 +515,8 @@ function toggleCompare(key) {
 }
 
 function renderColumns() {
+  $("pinned-column-summary").hidden = $("clear-ranking-pins").hidden = !rankColumnPins.length;
+  $("pinned-column-summary").textContent = "Fixadas: " + rankColumnPins.map(key=>fields[key][0]).join(", ");
   const available = new Set(availableFinanceColumns());
   const selected = new Set(activeColumns(true));
   $("column-options").innerHTML = Object.entries(fields).filter(([key]) => key !== "min" && (!financeColumns.includes(key) || available.has(key)))
@@ -508,7 +546,7 @@ function csvMetric(row, key) {
 }
 
 function exportRanking() {
-  const columns = rankingColumns();
+  const columns = orderRankingPins(rankingColumns(),rankColumnPins);
   writeCsv("scout90-ranking.csv", ["ID jogador","Jogador","ID clube","Clube","Posição", ...columns.map(key => metricLabel(key))],
     lastResults.map(row => [row.player.id,row.player.name,row.team.id,row.team.name,scout(row).position,
       ...columns.map(key => csvMetric(row, key))]));
@@ -546,6 +584,8 @@ document.addEventListener("click", event => {
     render();
     $("ranking-table").querySelector('[aria-sort] button').focus();
   }
+  if (data.pinReference) toggleRankingReference(data.pinReference);
+  if (data.pinColumn) toggleRankingColumn(data.pinColumn);
   if (data.player) fillDetail(rows.get(data.player));
   if (data.similarReference) startSimilarity(rows.get(data.similarReference));
   if (data.watch) {
@@ -737,6 +777,13 @@ $("player-form").addEventListener("submit", event => {
 $("open-columns").addEventListener("click", () => {
   renderColumns();
   $("columns-dialog").showModal();
+});
+$("clear-ranking-pins").addEventListener("click",()=>{
+  rankColumnPins = [];
+  persist(rankColumnsPinKey,rankColumnPins);
+  renderRanking();
+  renderColumns();
+  $("restore-columns").focus();
 });
 $("column-options").addEventListener("change", event => {
   const key = event.target.dataset.column;

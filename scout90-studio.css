@@ -239,3 +239,35 @@ dialog{border-color:#465875}
 #visual-report-dialog{width:min(960px,95vw);max-height:94vh;max-height:94dvh}
 #visual-report-dialog .section-head{flex-wrap:wrap;gap:5px 10px}
 #visual-report-frame{display:block;width:100%;height:68vh;height:68dvh;border:1px solid var(--line);border-radius:8px;background:#fff}
+
+/* Keep the reference and selected metrics on screen without altering the filters. */
+#ranking-table{border-collapse:separate;border-spacing:0}
+#ranking-table .ranking-heading{display:flex;justify-content:flex-end;align-items:center;gap:4px}
+#ranking-table .ranking-pin-control{display:inline-grid;place-items:center;min-width:28px;min-height:28px;padding:2px;border:1px solid var(--line);border-radius:6px;color:var(--muted);background:#172537}
+#ranking-table .ranking-pin-control[aria-pressed="true"]{color:var(--accent);background:#1d3b38;border-color:#44796c}
+#ranking-table .ranking-identity-main{flex:1;min-width:0}
+#ranking-table [data-pinned-index="0"]{--rank-pin:var(--rank-pin-0,auto)}
+#ranking-table [data-pinned-index="1"]{--rank-pin:var(--rank-pin-1,auto)}
+#ranking-table [data-pinned-index="2"]{--rank-pin:var(--rank-pin-2,auto)}
+#ranking-table [data-pinned-index]{position:sticky;left:var(--rank-pin);box-shadow:1px 0 var(--line)}
+#ranking-table thead [data-pinned-index]{z-index:5;background:#1b293e}
+#ranking-table thead .identity{z-index:7}
+#ranking-table tbody [data-pinned-index]{z-index:1}
+#ranking-table tbody [data-pinned-index]:not(.heat){background:#101b2b}
+#ranking-table tbody tr:nth-child(even) [data-pinned-index]:not(.heat){background:#142033}
+#ranking-table tbody tr:hover [data-pinned-index]:not(.heat){background:#1d2d42}
+#ranking-table tbody .identity{z-index:2}
+#ranking-table tbody tr.ranking-reference td{position:sticky;top:var(--reference-top,0px);z-index:3;background:#203b3e;border-bottom:1px solid #599588}
+#ranking-table tbody tr.ranking-reference .identity{z-index:6;background:#203b3e}
+#ranking-table tbody tr.ranking-reference [data-pinned-index]{z-index:4}
+#ranking-table tbody tr.ranking-reference [data-pinned-index]:not(.heat){background:#203b3e}
+#ranking-table .ranking-reference-label{display:block;color:#a2ead0;font-size:11px;font-weight:700;margin-bottom:2px}
+#ranking-pin-hint{margin:5px 0 8px}
+
+@media(max-width:760px){
+ #ranking-table [data-pinned-index]{padding-inline:6px}
+ #ranking-table [data-pinned-index] [data-sort]{max-inline-size:52px;white-space:normal;overflow-wrap:anywhere;text-align:right;line-height:1.15}
+ #ranking-table [data-pinned-index] .ranking-range{flex-direction:column;align-items:flex-end}
+ #ranking-table [data-pinned-index] .ranking-range input{width:47px}
+ #ranking-table [data-pinned-index] .ranking-range input[type="date"]{width:100px}
+}
