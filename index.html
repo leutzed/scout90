@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scout 90 | Análise de jogadores</title>
 <link rel="stylesheet" href="./scout90.css?v=filtros-coluna-1">
-<link rel="stylesheet" href="./scout90-studio.css?v=graficos-1">
+<link rel="stylesheet" href="./scout90-studio.css?v=radar-1">
 </head>
 <body>
 <div class="layout">
@@ -207,8 +207,13 @@
 <p class="hint" id="similar-metrics"></p>
 <div id="similar-breakdown" class="similar-breakdown" hidden>
 <h3>Comparação por métrica</h3>
+<div class="similar-radar-controls">
 <label>Candidato<select id="similar-candidate"></select></label>
-<div id="similar-dumbbell"></div>
+<label id="similar-radar-mode-label" hidden>Eixos do radar<select id="similar-radar-mode"><option value="six">Primeiras 6 métricas</option><option value="all">Todas as métricas</option></select></label>
+</div>
+<div id="similar-legend"></div>
+<div id="similar-radar"></div>
+<details class="similar-metric-details" open><summary>Valores e percentis por métrica</summary><div id="similar-dumbbell"></div></details>
 </div>
 <details class="similar-method"><summary>Como a semelhança é calculada</summary>
 <p>O painel compara os percentis do jogador de referência com os dos candidatos das ligas e temporadas disponíveis. Usa taxas por 90 minutos para contagens, exige pelo menos três métricas e 75% de cobertura. Se houver vários registros do mesmo jogador, mostra o recorte mais semelhante. A nota de 0 a 100 mede a proximidade estatística no perfil escolhido.</p>
@@ -322,7 +327,8 @@
 <script defer src="./scout90-charts.js"></script>
 <script defer src="./scout90-report.js?v=2"></script>
 <script defer src="./scout90-ui.js?v=graficos-1"></script>
-<script defer src="./scout90-similarity.js?v=mercado-1"></script>
+<script defer src="./scout90-similar-radar.js?v=1"></script>
+<script defer src="./scout90-similarity.js?v=radar-1"></script>
 <script defer src="./scout90-explore.js?v=recortes-1"></script>
 <script defer src="./scout90-search-data.js?v=2"></script>
 <script defer src="./scout90-library.js?v=2"></script>

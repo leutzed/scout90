@@ -224,8 +224,10 @@ function renderSimilarity() {
       number.format(row.minutesPlayed) + ' min</span></div><div class="similar-score"><div class="similar-track" aria-hidden="true"><span style="--score:' +
       Math.max(0,score).toFixed(2) + '%"></span></div><span class="sub">' + shared + '/' + axes.length +
       ' métricas</span></div><strong class="similar-value">' + decimal.format(score) + '<small>/100</small></strong>' +
+      '<div class="similar-actions"><button type="button" class="btn" data-similar-radar-for="' + h(candidate.key) +
+      '" aria-label="Ver radar com ' + h(row.player.name) + '">Radar</button>' +
       '<button type="button" class="btn" data-similar-compare="' + h(candidate.key) +
-      '" aria-label="Comparar com ' + h(row.player.name) + '">Comparar</button></li>';
+      '" aria-label="Comparar com ' + h(row.player.name) + '">Comparar</button></div></li>';
   }).join("");
   const candidates = top.map(({row})=>poolByRow.get(row));
   if (similarityComparison?.reference.key !== reference.key) $("similar-candidate").value = "";
@@ -235,27 +237,38 @@ function renderSimilarity() {
   renderSimilarityBreakdown();
 }
 
+function similarityComparisonMetrics(reference,candidate,axes) {
+  return axes.map(({key,values,target})=>{
+    const actual = measurement(candidate,key,"rate");
+    return {key,label:metricLabel(key,"rate"),sample:values.length,reference:target,
+      candidate:Number.isFinite(actual) ? percentile(values,actual) : null,
+      referenceValue:measurement(reference,key,"rate"),candidateValue:actual};
+  });
+}
+
 function renderSimilarityBreakdown() {
-  const {reference:{row:reference},axes,candidates} = similarityComparison;
-  const candidate = candidates.find(item=>item.key === $("similar-candidate").value)?.row;
-  if (!candidate) return;
-  const markers = (row, style) => '<span class="similar-key ' + style + '">' + h(row.player.name) + '</span>';
-  const metrics = axes.map(({key,values,target})=>{
-    const a = Math.round(target * 100);
-    const value = measurement(candidate,key,"rate");
-    const b = Number.isFinite(value) ? Math.round(percentile(values,value) * 100) : null;
+  const {reference:ref,axes,candidates} = similarityComparison;
+  const chosen = candidates.find(item=>item.key === $("similar-candidate").value);
+  if (!chosen) return;
+  const metrics = similarityComparisonMetrics(ref.row,chosen.row,axes);
+  $("similar-radar-mode-label").hidden = axes.length <= 6;
+  $("similar-radar").innerHTML = similarityRadarMarkup(metrics,$("similar-radar-mode").value === "all");
+  const marker = (record, style) => '<span class="similar-key ' + style + '">' + h(similarityLabel(record)) + '</span>';
+  $("similar-legend").innerHTML = '<p class="similar-keys">' + marker(ref,"reference") + marker(chosen,"candidate") + '</p>';
+  const details = metrics.map(({key,label,sample,reference,candidate,referenceValue,candidateValue})=>{
+    const a = Math.round(reference * 100);
+    const b = candidate === null ? null : Math.round(candidate * 100);
     const line = b === null ? "" : '<i class="similar-gap" style="left:' + Math.min(a,b) +
       '%;width:' + Math.abs(a-b) + '%"></i><i class="similar-point candidate" style="left:' + b + '%"></i>';
-    return '<li><div><strong>' + h(metricLabel(key,"rate")) + '</strong><small>n=' + values.length +
+    return '<li><div><strong>' + h(label) + '</strong><small>n=' + sample +
       '</small></div><div class="similar-axis" aria-hidden="true">' + line +
       '<i class="similar-point reference" style="left:' + a + '%"></i></div><div><span>' +
-      h(formatted(measurement(reference,key,"rate"),key,"rate")) + ' · P' + a + '</span><span>' +
-      (b === null ? "Sem dado" : h(formatted(value,key,"rate")) + ' · P' + b) + '</span></div></li>';
+      h(formatted(referenceValue,key,"rate")) + ' · P' + a + '</span><span>' +
+      (b === null ? "Sem dado" : h(formatted(candidateValue,key,"rate")) + ' · P' + b) + '</span></div></li>';
   }).join("");
-  $("similar-dumbbell").innerHTML = '<p class="similar-keys">' + markers(reference,"reference") +
-    markers(candidate,"candidate") + '</p><div class="similar-ticks" aria-hidden="true">' +
+  $("similar-dumbbell").innerHTML = '<div class="similar-ticks" aria-hidden="true">' +
     '<span>P0</span><span>P25</span><span>P50</span><span>P75</span><span>P100</span></div>' +
-    '<ul class="similar-axes" aria-label="Valores e percentis na ordem da legenda">' + metrics + '</ul>';
+    '<ul class="similar-axes" aria-label="Valores e percentis na ordem da legenda">' + details + '</ul>';
 }
 
 function startSimilarity(row) {
@@ -286,9 +299,18 @@ $("similar-player").addEventListener("change",event=>{
 $("similar-search").addEventListener("input",renderSimilarityChoices);
 for (const id of ["similar-profile","similar-minutes","similar-position","similar-nationality","similar-region"]) $(id).addEventListener("input",renderSimilarity);
 $("similar-candidate").addEventListener("change",renderSimilarityBreakdown);
+$("similar-radar-mode").addEventListener("change",renderSimilarityBreakdown);
 $("similar-retry").addEventListener("click",()=>retryGlobalIndexes());
 
 $("similar").addEventListener("click",event=>{
+  const radar = event.target.closest("[data-similar-radar-for]")?.dataset.similarRadarFor;
+  if (radar && similarityComparison?.candidates.some(item=>item.key === radar)) {
+    $("similar-candidate").value = radar;
+    renderSimilarityBreakdown();
+    $("similar-candidate").focus({preventScroll:true});
+    $("similar-breakdown").scrollIntoView({block:"start"});
+    return;
+  }
   const detail = event.target.closest("[data-similar-detail]")?.dataset.similarDetail;
   if (detail) showGlobalDetail(detail,true);
   const candidate = globalByKey.get(event.target.closest("[data-similar-compare]")?.dataset.similarCompare);

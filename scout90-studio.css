@@ -195,3 +195,30 @@ dialog{border-color:#465875}
 .history-meter>span{display:block;height:100%;background:#91a5bc}
 .history-row.is-current .history-meter>span{background:var(--accent)}
 @media(max-width:560px){.cut-chart-panels>details>summary span{display:none}.cut-chart{padding:9px}.cut-map-plot{min-width:460px}}
+
+/* Radar comparativo de Semelhantes */
+.similar-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px}
+.similar-radar-controls{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;margin-bottom:12px}
+.similar-radar-controls label:first-child{flex:1 1 280px}
+.similar-radar-controls label:last-child{flex:0 1 185px}
+.similar-radar-controls label[hidden]{display:none}
+.similar-radar{margin:0 0 14px;border:1px solid var(--line);border-radius:12px;padding:10px 12px 12px;max-width:650px}
+.similar-radar figcaption{display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.similar-radar svg{display:block;width:100%;max-width:580px;margin:auto;overflow:visible}
+.radar-grid,.radar-spoke{fill:none;stroke:var(--line);stroke-width:1.2}
+.radar-series.reference{color:var(--accent)}
+.radar-series.candidate{color:#68d9fd}
+.radar-area{fill:currentColor;fill-opacity:.18;stroke:currentColor;stroke-width:2}
+.radar-open{fill:none;stroke:currentColor;stroke-width:2;stroke-dasharray:5 3}
+.radar-dot{fill:currentColor;stroke:var(--bg,#071522);stroke-width:1}
+.radar-label{fill:var(--text);font-size:13px;font-weight:700}
+.radar-tick{fill:var(--muted);font-size:10px;paint-order:stroke;stroke:var(--surface);stroke-width:2px;stroke-linejoin:round}
+.similar-radar .hint{margin:0}
+.similar-metric-details>summary{cursor:pointer}
+@media(max-width:620px){
+  .similar-actions{justify-content:flex-start;gap:4px;grid-column:2/-1;grid-row:3}
+  .similar-value{grid-column:4}
+  .similar-actions .btn{padding-inline:7px}
+  .similar-radar{padding-inline:5px}
+  .similar-radar figcaption,.similar-radar>p{padding-inline:5px}
+}
