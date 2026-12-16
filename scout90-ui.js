@@ -88,17 +88,18 @@ function rankingRange(key) {
     rankingBound(key,"min",inputType,label) + rankingBound(key,"max",inputType,label) + '</div>';
 }
 
-function rankingColumnPredicates(columns) {
+function rankingColumnSteps(columns) {
   const who = normalized(rankingFilterValue("identity","text").trim());
-  const predicates = who ? [row=>normalized(row.player.name + " " + row.team.name).includes(who)] : [];
+  const stages = who ? [{label:"Jogador ou clube contém “" + who + "”",
+    evaluate:row=>normalized(row.player.name + " " + row.team.name).includes(who) ? "pass" : "fail"}] : [];
   for (const key of columns) {
     const type = fields[key][1];
     if (type === "text") {
       const text = normalized(rankingFilterValue(key,"text").trim());
-      if (text) predicates.push(row=>{
+      if (text) stages.push({label:metricLabel(key) + " contém “" + text + "”",evaluate:row=>{
         const value = measurement(row,key);
-        return value !== null && normalized(value).includes(text);
-      });
+        return value == null ? "missing" : normalized(value).includes(text) ? "pass" : "fail";
+      }});
       continue;
     }
     const parse = bound => {
@@ -110,32 +111,66 @@ function rankingColumnPredicates(columns) {
     const currency = rankingFilterValue(key,"currency") || "BRL";
     const strictMin = type !== "date" && rankingFilterValue(key,"min-op") === "strict";
     const strictMax = type !== "date" && rankingFilterValue(key,"max-op") === "strict";
-    predicates.push(row=>{
+    const fmt = value=>typeof value === "number" ? String(value).replace(".",",") + (type === "percent" ? "%" : "") : value;
+    const limit = [min === null ? "" : (strictMin ? "> " : "≥ ") + fmt(min),
+      max === null ? "" : (strictMax ? "< " : "≤ ") + fmt(max)].filter(Boolean).join(" e ");
+    stages.push({label:metricLabel(key) + " " + limit + (type === "valuation" ? " · " + currency : ""),evaluate:row=>{
       const metric = measurement(row,key);
-      const value = type === "valuation" ? (metric?.currency === currency ? metric.value : null) : metric;
-      if (type === "date" ? !value : !Number.isFinite(value)) return false;
-      return (min === null || (strictMin ? value > min : value >= min)) &&
+      if (type === "valuation" && metric && metric.currency !== currency) return "fail";
+      const value = type === "valuation" ? metric?.value : metric;
+      if (type === "date" ? !value : !Number.isFinite(value)) return "missing";
+      const passes = (min === null || (strictMin ? value > min : value >= min)) &&
         (max === null || (strictMax ? value < max : value <= max));
-    });
+      return passes ? "pass" : "fail";
+    }});
   }
-  return predicates;
+  return stages;
+}
+
+function rankingColumnPredicates(columns) {
+  return rankingColumnSteps(columns).map(stage=>row=>stage.evaluate(row) === "pass");
+}
+
+function rankingScopeSteps() {
+  const stages = [];
+  const add = (label, passes, missing = ()=>false) => stages.push({label,evaluate:row=>
+    passes(row) ? "pass" : missing(row) ? "missing" : "fail"});
+  const keeper = profile === "goalkeeper";
+  const position = keeper ? "" : $("position").value;
+  const missingPosition = row=>{
+    const bio = athlete(row);
+    return !scout(row).position && !bio.position && !bio.positionsDetailed?.length && !(row.saves > 0);
+  };
+  add(keeper ? "Apenas goleiros" : "Apenas jogadores de linha",row=>positionMatches(row,"Goleiro") === keeper,
+    keeper ? missingPosition : undefined);
+  const minutes = Math.max(0, Number($("minutes").value) || 0);
+  if (minutes) add("Minutos jogados ≥ " + number.format(minutes),row=>row.minutesPlayed >= minutes,row=>!Number.isFinite(row.minutesPlayed));
+  const club = $("team").value;
+  if (club) add("Clube: " + ($("team").selectedOptions[0]?.textContent || club),row=>String(row.team.id) === club);
+  if (position) add("Posição ou função: " + position,row=>positionMatches(row,position),missingPosition);
+  stages.push(...rankingProfileSteps());
+  const budget = $("budget").valueAsNumber;
+  if (Number.isFinite(budget)) add("Teto salarial mensal ≤ " + currency.format(budget),
+    row=>financial(row).salary != null && financial(row).salary <= budget,row=>financial(row).salary == null);
+  return stages;
+}
+
+function rankingResultSteps(columns) {
+  const query = normalized($("search").value.trim());
+  const stages = rankingColumnSteps(columns);
+  if (query) stages.unshift({label:"Busca de jogador: “" + query + "”",evaluate:row=>
+    normalized(row.player.name).includes(query) || String(row.player.id).includes(query) ? "pass" : "fail"});
+  return stages;
+}
+
+function rankingFilterSteps(columns) {
+  return [...rankingScopeSteps(),...rankingResultSteps(columns)];
 }
 
 function filtered(columns) {
-  const club = $("team").value;
-  const goalkeeper = profile === "goalkeeper";
-  const position = goalkeeper ? "" : $("position").value;
-  const minimum = Math.max(0, Number($("minutes").value) || 0);
-  const budget = $("budget").valueAsNumber;
-  const query = normalized($("search").value.trim());
-  const matchesProfile = profilePredicates();
-  benchmark = base.results.filter(row => !hiddenPlayers.has(row.player.id) && row.minutesPlayed >= minimum &&
-    positionMatches(row,"Goleiro") === goalkeeper &&
-    (!club || String(row.team.id) === club) && (!position || positionMatches(row,position)) && matchesProfile(row) &&
-    (!Number.isFinite(budget) || (financial(row).salary != null && financial(row).salary <= budget)));
-  const columnPredicates = rankingColumnPredicates(columns);
-  return benchmark.filter(row => (!query || normalized(row.player.name).includes(query) || String(row.player.id).includes(query)) &&
-    columnPredicates.every(matches=>matches(row)))
+  const scope = rankingScopeSteps(), resultSteps = rankingResultSteps(columns);
+  benchmark = base.results.filter(row=>!hiddenPlayers.has(row.player.id) && scope.every(stage=>stage.evaluate(row) === "pass"));
+  return benchmark.filter(row=>resultSteps.every(stage=>stage.evaluate(row) === "pass"))
     .sort((first, second) => {
       const a = measurement(first, order.key);
       const b = measurement(second, order.key);
@@ -238,6 +273,8 @@ function renderRanking({keepHeader = false} = {}) {
   $("result-count").textContent = number.format(total) + (total === 1 ? " resultado" : " resultados");
   $("export-ranking").disabled = !total;
   renderPicked();
+  if ($("ranking-cut-map-panel").open) renderCutMap();
+  if ($("ranking-cut-funnel-panel").open) renderCutFunnel();
 }
 
 function renderPicked() {
@@ -405,6 +442,7 @@ function fillDetail(row) {
   $("detail-contract").value = money.contract ?? "";
   $("detail-period-cost").value = periodCost(row) ?? "";
   detailActions();
+  $("detail-history-status").textContent = "";
   $("player-dialog").showModal();
 }
 
@@ -534,6 +572,10 @@ $("detail-position").innerHTML = positionsOptions("Sem posição cadastrada");
 for (const id of ["search","minutes","budget"]) $(id).addEventListener("input", render);
 for (const id of ["team","position"]) $(id).addEventListener("change", render);
 for (const id of personalInputs) $(id).addEventListener("input",render);
+
+for (const [panel,draw] of [["ranking-cut-map-panel",()=>renderCutMap()],["ranking-cut-funnel-panel",()=>renderCutFunnel()]]) {
+  $(panel).addEventListener("toggle",event=>{ if (event.currentTarget.open) draw(); });
+}
 
 $("toggle-ranking-filters").addEventListener("click", () => {
   showRankingFilters = !showRankingFilters;

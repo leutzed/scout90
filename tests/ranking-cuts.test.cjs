@@ -10,7 +10,7 @@ function fixture() {
   const inputs = Object.fromEntries(["search","team","position","minutes","budget","foot"].map(id=>[id,{value:""}]));
   const context = vm.createContext({$:id=>inputs[id],
     crypto:{randomUUID:()=>"abc"},
-    fields:{min:[null,"fixed"],aerialPct:[null,"percent"],minutesPerContribution:[null,"decimal"],shotsPerGoal:[null,"decimal"]},
+    metricLabel:key=>key, fields:{min:[null,"fixed"],aerialPct:[null,"percent"],minutesPerContribution:[null,"decimal"],shotsPerGoal:[null,"decimal"]},
     normalized:value=>value.toLowerCase(),measurement:(row,key)=>row[key] ?? null,number:{format:String},
     financial:()=>({}),renderControls:()=>{},setView:()=>{}
   });

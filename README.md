@@ -59,3 +59,11 @@ O relatório HTML respeita a ordem e as métricas da tabela que o gerou, incluin
 Na aba Jogadores, abra **Recortes salvos** e dê um nome ao recorte. Ele guarda competição, temporada, função, unidade, filtros, colunas, ordem e os registros marcados por jogador e clube. Em Filtros por coluna, use ≥/≤ para incluir a fronteira ou >/< para excluir.
 
 **Reabrir recorte** recompõe os filtros e as marcações disponíveis com a base atual. **Aplicar só filtros** roda a busca novamente sem os marcados; não altera o recorte salvo. **Nova análise** limpa a triagem da tela, mantendo a mesma base e preservando tanto os recortes salvos quanto os jogadores ocultos. Os recortes ficam no navegador, sem sincronização e sem exportar anotações ou salários cadastrados.
+
+## Gráficos da triagem
+
+Em **Jogadores → Mapa do recorte**, compare duas métricas e veja a zona-alvo dos limites ativos. A cor dos pontos considera todas as regras do ranking, e cada ponto abre o registro do jogador e clube. Os eixos só usam métricas numéricas disponíveis.
+
+**Passagem pelos filtros** mostra a perda na primeira etapa que elimina cada registro, distinguindo valor fora do critério de dado indisponível. A contagem final é a mesma da tabela. A ordem das etapas muda onde as perdas aparecem, não o resultado final.
+
+Em **Ver histórico visual** na ficha, compare minutos e métricas por clube, liga e temporada. Cada métrica tem sua escala; não há ajuste de nível da liga. Dados ausentes não são zero, e recortes de amostra curta são sinalizados.

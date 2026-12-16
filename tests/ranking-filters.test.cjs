@@ -7,7 +7,7 @@ const ui = read("scout90-ui.js").split("const rankingFilters")[1].split("functio
 const metrics = read("scout90-metrics.js").split("const lowerIsBetter")[1];
 const similar = read("scout90-similarity.js").split("function similaritySearchTokens")[1].split("function renderSimilarityChoices")[0];
 const context = vm.createContext({measurement:(row,key)=>row[key] ?? null,
-  fields:{goals:[null,"rate"],pct:[null,"percent"],fee:[null,"valuation"],date:[null,"date"],foot:[null,"text"]},
+  metricLabel:key=>key, fields:{goals:[null,"rate"],pct:[null,"percent"],fee:[null,"valuation"],date:[null,"date"],foot:[null,"text"]},
   normalized:value=>String(value).normalize("NFD").replace(/\p{Diacritic}/gu,"").toLowerCase(),
   similarityLabel:record=>record.label
 });

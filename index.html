@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scout 90 | Análise de jogadores</title>
 <link rel="stylesheet" href="./scout90.css?v=filtros-coluna-1">
-<link rel="stylesheet" href="./scout90-studio.css?v=recortes-1">
+<link rel="stylesheet" href="./scout90-studio.css?v=graficos-1">
 </head>
 <body>
 <div class="layout">
@@ -62,6 +62,10 @@
 </div>
 <p class="hint" id="profile-filter-note" hidden>Nesta base, os dados de perfil aparecem após importar as fichas dos jogadores.</p></details>
 <p class="hint" id="profile-note"></p>
+<div class="cut-chart-panels" role="group" aria-label="Gráficos da triagem">
+<details id="ranking-cut-map-panel"><summary>Mapa do recorte <span>Dispersão e zona-alvo</span></summary><section id="ranking-cut-map" class="cut-chart" aria-label="Mapa do recorte"></section></details>
+<details id="ranking-cut-funnel-panel"><summary>Passagem pelos filtros <span>Quantos passaram em cada etapa</span></summary><section id="ranking-cut-funnel" class="cut-chart" aria-label="Passagem pelos filtros"></section></details>
+</div>
 <div class="panel table-card">
 <div class="toolbar results-toolbar"><div class="results-title"><span class="eyebrow">RESULTADOS</span><strong id="result-count" aria-live="polite"></strong></div><div class="actions"><button type="button" class="btn" id="toggle-ranking-filters" aria-controls="ranking-table" aria-expanded="false">Filtros por coluna</button><button type="button" class="btn" id="clear-filters">Limpar filtros</button><button type="button" class="btn" id="open-hidden">Ocultos (0)</button><button type="button" class="btn" id="open-columns">Colunas</button><button type="button" class="btn" id="open-charts" hidden>Gráficos</button><button type="button" class="btn primary" id="export-ranking">Exportar CSV</button></div></div>
 <div class="toolbar" id="batch-toolbar">
@@ -277,13 +281,15 @@
 <label class="full">Custo salarial no recorte (R$)<input id="detail-period-cost" type="number" min="0" step=".01" placeholder="Opcional. Informe o gasto no mesmo período dos jogos."></label>
 <label class="full">Anotações<textarea id="detail-note" maxlength="4000" placeholder="O que observar neste jogador?"></textarea></label>
 </div>
-<div class="actions"><button type="submit" class="btn primary">Salvar ficha</button><button type="button" id="detail-save" class="btn"></button><button type="button" id="detail-similar" class="btn">Encontrar semelhantes</button><button type="button" id="detail-compare" class="btn"></button></div>
+<div class="actions"><button type="submit" class="btn primary">Salvar ficha</button><button type="button" id="detail-save" class="btn"></button><button type="button" id="detail-similar" class="btn">Encontrar semelhantes</button><button type="button" id="detail-compare" class="btn"></button><button type="button" id="detail-history" class="btn">Ver histórico visual</button></div>
+<p class="hint" id="detail-history-status" role="status"></p>
 </form>
 </dialog>
 <dialog id="global-detail-dialog" class="global-dialog" aria-labelledby="global-detail-name">
 <div class="section-head"><h2 id="global-detail-name">Ficha do jogador</h2><button type="button" class="btn" data-close="global-detail-dialog">Fechar</button></div>
 <label>Competição, temporada e clube<select id="global-history"></select></label>
 <div id="global-detail-body" aria-live="polite"></div>
+<section id="global-history-chart" aria-label="Histórico visual por clube e temporada" hidden></section>
 <div class="actions"><button type="button" id="global-open-league" class="btn" disabled>Abrir ficha na liga</button></div>
 </dialog>
 <dialog id="global-compare-dialog" class="global-dialog" aria-labelledby="global-compare-title">
@@ -311,18 +317,21 @@
 <p class="hint" id="ranking-cut-message" role="status"></p></dialog>
 <script defer src="./scout90-flags.js"></script>
 <script defer src="./scout90-state.js"></script>
-<script defer src="./scout90-profiles.js"></script>
+<script defer src="./scout90-profiles.js?v=graficos-1"></script>
 <script defer src="./scout90-metrics.js?v=filtros-coluna-1"></script>
 <script defer src="./scout90-charts.js"></script>
 <script defer src="./scout90-report.js?v=2"></script>
-<script defer src="./scout90-ui.js?v=recortes-1"></script>
+<script defer src="./scout90-ui.js?v=graficos-1"></script>
 <script defer src="./scout90-similarity.js?v=mercado-1"></script>
 <script defer src="./scout90-explore.js?v=recortes-1"></script>
 <script defer src="./scout90-search-data.js?v=2"></script>
 <script defer src="./scout90-library.js?v=2"></script>
 <script defer src="./scout90-github.js"></script>
-<script defer src="./scout90-global-search.js?v=exterior-1"></script>
+<script defer src="./scout90-global-search.js?v=graficos-1"></script>
 <script defer src="./scout90-cuts.js?v=1"></script>
+<script defer src="./scout90-cut-map.js?v=1"></script>
+<script defer src="./scout90-cut-funnel.js?v=1"></script>
+<script defer src="./scout90-history-chart.js?v=1"></script>
 <script defer src="./scout90-start.js"></script>
 </body>
 </html>

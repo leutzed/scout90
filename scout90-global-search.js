@@ -14,6 +14,7 @@ const globalDetailedMetrics = Object.keys(fields).filter(key=>["count","rate","d
   key !== "heightCm");
 let globalInputs = [];
 let globalLoad = 0;
+let globalIndexRequest = Promise.resolve();
 let globalLoading = false;
 let globalFailed = [];
 let globalRecords = [];
@@ -113,11 +114,11 @@ function indexGlobalRecords(results,entries) {
 
 function refreshGlobalIndexes() {
   const entries = [...library.values()];
-  if (entries.length === globalInputs.length && entries.every((entry,index)=>entry === globalInputs[index])) return;
+  if (entries.length === globalInputs.length && entries.every((entry,index)=>entry === globalInputs[index])) return globalIndexRequest;
   globalInputs = entries;
   globalLoading = true;
   const request = ++globalLoad;
-  Promise.allSettled(entries.map(loadGlobalIndex)).then(results=>{
+  globalIndexRequest = Promise.allSettled(entries.map(loadGlobalIndex)).then(results=>{
     if (request !== globalLoad) return;
     globalLoading = false;
     $("global-table").removeAttribute("aria-busy");
@@ -125,6 +126,7 @@ function refreshGlobalIndexes() {
     if (view === "global-search") applyGlobalFilters();
     if (view === "similar") renderSimilarity();
   });
+  return globalIndexRequest;
 }
 
 function renderGlobalSearch() {
@@ -405,6 +407,7 @@ async function showGlobalDetail(key,openDialog = false) {
   $("global-detail-body").innerHTML = '<p class="hint">Carregando a ficha do recorte…</p>';
   $("global-open-league").disabled = true;
   if (openDialog && !dialog.open) dialog.showModal();
+  void renderGlobalHistoryChart(record);
   try {
     const full = await loadGlobalRecord(record);
     if (globalDetailKey !== key || !dialog.open) return;
@@ -542,6 +545,26 @@ $("global-restore").addEventListener("click",()=>{
   persist(globalHiddenKey,[]);
   applyGlobalFilters();
   $("global-scroll").focus();
+});
+$("detail-history").addEventListener("click",async()=>{
+  const row = activePlayer;
+  const entry = library.get(activeBaseId);
+  if (!row || !entry) return;
+  const button = $("detail-history"), dialog = $("player-dialog"), status = $("detail-history-status");
+  button.disabled = true;
+  status.textContent = "Carregando o histórico…";
+  try {
+    await refreshGlobalIndexes();
+    if (!dialog.open || activePlayer !== row || activeBaseId !== entry.id) return;
+    const key = globalRecordKey(entry,row);
+    if (globalLoading || !globalByKey.has(key)) {
+      status.textContent = "Não foi possível localizar este recorte no índice. Tente novamente.";
+      return;
+    }
+    dialog.close();
+    await showGlobalDetail(key,true);
+  } catch { status.textContent = "Não foi possível carregar o histórico agora."; }
+  finally { button.disabled = false; }
 });
 $("global-history").addEventListener("change",event=>showGlobalDetail(event.target.value));
 $("global-open-league").addEventListener("click",async()=>{

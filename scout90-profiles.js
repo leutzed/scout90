@@ -121,24 +121,34 @@ function refreshProfileFilters() {
   if (nations.has(previous) || (previous === "unknown" && missing)) $("nationality-filter").value = previous;
 }
 
-function profilePredicates() {
-  const values = Object.fromEntries(personalInputs.map(id=>[id,$(id).value]));
-  const numeric = id => $(id).valueAsNumber;
-  const lowHeight = numeric("height-from");
-  const highHeight = numeric("height-to");
-  return row => {
-    const data = athlete(row);
-    const country = values["nationality-filter"];
-    const foot = values["foot-filter"];
-    const from = values["birth-from"];
-    const to = values["birth-to"];
-    return (!country || (data.nationality || "unknown") === country) &&
-      (!foot || (data.preferredFoot || "unknown") === foot) &&
-      (!from || (data.birthDate != null && data.birthDate >= from)) &&
-      (!to || (data.birthDate != null && data.birthDate <= to)) &&
-      (Number.isNaN(lowHeight) || (data.heightCm != null && data.heightCm >= lowHeight)) &&
-      (Number.isNaN(highHeight) || (data.heightCm != null && data.heightCm <= highHeight));
+function rankingProfileSteps() {
+  const stages = [];
+  const category = (id,label,field,format) => {
+    const target = $(id).value;
+    if (!target) return;
+    stages.push({label:label + ": " + (target === "unknown" ? "Sem informação" : format(target)),evaluate:row=>{
+      const value = athlete(row)[field];
+      if (!value) return target === "unknown" ? "pass" : "missing";
+      return value === target ? "pass" : "fail";
+    }});
   };
+  category("nationality-filter","Nacionalidade","nationality",countryName);
+  category("foot-filter","Pé preferido","preferredFoot",foot=>footNames[foot] || foot);
+  const bounds = (lowId,highId,label,field,isDate=false) => {
+    const lower = isDate ? $(lowId).value || null : $(lowId).valueAsNumber;
+    const upper = isDate ? $(highId).value || null : $(highId).valueAsNumber;
+    const has = value=>value != null && !Number.isNaN(value);
+    if (!has(lower) && !has(upper)) return;
+    const limits = [has(lower) ? "≥ " + lower : "",has(upper) ? "≤ " + upper : ""].filter(Boolean).join(" e ");
+    stages.push({label:label + " " + limits,evaluate:row=>{
+      const value = athlete(row)[field];
+      if (!has(value)) return "missing";
+      return (!has(lower) || value >= lower) && (!has(upper) || value <= upper) ? "pass" : "fail";
+    }});
+  };
+  bounds("birth-from","birth-to","Nascimento","birthDate",true);
+  bounds("height-from","height-to","Altura (cm)","heightCm");
+  return stages;
 }
 
 function initials(name) {
