@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scout 90 | Análise de jogadores</title>
 <link rel="stylesheet" href="./scout90.css?v=filtros-coluna-1">
-<link rel="stylesheet" href="./scout90-studio.css?v=cobertura-1">
+<link rel="stylesheet" href="./scout90-studio.css?v=resumo-visual-1">
 </head>
 <body>
 <div class="layout">
@@ -74,6 +74,7 @@
 <div class="bulk-controls"><span id="batch-count" class="bulk-count" aria-live="polite">0 selecionados</span><button type="button" class="btn" id="hide-picked" disabled>Ocultar selecionados</button><button type="button" class="btn" id="clear-picked" hidden>Desmarcar</button></div>
 <button type="button" class="btn" id="explore-picked" hidden>Ver mapa de calor</button>
 <button type="button" class="btn" id="export-picked-report" hidden disabled>Exportar relatório</button>
+<button type="button" class="btn" id="visual-picked-report" hidden>Resumo visual</button>
 <span class="bulk-tip">Shift + clique para marcar um intervalo.</span>
 </div>
 <div class="toolbar color-toolbar"><span class="scale" title="A escala vai do percentil 5 ao 95 quando há variação. A cor segue a direção da métrica; colunas neutras não são coloridas."><span>Menos favorável</span><i aria-hidden="true"></i><span>Mais favorável<span class="scale-context"> · no grupo de comparação</span></span></span><label class="heat-control"><input id="heat-toggle" type="checkbox" checked> Colorir células</label></div>
@@ -171,7 +172,7 @@
 </article>
 </section>
 <section class="workspace" id="compare" hidden>
-<div class="section-head"><h2 tabindex="-1">Comparador</h2><div class="actions"><button type="button" class="btn primary" id="export-compare-report" disabled>Exportar relatório</button><button type="button" class="btn" id="clear-compare">Limpar seleção</button></div></div>
+<div class="section-head"><h2 tabindex="-1">Comparador</h2><div class="actions"><button type="button" class="btn primary" id="export-compare-report" disabled>Exportar relatório</button><button type="button" class="btn" id="visual-compare-report" disabled>Resumo visual</button><button type="button" class="btn" id="clear-compare">Limpar seleção</button></div></div>
 <p class="muted">Adicione até quatro jogadores pelo ranking ou pelos seletores abaixo.</p>
 <div class="panel section-card"><div class="compare-select" id="compare-select"></div><p class="hint" id="compare-note"></p></div>
 <div id="charts" hidden>
@@ -213,6 +214,7 @@
 <label>Candidato<select id="similar-candidate"></select></label>
 <label id="similar-radar-mode-label" hidden>Eixos do radar<select id="similar-radar-mode"><option value="six">Primeiras 6 métricas</option><option value="all">Todas as métricas</option></select></label>
 </div>
+<button type="button" class="btn" id="visual-similar-report">Resumo visual</button>
 <div id="similar-legend"></div>
 <div id="similar-radar"></div>
 <details class="similar-metric-details" open><summary>Valores e percentis por métrica</summary><div id="similar-dumbbell"></div></details>
@@ -308,6 +310,11 @@
 <div class="table-scroll"><table id="global-compare-table" aria-label="Métricas dos jogadores comparados"></table></div>
 </div>
 </dialog>
+<dialog id="visual-report-dialog" aria-labelledby="visual-report-title">
+<div class="section-head"><h2 id="visual-report-title">Resumo visual em uma página</h2><div class="actions"><button type="button" class="btn primary" id="print-visual-report">Imprimir / salvar como PDF</button><button type="button" class="btn" id="download-visual-report">Baixar HTML</button><button type="button" class="btn" data-close="visual-report-dialog">Fechar</button></div></div>
+<p class="hint">Prévia compartilhável. Salve como PDF em A4 e desative os cabeçalhos e rodapés do navegador.</p>
+<iframe id="visual-report-frame" title="Prévia do resumo visual do Scout90" sandbox="allow-same-origin allow-modals"></iframe>
+</dialog>
 <dialog id="ranking-cuts-dialog" aria-labelledby="ranking-cuts-title">
 <div class="section-head"><h2 id="ranking-cuts-title">Recortes salvos</h2><button type="button" class="btn" data-close="ranking-cuts-dialog">Fechar</button></div>
 <p class="hint">Só neste navegador. Salva a base, os filtros, as colunas, a ordem e os jogadores marcados.</p>
@@ -328,9 +335,9 @@
 <script defer src="./scout90-metrics.js?v=filtros-coluna-1"></script>
 <script defer src="./scout90-charts.js"></script>
 <script defer src="./scout90-report.js?v=2"></script>
-<script defer src="./scout90-ui.js?v=cobertura-1"></script>
+<script defer src="./scout90-ui.js?v=resumo-visual-1"></script>
 <script defer src="./scout90-similar-radar.js?v=1"></script>
-<script defer src="./scout90-similarity.js?v=radar-1"></script>
+<script defer src="./scout90-similarity.js?v=resumo-visual-1"></script>
 <script defer src="./scout90-explore.js?v=recortes-1"></script>
 <script defer src="./scout90-search-data.js?v=2"></script>
 <script defer src="./scout90-library.js?v=2"></script>
@@ -341,6 +348,7 @@
 <script defer src="./scout90-cut-funnel.js?v=1"></script>
 <script defer src="./scout90-coverage.js?v=1"></script>
 <script defer src="./scout90-history-chart.js?v=1"></script>
+<script defer src="./scout90-visual-report.js?v=1"></script>
 <script defer src="./scout90-start.js"></script>
 </body>
 </html>

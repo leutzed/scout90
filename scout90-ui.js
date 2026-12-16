@@ -96,7 +96,7 @@ function rankingColumnSteps(columns) {
     const type = fields[key][1];
     if (type === "text") {
       const text = normalized(rankingFilterValue(key,"text").trim());
-      if (text) stages.push({label:metricLabel(key) + " contém “" + text + "”",evaluate:row=>{
+      if (text) stages.push({key,private:financeColumns.includes(key),label:metricLabel(key) + " contém “" + text + "”",evaluate:row=>{
         const value = measurement(row,key);
         return value == null ? "missing" : normalized(value).includes(text) ? "pass" : "fail";
       }});
@@ -114,7 +114,7 @@ function rankingColumnSteps(columns) {
     const fmt = value=>typeof value === "number" ? String(value).replace(".",",") + (type === "percent" ? "%" : "") : value;
     const limit = [min === null ? "" : (strictMin ? "> " : "≥ ") + fmt(min),
       max === null ? "" : (strictMax ? "< " : "≤ ") + fmt(max)].filter(Boolean).join(" e ");
-    stages.push({label:metricLabel(key) + " " + limit + (type === "valuation" ? " · " + currency : ""),evaluate:row=>{
+    stages.push({key,private:financeColumns.includes(key),label:metricLabel(key) + " " + limit + (type === "valuation" ? " · " + currency : ""),evaluate:row=>{
       const metric = measurement(row,key);
       if (type === "valuation" && metric && metric.currency !== currency) return "fail";
       const value = type === "valuation" ? metric?.value : metric;
@@ -133,7 +133,7 @@ function rankingColumnPredicates(columns) {
 
 function rankingScopeSteps() {
   const stages = [];
-  const add = (label, passes, missing = ()=>false) => stages.push({label,evaluate:row=>
+  const add = (label, passes, missing = ()=>false, privateFilter = false) => stages.push({label,private:privateFilter,evaluate:row=>
     passes(row) ? "pass" : missing(row) ? "missing" : "fail"});
   const keeper = profile === "goalkeeper";
   const position = keeper ? "" : $("position").value;
@@ -148,7 +148,7 @@ function rankingScopeSteps() {
   stages.push(...rankingProfileSteps());
   const budget = $("budget").valueAsNumber;
   if (Number.isFinite(budget)) add("Teto salarial mensal ≤ " + currency.format(budget),
-    row=>financial(row).salary != null && financial(row).salary <= budget,row=>financial(row).salary == null);
+    row=>financial(row).salary != null && financial(row).salary <= budget,row=>financial(row).salary == null,true);
   return stages;
 }
 
@@ -295,6 +295,7 @@ function renderPicked() {
   $("explore-picked").hidden = !total;
   $("export-picked-report").hidden = !total;
   $("export-picked-report").disabled = !total;
+  $("visual-picked-report").hidden = !total;
   $("clear-picked").hidden = !total;
 }
 
@@ -357,6 +358,7 @@ function renderCompare() {
   }).join("");
   $("clear-compare").disabled = !players.length;
   $("export-compare-report").disabled = !players.length;
+  $("visual-compare-report").disabled = !players.length;
   $("compare-card").hidden = !players.length;
   $("compare-note").textContent = "Referência dos percentis: " + profiles[profile].label + " · " +
     benchmark.length + " registros que atendem aos filtros do ranking. Cada métrica indica seu n válido.";
@@ -685,6 +687,14 @@ $("export-picked-report").addEventListener("click",()=>{
 });
 $("export-compare-report").addEventListener("click",()=>{
   exportLocalScoutReport(selection.map(key=>rows.get(key)).filter(Boolean),"Comparador",compareColumns(),true);
+});
+$("visual-picked-report").addEventListener("click",()=>{
+  const picked=[...new Set([...lastResults.map(playerKey),...pickedPlayers])].filter(key=>pickedPlayers.has(key))
+    .map(key=>rows.get(key)).filter(row=>row && !hiddenPlayers.has(row.player.id));
+  openRankingVisualReport(picked,"Jogadores",rankingColumns());
+});
+$("visual-compare-report").addEventListener("click",()=>{
+  openRankingVisualReport(selection.map(key=>rows.get(key)).filter(Boolean),"Comparador",compareColumns());
 });
 $("clear-compare").addEventListener("click", () => { selection = []; render(); });
 $("compare-select").addEventListener("change", event => {

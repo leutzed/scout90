@@ -229,9 +229,12 @@ function renderSimilarity() {
       '<button type="button" class="btn" data-similar-compare="' + h(candidate.key) +
       '" aria-label="Comparar com ' + h(row.player.name) + '">Comparar</button></div></li>';
   }).join("");
-  const candidates = top.map(({row})=>poolByRow.get(row));
+  const candidates = top.map(({row,score})=>({...poolByRow.get(row),visualSimilarityScore:score}));
   if (similarityComparison?.reference.key !== reference.key) $("similar-candidate").value = "";
-  similarityComparison = {reference,axes,candidates};
+  similarityComparison = {reference,axes,candidates,minimum,lens,poolCount:pool.length,
+    nationality:$("similar-nationality").selectedOptions[0]?.textContent || "Todas",
+    region:$("similar-region").selectedOptions[0]?.textContent || "Todas",
+    sameGroup:group && samePosition.checked ? "Mesmo grupo de posição: " + positionLabels[group] : ""};
   globalOptionList("similar-candidate",candidates.map(candidate=>[candidate.key,similarityLabel(candidate)]));
   $("similar-breakdown").hidden = false;
   renderSimilarityBreakdown();
@@ -301,6 +304,7 @@ for (const id of ["similar-profile","similar-minutes","similar-position","simila
 $("similar-candidate").addEventListener("change",renderSimilarityBreakdown);
 $("similar-radar-mode").addEventListener("change",renderSimilarityBreakdown);
 $("similar-retry").addEventListener("click",()=>retryGlobalIndexes());
+$("visual-similar-report").addEventListener("click",()=>openSimilarVisualReport());
 
 $("similar").addEventListener("click",event=>{
   const radar = event.target.closest("[data-similar-radar-for]")?.dataset.similarRadarFor;
