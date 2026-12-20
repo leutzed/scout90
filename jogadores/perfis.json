@@ -256933,5 +256933,1346 @@
     "photoUrl": null,
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "id": 787505,
+    "name": "Benjamin Pavard",
+    "shortName": "B. Pavard",
+    "position": "D",
+    "positionsDetailed": [
+      "DC",
+      "DR"
+    ],
+    "heightCm": 186,
+    "birthDate": "1996-03-28",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "FR",
+      "alpha3": "FRA",
+      "name": "France",
+      "slug": "france"
+    },
+    "currentTeam": {
+      "id": 2697,
+      "name": "Inter"
+    },
+    "shirtNumber": 28,
+    "contractUntil": "2028-06-30",
+    "marketValue": {
+      "value": 12700000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/787505",
+    "fetchedAt": "2026-12-20T23:08:37.122Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/787505/image"
+  },
+  {
+    "id": 363856,
+    "name": "Nicolò Barella",
+    "shortName": "N. Barella",
+    "position": "M",
+    "positionsDetailed": [
+      "MC"
+    ],
+    "heightCm": 175,
+    "birthDate": "1997-02-07",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "IT",
+      "alpha3": "ITA",
+      "name": "Italy",
+      "slug": "italy"
+    },
+    "currentTeam": {
+      "id": 2697,
+      "name": "Inter"
+    },
+    "shirtNumber": 23,
+    "contractUntil": "2029-06-30",
+    "marketValue": {
+      "value": 54000000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/363856",
+    "fetchedAt": "2026-12-20T23:08:38.335Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/363856/image"
+  },
+  {
+    "id": 1643836,
+    "name": "Filippo Carbone",
+    "shortName": "F. Carbone",
+    "position": "M",
+    "positionsDetailed": [
+      "MC"
+    ],
+    "heightCm": 180,
+    "birthDate": "2006-12-29",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "IT",
+      "alpha3": "ITA",
+      "name": "Italy",
+      "slug": "italy"
+    },
+    "currentTeam": {
+      "id": 117334,
+      "name": "AS Ostiamare Lido Calcio"
+    },
+    "shirtNumber": 71,
+    "contractUntil": "2027-06-30",
+    "marketValue": {
+      "value": 410000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/1643836",
+    "fetchedAt": "2026-12-20T23:08:39.761Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/1643836/image"
+  },
+  {
+    "id": 984095,
+    "name": "Alessio Furlanetto",
+    "shortName": "A. Furlanetto",
+    "position": "G",
+    "positionsDetailed": [
+      "GK"
+    ],
+    "heightCm": 191,
+    "birthDate": "2002-02-07",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "IT",
+      "alpha3": "ITA",
+      "name": "Italy",
+      "slug": "italy"
+    },
+    "currentTeam": {
+      "id": 2699,
+      "name": "Lazio"
+    },
+    "shirtNumber": 55,
+    "contractUntil": "2028-06-30",
+    "marketValue": {
+      "value": 365000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/984095",
+    "fetchedAt": "2026-12-20T23:08:40.992Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/984095/image"
+  },
+  {
+    "id": 353130,
+    "name": "Mario Hermoso",
+    "shortName": "M. Hermoso",
+    "position": "D",
+    "positionsDetailed": [
+      "DC",
+      "DL"
+    ],
+    "heightCm": 184,
+    "birthDate": "1995-06-18",
+    "preferredFoot": "Left",
+    "country": {
+      "alpha2": "ES",
+      "alpha3": "ESP",
+      "name": "Spain",
+      "slug": "spain"
+    },
+    "currentTeam": {
+      "id": 2702,
+      "name": "AS Roma"
+    },
+    "shirtNumber": 22,
+    "contractUntil": "2027-06-30",
+    "marketValue": {
+      "value": 6600000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/353130",
+    "fetchedAt": "2026-12-20T23:08:42.402Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/353130/image"
+  },
+  {
+    "id": 1961644,
+    "name": "Abdoulaye Camara",
+    "shortName": "A. Camara",
+    "position": "M",
+    "positionsDetailed": [
+      "MC"
+    ],
+    "heightCm": 186,
+    "birthDate": "2008-09-28",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "FR",
+      "alpha3": "FRA",
+      "name": "France",
+      "slug": "france"
+    },
+    "currentTeam": {
+      "id": 46160,
+      "name": "Jong Ajax"
+    },
+    "shirtNumber": 21,
+    "contractUntil": "2027-06-30",
+    "marketValue": {
+      "value": 775000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/1961644",
+    "fetchedAt": "2026-12-20T23:08:43.830Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/1961644/image"
+  },
+  {
+    "id": 1486729,
+    "name": "Nesta Elphege",
+    "shortName": "N. Elphege",
+    "position": "F",
+    "positionsDetailed": [
+      "ST"
+    ],
+    "heightCm": 196,
+    "birthDate": "2001-01-09",
+    "preferredFoot": "Left",
+    "country": {
+      "alpha2": "FR",
+      "alpha3": "FRA",
+      "name": "France",
+      "slug": "france"
+    },
+    "currentTeam": {
+      "id": 2690,
+      "name": "Parma"
+    },
+    "shirtNumber": 23,
+    "contractUntil": "2030-06-30",
+    "marketValue": {
+      "value": 3700000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/1486729",
+    "fetchedAt": "2026-12-20T23:08:45.240Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/1486729/image"
+  },
+  {
+    "id": 220223,
+    "name": "Andrea Belotti",
+    "shortName": "A. Belotti",
+    "position": "F",
+    "positionsDetailed": [
+      "ST"
+    ],
+    "heightCm": 181,
+    "birthDate": "1993-12-20",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "IT",
+      "alpha3": "ITA",
+      "name": "Italy",
+      "slug": "italy"
+    },
+    "currentTeam": {
+      "id": 2706,
+      "name": "Modena"
+    },
+    "shirtNumber": 11,
+    "contractUntil": "2027-06-30",
+    "marketValue": {
+      "value": 1400000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/220223",
+    "fetchedAt": "2026-12-20T23:08:46.475Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/220223/image"
+  },
+  {
+    "id": 351434,
+    "name": "Hassane Kamara",
+    "shortName": "H. Kamara",
+    "position": "M",
+    "positionsDetailed": [
+      "ML"
+    ],
+    "heightCm": 168,
+    "birthDate": "1994-03-05",
+    "preferredFoot": "Left",
+    "country": {
+      "alpha2": "CI",
+      "alpha3": "CIV",
+      "name": "Côte d'Ivoire",
+      "slug": "cote-divoire"
+    },
+    "currentTeam": {
+      "id": 2695,
+      "name": "Udinese"
+    },
+    "shirtNumber": 11,
+    "contractUntil": "2028-06-30",
+    "marketValue": {
+      "value": 3200000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/351434",
+    "fetchedAt": "2026-12-20T23:08:47.712Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/351434/image"
+  },
+  {
+    "id": 970998,
+    "name": "Patrizio Masini",
+    "shortName": "P. Masini",
+    "position": "M",
+    "positionsDetailed": [
+      "MC",
+      "DM"
+    ],
+    "heightCm": 182,
+    "birthDate": "2001-01-27",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "IT",
+      "alpha3": "ITA",
+      "name": "Italy",
+      "slug": "italy"
+    },
+    "currentTeam": {
+      "id": 2801,
+      "name": "Frosinone"
+    },
+    "shirtNumber": 73,
+    "contractUntil": "2027-06-30",
+    "marketValue": {
+      "value": 4800000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/970998",
+    "fetchedAt": "2026-12-20T23:08:48.929Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/970998/image"
+  },
+  {
+    "id": 2246841,
+    "name": "Latif Ouedraogo",
+    "shortName": "L. Ouedraogo",
+    "position": "D",
+    "positionsDetailed": [
+      "DL"
+    ],
+    "heightCm": 175,
+    "birthDate": "2007-10-23",
+    "preferredFoot": "Left",
+    "country": {
+      "alpha2": "BF",
+      "alpha3": "BFA",
+      "name": "Burkina Faso",
+      "slug": "burkina-faso"
+    },
+    "currentTeam": {
+      "id": 295403,
+      "name": "FC Rapid București"
+    },
+    "shirtNumber": 66,
+    "contractUntil": "2027-06-30",
+    "marketValue": {
+      "value": 1000000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/2246841",
+    "fetchedAt": "2026-12-20T23:08:50.355Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/2246841/image"
+  },
+  {
+    "id": 76132,
+    "name": "Milan Đurić",
+    "shortName": "M. Đurić",
+    "position": "F",
+    "positionsDetailed": [
+      "ST"
+    ],
+    "heightCm": 199,
+    "birthDate": "1990-05-22",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "BA",
+      "alpha3": "BIH",
+      "name": "Bosnia & Herzegovina",
+      "slug": "bosnia-and-herzegovina"
+    },
+    "currentTeam": {
+      "id": 2761,
+      "name": "Cremonese"
+    },
+    "shirtNumber": 11,
+    "contractUntil": "2027-06-30",
+    "marketValue": {
+      "value": 530000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/76132",
+    "fetchedAt": "2026-12-20T23:08:51.757Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/76132/image"
+  },
+  {
+    "id": 253391,
+    "name": "Lorenzo Montipò",
+    "shortName": "L. Montipò",
+    "position": "G",
+    "positionsDetailed": [
+      "GK"
+    ],
+    "heightCm": 191,
+    "birthDate": "1996-01-01",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "IT",
+      "alpha3": "ITA",
+      "name": "Italy",
+      "slug": "italy"
+    },
+    "currentTeam": {
+      "id": 2688,
+      "name": "Venezia"
+    },
+    "shirtNumber": 96,
+    "contractUntil": "2028-06-30",
+    "marketValue": {
+      "value": 1200000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/253391",
+    "fetchedAt": "2026-12-20T23:08:53.165Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/253391/image"
+  },
+  {
+    "id": 1526308,
+    "name": "Mamedi Doucoure",
+    "shortName": "M. Doucouré",
+    "position": "D",
+    "positionsDetailed": [
+      "DC",
+      "DR"
+    ],
+    "heightCm": 180,
+    "birthDate": "2007-01-19",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "FR",
+      "alpha3": "FRA",
+      "name": "France",
+      "slug": "france"
+    },
+    "currentTeam": {
+      "id": 2713,
+      "name": "Genoa"
+    },
+    "shirtNumber": 74,
+    "contractUntil": null,
+    "marketValue": {
+      "value": 390000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/1526308",
+    "fetchedAt": "2026-12-20T23:08:54.570Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/1526308/image"
+  },
+  {
+    "id": 2284001,
+    "name": "Brando Bettazzi",
+    "shortName": "B. Bettazzi",
+    "position": "M",
+    "positionsDetailed": null,
+    "heightCm": 178,
+    "birthDate": "2007-11-15",
+    "preferredFoot": "Left",
+    "country": {
+      "alpha2": "IT",
+      "alpha3": "ITA",
+      "name": "Italy",
+      "slug": "italy"
+    },
+    "currentTeam": {
+      "id": 2737,
+      "name": "Pisa"
+    },
+    "shirtNumber": 92,
+    "contractUntil": null,
+    "marketValue": {
+      "value": 160000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/2284001",
+    "fetchedAt": "2026-12-20T23:08:55.986Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/2284001/image"
+  },
+  {
+    "id": 797596,
+    "name": "Marius Marin",
+    "shortName": "M. Marin",
+    "position": "M",
+    "positionsDetailed": [
+      "MC",
+      "DM"
+    ],
+    "heightCm": 182,
+    "birthDate": "1998-08-30",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "RO",
+      "alpha3": "ROU",
+      "name": "Romania",
+      "slug": "romania"
+    },
+    "currentTeam": {
+      "id": 46332,
+      "name": "Al-Nasr Dubai"
+    },
+    "shirtNumber": 8,
+    "contractUntil": "2028-06-30",
+    "marketValue": {
+      "value": 2600000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/797596",
+    "fetchedAt": "2026-12-20T23:08:57.413Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/797596/image"
+  },
+  {
+    "id": 1615784,
+    "name": "Yael Trepy",
+    "shortName": "Y. Trepy",
+    "position": "F",
+    "positionsDetailed": [
+      "ST"
+    ],
+    "heightCm": 191,
+    "birthDate": "2006-01-01",
+    "preferredFoot": "Left",
+    "country": {
+      "alpha2": "FR",
+      "alpha3": "FRA",
+      "name": "France",
+      "slug": "france"
+    },
+    "currentTeam": {
+      "id": 2719,
+      "name": "Cagliari"
+    },
+    "shirtNumber": 19,
+    "contractUntil": "2030-06-30",
+    "marketValue": {
+      "value": 1900000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/1615784",
+    "fetchedAt": "2026-12-20T23:08:58.836Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/1615784/image"
+  },
+  {
+    "id": 989894,
+    "name": "Woyo Coulibaly",
+    "shortName": "W. Coulibaly",
+    "position": "D",
+    "positionsDetailed": [
+      "DR",
+      "DL"
+    ],
+    "heightCm": 188,
+    "birthDate": "1999-05-20",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "ML",
+      "alpha3": "MLI",
+      "name": "Mali",
+      "slug": "mali"
+    },
+    "currentTeam": {
+      "id": 31,
+      "name": "Leicester City"
+    },
+    "shirtNumber": 26,
+    "contractUntil": "2029-06-30",
+    "marketValue": {
+      "value": 1100000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/989894",
+    "fetchedAt": "2026-12-20T23:09:00.053Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/989894/image"
+  },
+  {
+    "id": 2049928,
+    "name": "Paul Mendy",
+    "shortName": "P. Mendy",
+    "position": "F",
+    "positionsDetailed": [
+      "ST"
+    ],
+    "heightCm": 196,
+    "birthDate": "2007-01-13",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "SN",
+      "alpha3": "SEN",
+      "name": "Senegal",
+      "slug": "senegal"
+    },
+    "currentTeam": {
+      "id": 2719,
+      "name": "Cagliari"
+    },
+    "shirtNumber": 31,
+    "contractUntil": "2032-06-30",
+    "marketValue": {
+      "value": 11500000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/2049928",
+    "fetchedAt": "2026-12-20T23:09:01.279Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/2049928/image"
+  },
+  {
+    "id": 945448,
+    "name": "Zé Pedro",
+    "shortName": "Zé Pedro",
+    "position": "D",
+    "positionsDetailed": [
+      "DC",
+      "DR"
+    ],
+    "heightCm": 187,
+    "birthDate": "1997-06-06",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "PT",
+      "alpha3": "PRT",
+      "name": "Portugal",
+      "slug": "portugal"
+    },
+    "currentTeam": {
+      "id": 2719,
+      "name": "Cagliari"
+    },
+    "shirtNumber": 2,
+    "contractUntil": "2028-06-30",
+    "marketValue": {
+      "value": 3200000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/945448",
+    "fetchedAt": "2026-12-20T23:09:02.487Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/945448/image"
+  },
+  {
+    "id": 352728,
+    "name": "Nikita Contini",
+    "shortName": "N. Contini",
+    "position": "G",
+    "positionsDetailed": [
+      "GK"
+    ],
+    "heightCm": 190,
+    "birthDate": "1996-05-21",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "IT",
+      "alpha3": "ITA",
+      "name": "Italy",
+      "slug": "italy"
+    },
+    "currentTeam": {
+      "id": 2714,
+      "name": "SSC Napoli"
+    },
+    "shirtNumber": 14,
+    "contractUntil": "2031-06-30",
+    "marketValue": {
+      "value": 390000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/352728",
+    "fetchedAt": "2026-12-20T23:09:03.908Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/352728/image"
+  },
+  {
+    "id": 1013041,
+    "name": "Nicolò Cavuoti",
+    "shortName": "N. Cavuoti",
+    "position": "M",
+    "positionsDetailed": [
+      "MC",
+      "AM"
+    ],
+    "heightCm": 178,
+    "birthDate": "2003-04-04",
+    "preferredFoot": "Left",
+    "country": {
+      "alpha2": "IT",
+      "alpha3": "ITA",
+      "name": "Italy",
+      "slug": "italy"
+    },
+    "currentTeam": {
+      "id": 2725,
+      "name": "Catania FC"
+    },
+    "shirtNumber": 18,
+    "contractUntil": "2027-06-30",
+    "marketValue": {
+      "value": 405000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/1013041",
+    "fetchedAt": "2026-12-20T23:09:05.432Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/1013041/image"
+  },
+  {
+    "id": 1643838,
+    "name": "Jacopo Grossi",
+    "shortName": "J. Grossi",
+    "position": "M",
+    "positionsDetailed": [
+      "MC"
+    ],
+    "heightCm": 178,
+    "birthDate": "2006-10-06",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "IT",
+      "alpha3": "ITA",
+      "name": "Italy",
+      "slug": "italy"
+    },
+    "currentTeam": {
+      "id": 258972,
+      "name": "AC Trento"
+    },
+    "shirtNumber": 73,
+    "contractUntil": "2027-06-30",
+    "marketValue": {
+      "value": 465000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/1643838",
+    "fetchedAt": "2026-12-20T23:09:06.847Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/1643838/image"
+  },
+  {
+    "id": 1618552,
+    "name": "Simone Lottici Tessadri",
+    "shortName": "S. Lottici Tessadri",
+    "position": "M",
+    "positionsDetailed": [
+      "DM",
+      "MC"
+    ],
+    "heightCm": 181,
+    "birthDate": "2006-06-30",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "IT",
+      "alpha3": "ITA",
+      "name": "Italy",
+      "slug": "italy"
+    },
+    "currentTeam": {
+      "id": 2761,
+      "name": "Cremonese"
+    },
+    "shirtNumber": 8,
+    "contractUntil": "2029-06-30",
+    "marketValue": {
+      "value": 815000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/1618552",
+    "fetchedAt": "2026-12-20T23:09:08.269Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/1618552/image"
+  },
+  {
+    "id": 108673,
+    "name": "Nicolae Stanciu",
+    "shortName": "N. Stanciu",
+    "position": "M",
+    "positionsDetailed": [
+      "AM",
+      "MC"
+    ],
+    "heightCm": 171,
+    "birthDate": "1993-05-07",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "RO",
+      "alpha3": "ROU",
+      "name": "Romania",
+      "slug": "romania"
+    },
+    "currentTeam": {
+      "id": 474992,
+      "name": "Dalian Yingbo FC"
+    },
+    "shirtNumber": 10,
+    "contractUntil": "2026-12-31",
+    "marketValue": {
+      "value": 1600000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/108673",
+    "fetchedAt": "2026-12-20T23:09:09.477Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/108673/image"
+  },
+  {
+    "id": 1923599,
+    "name": "Antonio Arena",
+    "shortName": "A. Arena",
+    "position": "F",
+    "positionsDetailed": [
+      "ST"
+    ],
+    "heightCm": 188,
+    "birthDate": "2009-02-10",
+    "preferredFoot": "Left",
+    "country": {
+      "alpha2": "IT",
+      "alpha3": "ITA",
+      "name": "Italy",
+      "slug": "italy"
+    },
+    "currentTeam": {
+      "id": 2702,
+      "name": "AS Roma"
+    },
+    "shirtNumber": 68,
+    "contractUntil": "2028-06-30",
+    "marketValue": {
+      "value": 4200000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/1923599",
+    "fetchedAt": "2026-12-20T23:09:10.703Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/1923599/image"
+  },
+  {
+    "id": 1152477,
+    "name": "Ioan Vermesan",
+    "shortName": "I. Vermesan",
+    "position": "F",
+    "positionsDetailed": [
+      "ST"
+    ],
+    "heightCm": 185,
+    "birthDate": "2006-10-18",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "RO",
+      "alpha3": "ROU",
+      "name": "Romania",
+      "slug": "romania"
+    },
+    "currentTeam": {
+      "id": 3115,
+      "name": "Widzew Łódź"
+    },
+    "shirtNumber": 90,
+    "contractUntil": "2027-06-30",
+    "marketValue": {
+      "value": 775000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/1152477",
+    "fetchedAt": "2026-12-20T23:09:12.117Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/1152477/image"
+  },
+  {
+    "id": 869888,
+    "name": "Alessio Zerbin",
+    "shortName": "A. Zerbin",
+    "position": "F",
+    "positionsDetailed": [
+      "LW",
+      "MR"
+    ],
+    "heightCm": 182,
+    "birthDate": "1999-03-03",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "IT",
+      "alpha3": "ITA",
+      "name": "Italy",
+      "slug": "italy"
+    },
+    "currentTeam": {
+      "id": 2801,
+      "name": "Frosinone"
+    },
+    "shirtNumber": 24,
+    "contractUntil": "2029-06-30",
+    "marketValue": {
+      "value": 2200000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/869888",
+    "fetchedAt": "2026-12-20T23:09:13.553Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/869888/image"
+  },
+  {
+    "id": 1485292,
+    "name": "Pedro Felipe",
+    "shortName": "P. Felipe",
+    "position": "D",
+    "positionsDetailed": [
+      "DC"
+    ],
+    "heightCm": 190,
+    "birthDate": "2004-05-23",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "BR",
+      "alpha3": "BRA",
+      "name": "Brazil",
+      "slug": "brazil"
+    },
+    "currentTeam": {
+      "id": 2835,
+      "name": "Real Racing Club"
+    },
+    "shirtNumber": 22,
+    "contractUntil": "2030-06-30",
+    "marketValue": {
+      "value": 3100000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/1485292",
+    "fetchedAt": "2026-12-20T23:09:17.745Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/1485292/image"
+  },
+  {
+    "id": 1417034,
+    "name": "Alessandro Romano",
+    "shortName": "A. Romano",
+    "position": "M",
+    "positionsDetailed": [
+      "MC",
+      "DM"
+    ],
+    "heightCm": 180,
+    "birthDate": "2006-06-17",
+    "preferredFoot": "Left",
+    "country": {
+      "alpha2": "IT",
+      "alpha3": "ITA",
+      "name": "Italy",
+      "slug": "italy"
+    },
+    "currentTeam": {
+      "id": 2719,
+      "name": "Cagliari"
+    },
+    "shirtNumber": 4,
+    "contractUntil": "2027-06-30",
+    "marketValue": {
+      "value": 14600000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/1417034",
+    "fetchedAt": "2026-12-20T23:09:18.991Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/1417034/image"
+  },
+  {
+    "id": 1922473,
+    "name": "Daniel Denoon",
+    "shortName": "D. Denoon",
+    "position": "D",
+    "positionsDetailed": [
+      "DC"
+    ],
+    "heightCm": 187,
+    "birthDate": "2004-01-28",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "CH",
+      "alpha3": "CHE",
+      "name": "Switzerland",
+      "slug": "switzerland"
+    },
+    "currentTeam": {
+      "id": 2737,
+      "name": "Pisa"
+    },
+    "shirtNumber": 44,
+    "contractUntil": "2029-06-30",
+    "marketValue": {
+      "value": 455000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/1922473",
+    "fetchedAt": "2026-12-20T23:09:20.413Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/1922473/image"
+  },
+  {
+    "id": 150611,
+    "name": "Nícolas",
+    "shortName": "Nícolas",
+    "position": "G",
+    "positionsDetailed": [
+      "GK"
+    ],
+    "heightCm": 190,
+    "birthDate": "1988-04-12",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "BR",
+      "alpha3": "BRA",
+      "name": "Brazil",
+      "slug": "brazil"
+    },
+    "currentTeam": {
+      "id": 2712,
+      "name": "SSC Bari"
+    },
+    "shirtNumber": 48,
+    "contractUntil": "2027-06-30",
+    "marketValue": {
+      "value": 54000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/150611",
+    "fetchedAt": "2026-12-20T23:09:21.910Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/150611/image"
+  },
+  {
+    "id": 2205650,
+    "name": "Cheveyo Mul-Balentien",
+    "shortName": "C. Mul",
+    "position": "F",
+    "positionsDetailed": null,
+    "heightCm": 189,
+    "birthDate": "2006-12-18",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "SR",
+      "alpha3": "SUR",
+      "name": "Suriname",
+      "slug": "suriname"
+    },
+    "currentTeam": {
+      "id": 530559,
+      "name": "Milan Futuro U23"
+    },
+    "shirtNumber": 25,
+    "contractUntil": "2030-06-30",
+    "marketValue": {
+      "value": 970000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/2205650",
+    "fetchedAt": "2026-12-20T23:09:23.329Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/2205650/image"
+  },
+  {
+    "id": 960080,
+    "name": "Boulaye Dia",
+    "shortName": "B. Dia",
+    "position": "F",
+    "positionsDetailed": [
+      "ST",
+      "AM"
+    ],
+    "heightCm": 180,
+    "birthDate": "1996-11-16",
+    "preferredFoot": "Both",
+    "country": {
+      "alpha2": "SN",
+      "alpha3": "SEN",
+      "name": "Senegal",
+      "slug": "senegal"
+    },
+    "currentTeam": {
+      "id": 1658,
+      "name": "Stade Rennais"
+    },
+    "shirtNumber": 11,
+    "contractUntil": "2027-06-30",
+    "marketValue": {
+      "value": 5800000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/960080",
+    "fetchedAt": "2026-12-20T23:09:24.552Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/960080/image"
+  },
+  {
+    "id": 1822931,
+    "name": "Matteo Lavelli",
+    "shortName": "M. Lavelli",
+    "position": "F",
+    "positionsDetailed": [
+      "ST"
+    ],
+    "heightCm": 185,
+    "birthDate": "2006-12-08",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "IT",
+      "alpha3": "ITA",
+      "name": "Italy",
+      "slug": "italy"
+    },
+    "currentTeam": {
+      "id": 1110631,
+      "name": "Inter U23"
+    },
+    "shirtNumber": 45,
+    "contractUntil": "2029-06-30",
+    "marketValue": {
+      "value": 1700000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/1822931",
+    "fetchedAt": "2026-12-20T23:09:25.762Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/1822931/image"
+  },
+  {
+    "id": 2158647,
+    "name": "Alessandro Cardinali",
+    "shortName": "A. Cardinali",
+    "position": "M",
+    "positionsDetailed": [
+      "LW"
+    ],
+    "heightCm": 181,
+    "birthDate": "2006-03-02",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "IT",
+      "alpha3": "ITA",
+      "name": "Italy",
+      "slug": "italy"
+    },
+    "currentTeam": {
+      "id": 2735,
+      "name": "Spezia Calcio"
+    },
+    "shirtNumber": 11,
+    "contractUntil": "2027-06-30",
+    "marketValue": {
+      "value": 420000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/2158647",
+    "fetchedAt": "2026-12-20T23:09:27.171Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/2158647/image"
+  },
+  {
+    "id": 1838644,
+    "name": "Christian Frangella",
+    "shortName": "C. Frangella",
+    "position": "M",
+    "positionsDetailed": [
+      "MC"
+    ],
+    "heightCm": null,
+    "birthDate": "2006-11-25",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "IT",
+      "alpha3": "ITA",
+      "name": "Italy",
+      "slug": "italy"
+    },
+    "currentTeam": {
+      "id": 826807,
+      "name": "Sassuolo U20"
+    },
+    "shirtNumber": 28,
+    "contractUntil": "2028-06-30",
+    "marketValue": {
+      "value": 290000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/1838644",
+    "fetchedAt": "2026-12-20T23:09:28.644Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/1838644/image"
+  },
+  {
+    "id": 1494096,
+    "name": "Francesco Coppola",
+    "shortName": "F. Coppola",
+    "position": "D",
+    "positionsDetailed": [
+      "DC"
+    ],
+    "heightCm": 195,
+    "birthDate": "2005-04-11",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "IT",
+      "alpha3": "ITA",
+      "name": "Italy",
+      "slug": "italy"
+    },
+    "currentTeam": {
+      "id": 2737,
+      "name": "Pisa"
+    },
+    "shirtNumber": 26,
+    "contractUntil": "2029-06-30",
+    "marketValue": {
+      "value": 3100000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/1494096",
+    "fetchedAt": "2026-12-20T23:09:30.075Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/1494096/image"
+  },
+  {
+    "id": 259995,
+    "name": "Adam Masina",
+    "shortName": "A. Masina",
+    "position": "D",
+    "positionsDetailed": [
+      "DC",
+      "DL",
+      "DR"
+    ],
+    "heightCm": 189,
+    "birthDate": "1994-01-02",
+    "preferredFoot": "Left",
+    "country": {
+      "alpha2": "MA",
+      "alpha3": "MAR",
+      "name": "Morocco",
+      "slug": "morocco"
+    },
+    "currentTeam": {
+      "id": 241802,
+      "name": "No team"
+    },
+    "shirtNumber": 11,
+    "contractUntil": null,
+    "marketValue": null,
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/259995",
+    "fetchedAt": "2026-12-20T23:09:31.484Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/259995/image"
+  },
+  {
+    "id": 1910444,
+    "name": "Tommaso Macchioni",
+    "shortName": "T. Macchioni",
+    "position": "D",
+    "positionsDetailed": [
+      "DC"
+    ],
+    "heightCm": 192,
+    "birthDate": "2006-04-04",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "IT",
+      "alpha3": "ITA",
+      "name": "Italy",
+      "slug": "italy"
+    },
+    "currentTeam": {
+      "id": 2745,
+      "name": "Carrarese"
+    },
+    "shirtNumber": 5,
+    "contractUntil": "2027-06-30",
+    "marketValue": {
+      "value": 370000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/1910444",
+    "fetchedAt": "2026-12-20T23:09:32.898Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/1910444/image"
+  },
+  {
+    "id": 2199322,
+    "name": "Andrea Le Borgne",
+    "shortName": "A. Le Borgne",
+    "position": "M",
+    "positionsDetailed": [
+      "DM"
+    ],
+    "heightCm": 189,
+    "birthDate": "2006-07-27",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "FR",
+      "alpha3": "FRA",
+      "name": "France",
+      "slug": "france"
+    },
+    "currentTeam": {
+      "id": 2701,
+      "name": "Hellas Verona"
+    },
+    "shirtNumber": 17,
+    "contractUntil": "2027-06-30",
+    "marketValue": {
+      "value": 4099999,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/2199322",
+    "fetchedAt": "2026-12-20T23:09:34.125Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/2199322/image"
+  },
+  {
+    "id": 1605324,
+    "name": "Joi Xheto Nuredini",
+    "shortName": "J. Nuredini",
+    "position": "F",
+    "positionsDetailed": [
+      "ST"
+    ],
+    "heightCm": 188,
+    "birthDate": "2007-08-05",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "AL",
+      "alpha3": "ALB",
+      "name": "Albania",
+      "slug": "albania"
+    },
+    "currentTeam": {
+      "id": 2713,
+      "name": "Genoa"
+    },
+    "shirtNumber": 86,
+    "contractUntil": "2029-06-30",
+    "marketValue": {
+      "value": 1100000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/1605324",
+    "fetchedAt": "2026-12-20T23:09:35.541Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/1605324/image"
+  },
+  {
+    "id": 1474846,
+    "name": "Junior Ajayi",
+    "shortName": "J. Ajayi",
+    "position": "F",
+    "positionsDetailed": [
+      "ST"
+    ],
+    "heightCm": 183,
+    "birthDate": "2004-09-11",
+    "preferredFoot": "Right",
+    "country": {
+      "alpha2": "CI",
+      "alpha3": "CIV",
+      "name": "Côte d'Ivoire",
+      "slug": "cote-divoire"
+    },
+    "currentTeam": {
+      "id": 53857,
+      "name": "Casertana FC"
+    },
+    "shirtNumber": 14,
+    "contractUntil": "2027-06-30",
+    "marketValue": {
+      "value": 260000,
+      "currency": "EUR"
+    },
+    "sourceUrl": "https://www.sofascore.com/api/v1/player/1474846",
+    "fetchedAt": "2026-12-20T23:09:36.951Z",
+    "photoUrl": "https://img.sofascore.com/api/v1/player/1474846/image"
   }
 ]
