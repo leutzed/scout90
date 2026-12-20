@@ -1075,6 +1075,52 @@
       ],
       "search": "dados/segunda-division-uruguai-2026-543a7631f80a1104/indice.json",
       "country": "uy"
+    },
+    {
+      "competition": "MLS (cobertura parcial)",
+      "season": "2026",
+      "path": "dados/mls-2026-asa/consolidado.json",
+      "originals": [
+        {
+          "name": "01-xgoals.json",
+          "path": "dados/mls-2026-asa/originais/01-xgoals.json"
+        },
+        {
+          "name": "02-xpass.json",
+          "path": "dados/mls-2026-asa/originais/02-xpass.json"
+        },
+        {
+          "name": "03-players.json",
+          "path": "dados/mls-2026-asa/originais/03-players.json"
+        },
+        {
+          "name": "04-teams.json",
+          "path": "dados/mls-2026-asa/originais/04-teams.json"
+        },
+        {
+          "name": "05-games.json",
+          "path": "dados/mls-2026-asa/originais/05-games.json"
+        }
+      ],
+      "search": "dados/mls-2026-asa/indice.json",
+      "country": "us",
+      "status": "partial",
+      "source": {
+        "name": "American Soccer Analysis",
+        "url": "https://www.americansocceranalysis.com/",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseEvidence": "https://github.com/American-Soccer-Analysis/itscalledsoccer-r#overview",
+        "stage": "Regular Season",
+        "seasonEnd": "2026-11-07",
+        "retrieved": "2026-12-20",
+        "coverage": "partial-metrics",
+        "games": 510,
+        "teams": 30,
+        "records": 915,
+        "distinctPlayers": 878,
+        "notes": "Assistências primárias. Jogos conforme count_games do endpoint de passes. IDs numéricos derivados de IDs ASA, que são preservados em sourceId. Métricas indisponíveis permanecem ausentes."
+      }
     }
   ]
 }
