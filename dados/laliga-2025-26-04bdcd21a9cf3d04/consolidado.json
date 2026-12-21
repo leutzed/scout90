@@ -16768,7 +16768,9 @@
           "name": "Javier Olaizola",
           "shortName": "J. Olaizola",
           "position": "D",
-          "positionsDetailed": null,
+          "positionsDetailed": [
+            "CB"
+          ],
           "heightCm": 185,
           "birthDate": "2007-03-15",
           "preferredFoot": "Left",
@@ -16790,7 +16792,10 @@
           },
           "sourceUrl": "https://www.sofascore.com/api/v1/player/2282845",
           "fetchedAt": "2026-11-28T17:04:48.136Z",
-          "photoUrl": "https://img.sofascore.com/api/v1/player/2282845/image"
+          "photoUrl": "https://img.sofascore.com/api/v1/player/2282845/image",
+          "dataSources": {
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q139814307"
+          }
         }
       },
       "team": {

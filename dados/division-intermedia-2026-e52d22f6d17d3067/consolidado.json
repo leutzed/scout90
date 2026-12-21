@@ -650,10 +650,12 @@
           "dataSources": {
             "birthDate": "https://www.wikidata.org/wiki/Q105611692",
             "heightCm": "https://www.wikidata.org/wiki/Q105611692",
-            "country": "https://www.wikidata.org/wiki/Q105611692"
+            "country": "https://www.wikidata.org/wiki/Q105611692",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 1098305,
-          "name": "Daniel Ruiz"
+          "name": "Daniel Ruiz",
+          "shortName": "Ruiz"
         }
       },
       "team": {
@@ -2195,6 +2197,23 @@
           "shortNameTranslation": {
             "ar": "ف. دافالوس",
             "ru": "В. Давалос"
+          }
+        },
+        "profile": {
+          "id": 147283,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "position": "https://www.wikidata.org/wiki/Q16298908",
+            "birthDate": "https://www.wikidata.org/wiki/Q16298908",
+            "country": "https://www.wikidata.org/wiki/Q16298908"
+          },
+          "shortName": "V. Dávalos",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.665Z",
+          "position": "M",
+          "birthDate": "1991-02-03",
+          "country": {
+            "alpha2": "PY"
           }
         }
       },
@@ -4862,6 +4881,15 @@
             "ar": "س. فيلاجر",
             "ru": "С. Виллагра"
           }
+        },
+        "profile": {
+          "id": 846683,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "C. Villagra",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.668Z"
         }
       },
       "team": {
@@ -16280,10 +16308,16 @@
           "dataSources": {
             "heightCm": "https://www.wikidata.org/wiki/Q21066728",
             "country": "https://www.wikidata.org/wiki/Q21066728",
-            "countryBasis": "sporting national association"
+            "countryBasis": "sporting national association",
+            "position": "https://www.wikidata.org/wiki/Q21066728",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q21066728"
           },
           "id": 247039,
-          "name": "Juan Patiño"
+          "name": "Juan Patiño",
+          "position": "D",
+          "positionsDetailed": [
+            "CB"
+          ]
         }
       },
       "team": {
@@ -18171,6 +18205,15 @@
             "ar": "غ. مانزور",
             "ru": "Г. Мансур"
           }
+        },
+        "profile": {
+          "id": 2167582,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "G. Manzur",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.676Z"
         }
       },
       "team": {
@@ -28708,6 +28751,15 @@
             "ar": "أ. أوفيدو",
             "ru": "А. Овьедо"
           }
+        },
+        "profile": {
+          "id": 1015319,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Antonio",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.672Z"
         }
       },
       "team": {
@@ -32649,11 +32701,13 @@
             "position": "https://www.wikidata.org/wiki/Q116879637",
             "birthDate": "https://www.wikidata.org/wiki/Q116879637",
             "country": "https://www.wikidata.org/wiki/Q116879637",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 922783,
           "name": "Wilson Ibarrola",
-          "position": "D"
+          "position": "D",
+          "shortName": "Ibarrola"
         }
       },
       "team": {
@@ -37053,10 +37107,16 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q113959529",
           "fetchedAt": "2026-12-04T01:47:05.486Z",
           "dataSources": {
-            "birthDate": "https://www.wikidata.org/wiki/Q113959529"
+            "birthDate": "https://www.wikidata.org/wiki/Q113959529",
+            "position": "https://www.wikidata.org/wiki/Q113959529",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q113959529"
           },
           "id": 886622,
-          "name": "José Verdún"
+          "name": "José Verdún",
+          "position": "F",
+          "positionsDetailed": [
+            "ST"
+          ]
         }
       },
       "team": {
@@ -60668,11 +60728,13 @@
           "fetchedAt": "2026-12-04T01:47:49.480Z",
           "dataSources": {
             "position": "https://www.wikidata.org/wiki/Q64746423",
-            "birthDate": "https://www.wikidata.org/wiki/Q64746423"
+            "birthDate": "https://www.wikidata.org/wiki/Q64746423",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 982184,
           "name": "Orlando Colman",
-          "position": "M"
+          "position": "M",
+          "shortName": "Colmán"
         }
       },
       "team": {

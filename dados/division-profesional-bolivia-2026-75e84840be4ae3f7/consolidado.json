@@ -476,6 +476,25 @@
             "hi": "एफ. सॉसेडो",
             "ru": "Ф. Сауседо"
           }
+        },
+        "profile": {
+          "id": 127947,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "position": "https://www.wikidata.org/wiki/Q5444921",
+            "heightCm": "https://www.wikidata.org/wiki/Q5444921",
+            "birthDate": "https://www.wikidata.org/wiki/Q5444921",
+            "country": "https://www.wikidata.org/wiki/Q5444921"
+          },
+          "shortName": "Saucedo",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.665Z",
+          "position": "M",
+          "heightCm": 172,
+          "birthDate": "1990-03-15",
+          "country": {
+            "alpha2": "BO"
+          }
         }
       },
       "team": {
@@ -1953,11 +1972,13 @@
             "birthDate": "https://www.wikidata.org/wiki/Q14900210",
             "heightCm": "https://www.wikidata.org/wiki/Q14900210",
             "country": "https://www.wikidata.org/wiki/Q14900210",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 1020187,
           "name": "Matías Abisab",
-          "position": "M"
+          "position": "M",
+          "shortName": "Abisab"
         }
       },
       "team": {
@@ -2080,6 +2101,23 @@
           "shortNameTranslation": {
             "ar": "أ. برافو",
             "ru": "А. Браво"
+          }
+        },
+        "profile": {
+          "id": 556880,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "position": "https://www.wikidata.org/wiki/Q16297907",
+            "birthDate": "https://www.wikidata.org/wiki/Q16297907",
+            "country": "https://www.wikidata.org/wiki/Q16297907"
+          },
+          "shortName": "Bravo",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.666Z",
+          "position": "M",
+          "birthDate": "1984-09-15",
+          "country": {
+            "alpha2": "AR"
           }
         }
       },
@@ -2223,11 +2261,13 @@
             "birthDate": "https://www.wikidata.org/wiki/Q102051876",
             "heightCm": "https://www.wikidata.org/wiki/Q102051876",
             "country": "https://www.wikidata.org/wiki/Q102051876",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 805360,
           "name": "Erwin Junior Sánchez",
-          "position": "M"
+          "position": "M",
+          "shortName": "Sánchez"
         }
       },
       "team": {
@@ -2627,11 +2667,13 @@
             "position": "https://www.wikidata.org/wiki/Q24053872",
             "birthDate": "https://www.wikidata.org/wiki/Q24053872",
             "country": "https://www.wikidata.org/wiki/Q24053872",
-            "countryBasis": "sporting national association"
+            "countryBasis": "sporting national association",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 588626,
           "name": "Daniel Porozo",
-          "position": "F"
+          "position": "F",
+          "shortName": "Porozo"
         }
       },
       "team": {
@@ -2892,11 +2934,13 @@
             "position": "https://www.wikidata.org/wiki/Q15096789",
             "birthDate": "https://www.wikidata.org/wiki/Q15096789",
             "heightCm": "https://www.wikidata.org/wiki/Q15096789",
-            "country": "https://www.wikidata.org/wiki/Q15096789"
+            "country": "https://www.wikidata.org/wiki/Q15096789",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 328879,
           "name": "Willie",
-          "position": "F"
+          "position": "F",
+          "shortName": "Willie"
         }
       },
       "team": {
@@ -3327,10 +3371,12 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q112605695",
           "fetchedAt": "2026-12-04T01:48:45.908Z",
           "dataSources": {
-            "birthDate": "https://www.wikidata.org/wiki/Q112605695"
+            "birthDate": "https://www.wikidata.org/wiki/Q112605695",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 1147180,
-          "name": "Rai Lima"
+          "name": "Rai Lima",
+          "shortName": "Lima"
         }
       },
       "team": {
@@ -3599,6 +3645,15 @@
             "hi": "आर. रामालो",
             "ru": "Р. Рамальо"
           }
+        },
+        "profile": {
+          "id": 163161,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "R. Ramallo",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.665Z"
         }
       },
       "team": {
@@ -4263,10 +4318,12 @@
           "fetchedAt": "2026-12-04T01:47:53.402Z",
           "dataSources": {
             "birthDate": "https://www.wikidata.org/wiki/Q99968336",
-            "heightCm": "https://www.wikidata.org/wiki/Q99968336"
+            "heightCm": "https://www.wikidata.org/wiki/Q99968336",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 989392,
-          "name": "Roberto Hinojosa"
+          "name": "Roberto Hinojosa",
+          "shortName": "Hinojoza"
         }
       },
       "team": {
@@ -4770,11 +4827,13 @@
             "position": "https://www.wikidata.org/wiki/Q5797566",
             "birthDate": "https://www.wikidata.org/wiki/Q5797566",
             "heightCm": "https://www.wikidata.org/wiki/Q5797566",
-            "country": "https://www.wikidata.org/wiki/Q5797566"
+            "country": "https://www.wikidata.org/wiki/Q5797566",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 790161,
           "name": "Dairon Asprilla",
-          "position": "M"
+          "position": "M",
+          "shortName": "Asprilla"
         }
       },
       "team": {
@@ -5184,6 +5243,21 @@
           "shortNameTranslation": {
             "ar": "خ. ماراود",
             "ru": "Х. Марауде"
+          }
+        },
+        "profile": {
+          "id": 2023729,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "birthDate": "https://www.wikidata.org/wiki/Q138802483",
+            "country": "https://www.wikidata.org/wiki/Q138802483"
+          },
+          "shortName": "Maraude",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.676Z",
+          "birthDate": "2008-02-12",
+          "country": {
+            "alpha2": "BO"
           }
         }
       },
@@ -6419,6 +6493,23 @@
             "ar": "رافينها",
             "ru": "Рафиња"
           }
+        },
+        "profile": {
+          "id": 1476548,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "position": "https://www.wikidata.org/wiki/Q120775881",
+            "birthDate": "https://www.wikidata.org/wiki/Q120775881",
+            "country": "https://www.wikidata.org/wiki/Q120775881"
+          },
+          "shortName": "Rafinha",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.675Z",
+          "position": "M",
+          "birthDate": "1991-12-20",
+          "country": {
+            "alpha2": "BR"
+          }
         }
       },
       "team": {
@@ -7038,6 +7129,15 @@
             "ar": "ج. برنال",
             "ru": "Х. Берналь"
           }
+        },
+        "profile": {
+          "id": 1177044,
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q130286175"
+          },
+          "birthDate": "2003-02-01",
+          "sourceUrl": "https://www.wikidata.org/wiki/Q130286175",
+          "fetchedAt": "2026-12-21T01:24:45.376Z"
         }
       },
       "team": {
@@ -7177,11 +7277,13 @@
             "position": "https://www.wikidata.org/wiki/Q122313328",
             "birthDate": "https://www.wikidata.org/wiki/Q122313328",
             "heightCm": "https://www.wikidata.org/wiki/Q122313328",
-            "country": "https://www.wikidata.org/wiki/Q122313328"
+            "country": "https://www.wikidata.org/wiki/Q122313328",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 975103,
           "name": "Marcelo Suárez",
-          "position": "D"
+          "position": "D",
+          "shortName": "Suárez"
         }
       },
       "team": {
@@ -7316,10 +7418,12 @@
           "dataSources": {
             "birthDate": "https://www.wikidata.org/wiki/Q133190649",
             "country": "https://www.wikidata.org/wiki/Q133190649",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 1521676,
-          "name": "Leonardo Viviani"
+          "name": "Leonardo Viviani",
+          "shortName": "Viviani"
         }
       },
       "team": {
@@ -7441,6 +7545,21 @@
           "shortNameTranslation": {
             "ar": "ب. غاليندو",
             "ru": "П. Галиндо"
+          }
+        },
+        "profile": {
+          "id": 877531,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "birthDate": "https://www.wikidata.org/wiki/Q131343969",
+            "country": "https://www.wikidata.org/wiki/Q131343969"
+          },
+          "shortName": "Galindo",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.669Z",
+          "birthDate": "1995-04-13",
+          "country": {
+            "alpha2": "BO"
           }
         }
       },
@@ -8357,6 +8476,15 @@
             "ar": "ف. كارديناس",
             "ru": "Ф. Карденас"
           }
+        },
+        "profile": {
+          "id": 954360,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "I. Cárdenas",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.670Z"
         }
       },
       "team": {
@@ -8616,11 +8744,13 @@
             "position": "https://www.wikidata.org/wiki/Q124313172",
             "birthDate": "https://www.wikidata.org/wiki/Q124313172",
             "country": "https://www.wikidata.org/wiki/Q124313172",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 1169072,
           "name": "Luis Caicedo",
-          "position": "D"
+          "position": "D",
+          "shortName": "Caicedo"
         }
       },
       "team": {
@@ -9014,6 +9144,25 @@
             "ar": "ب. أزوغ",
             "ru": "П. Азогуэ"
           }
+        },
+        "profile": {
+          "id": 247125,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "position": "https://www.wikidata.org/wiki/Q10556593",
+            "heightCm": "https://www.wikidata.org/wiki/Q10556593",
+            "birthDate": "https://www.wikidata.org/wiki/Q10556593",
+            "country": "https://www.wikidata.org/wiki/Q10556593"
+          },
+          "shortName": "Azogue",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.665Z",
+          "position": "M",
+          "heightCm": 176,
+          "birthDate": "1994-12-06",
+          "country": {
+            "alpha2": "BO"
+          }
         }
       },
       "team": {
@@ -9140,6 +9289,21 @@
             "bn": "এফ. নাভা",
             "hi": "एफ. नवा",
             "ru": "Ф. Нава"
+          }
+        },
+        "profile": {
+          "id": 1464254,
+          "dataSources": {
+            "heightCm": "https://www.wikidata.org/wiki/Q121463453",
+            "birthDate": "https://www.wikidata.org/wiki/Q121463453",
+            "country": "https://www.wikidata.org/wiki/Q121463453"
+          },
+          "heightCm": 186,
+          "sourceUrl": "https://www.wikidata.org/wiki/Q121463453",
+          "fetchedAt": "2026-12-21T01:24:45.376Z",
+          "birthDate": "2004-06-08",
+          "country": {
+            "alpha2": "BO"
           }
         }
       },
@@ -9667,6 +9831,25 @@
             "bn": "এক্স. আরিয়াগা",
             "hi": "एक्स. एरेगा",
             "ru": "К. Арреага"
+          }
+        },
+        "profile": {
+          "id": 846550,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "position": "https://www.wikidata.org/wiki/Q19406042",
+            "heightCm": "https://www.wikidata.org/wiki/Q19406042",
+            "birthDate": "https://www.wikidata.org/wiki/Q19406042",
+            "country": "https://www.wikidata.org/wiki/Q19406042"
+          },
+          "shortName": "Arreaga",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.668Z",
+          "position": "D",
+          "heightCm": 183,
+          "birthDate": "1994-09-28",
+          "country": {
+            "alpha2": "EC"
           }
         }
       },
@@ -11349,6 +11532,17 @@
             "ar": "أ. بيخارانو",
             "ru": "А. Бехарано"
           }
+        },
+        "profile": {
+          "id": 131615,
+          "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q4714490",
+            "birthDate": "https://www.wikidata.org/wiki/Q4714490"
+          },
+          "position": "M",
+          "sourceUrl": "https://www.wikidata.org/wiki/Q4714490",
+          "fetchedAt": "2026-12-21T01:19:52.879Z",
+          "birthDate": "1984-06-21"
         }
       },
       "team": {
@@ -11758,10 +11952,18 @@
           "dataSources": {
             "birthDate": "https://www.wikidata.org/wiki/Q122311583",
             "heightCm": "https://www.wikidata.org/wiki/Q122311583",
-            "country": "https://www.wikidata.org/wiki/Q122311583"
+            "country": "https://www.wikidata.org/wiki/Q122311583",
+            "shortName": "https://www.reep.football/downloads/",
+            "position": "https://www.wikidata.org/wiki/Q122311583",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q122311583"
           },
           "id": 1495631,
-          "name": "Héctor Cuellar"
+          "name": "Héctor Cuellar",
+          "shortName": "Cuellar",
+          "position": "D",
+          "positionsDetailed": [
+            "FB"
+          ]
         }
       },
       "team": {
@@ -12496,6 +12698,21 @@
             "ar": "خ. روجاس",
             "ru": "Х. Рохас"
           }
+        },
+        "profile": {
+          "id": 891849,
+          "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q62072415",
+            "birthDate": "https://www.wikidata.org/wiki/Q62072415",
+            "country": "https://www.wikidata.org/wiki/Q62072415"
+          },
+          "position": "M",
+          "sourceUrl": "https://www.wikidata.org/wiki/Q62072415",
+          "fetchedAt": "2026-12-21T01:24:45.376Z",
+          "birthDate": "1993-12-06",
+          "country": {
+            "alpha2": "BO"
+          }
         }
       },
       "team": {
@@ -12864,6 +13081,15 @@
             "ar": "ج. كونتريراس",
             "ru": "Х. Контрерас"
           }
+        },
+        "profile": {
+          "id": 994306,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Contreras",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.671Z"
         }
       },
       "team": {
@@ -14209,10 +14435,12 @@
           "dataSources": {
             "birthDate": "https://www.wikidata.org/wiki/Q110954636",
             "country": "https://www.wikidata.org/wiki/Q110954636",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 1093015,
-          "name": "Dario Torrico"
+          "name": "Dario Torrico",
+          "shortName": "Torrico"
         }
       },
       "team": {
@@ -14335,6 +14563,25 @@
           "shortNameTranslation": {
             "ar": "غ. كريستالدو",
             "ru": "Г. Кристальдо"
+          }
+        },
+        "profile": {
+          "id": 75655,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "position": "https://www.wikidata.org/wiki/Q3779941",
+            "heightCm": "https://www.wikidata.org/wiki/Q3779941",
+            "birthDate": "https://www.wikidata.org/wiki/Q3779941",
+            "country": "https://www.wikidata.org/wiki/Q3779941"
+          },
+          "shortName": "Cristaldo",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.664Z",
+          "position": "M",
+          "heightCm": 170,
+          "birthDate": "1989-05-31",
+          "country": {
+            "alpha2": "PY"
           }
         }
       },
@@ -14460,6 +14707,15 @@
             "ar": "م. ماماني",
             "ru": "М. Мамани"
           }
+        },
+        "profile": {
+          "id": 2110328,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "M. Mamani",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.676Z"
         }
       },
       "team": {
@@ -14581,6 +14837,25 @@
           "shortNameTranslation": {
             "ar": "س. مصطفى",
             "ru": "С. Мустафа"
+          }
+        },
+        "profile": {
+          "id": 875243,
+          "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q28942516",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q28942516",
+            "birthDate": "https://www.wikidata.org/wiki/Q28942516",
+            "country": "https://www.wikidata.org/wiki/Q28942516"
+          },
+          "position": "G",
+          "sourceUrl": "https://www.wikidata.org/wiki/Q28942516",
+          "fetchedAt": "2026-12-21T01:19:52.879Z",
+          "positionsDetailed": [
+            "GK"
+          ],
+          "birthDate": "1989-11-26",
+          "country": {
+            "alpha2": "BO"
           }
         }
       },
@@ -15108,11 +15383,13 @@
             "birthDate": "https://www.wikidata.org/wiki/Q76760216",
             "heightCm": "https://www.wikidata.org/wiki/Q76760216",
             "country": "https://www.wikidata.org/wiki/Q76760216",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 885539,
           "name": "Joffré Escobar",
-          "position": "F"
+          "position": "F",
+          "shortName": "Escobar"
         }
       },
       "team": {
@@ -15756,10 +16033,16 @@
           "dataSources": {
             "birthDate": "https://www.wikidata.org/wiki/Q19577524",
             "country": "https://www.wikidata.org/wiki/Q19577524",
-            "countryBasis": "sporting national association"
+            "countryBasis": "sporting national association",
+            "position": "https://www.wikidata.org/wiki/Q19577524",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q19577524"
           },
           "id": 249333,
-          "name": "Pablo Pedraza"
+          "name": "Pablo Pedraza",
+          "position": "D",
+          "positionsDetailed": [
+            "CB"
+          ]
         }
       },
       "team": {
@@ -16534,6 +16817,15 @@
             "ar": "ر. بيروزو",
             "ru": "Р. Перозо"
           }
+        },
+        "profile": {
+          "id": 926539,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "R. Perozo",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.670Z"
         }
       },
       "team": {
@@ -16771,6 +17063,15 @@
             "ar": "أ. توريس",
             "ru": "А. Торрес"
           }
+        },
+        "profile": {
+          "id": 1184172,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Torres",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.674Z"
         }
       },
       "team": {
@@ -16892,6 +17193,21 @@
           "shortNameTranslation": {
             "ar": "خ. لوفيرا",
             "ru": "Х. Ловера"
+          }
+        },
+        "profile": {
+          "id": 856508,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "birthDate": "https://www.wikidata.org/wiki/Q115475910",
+            "country": "https://www.wikidata.org/wiki/Q115475910"
+          },
+          "shortName": "Lovera",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.668Z",
+          "birthDate": "1997-04-18",
+          "country": {
+            "alpha2": "BO"
           }
         }
       },
@@ -17445,6 +17761,15 @@
             "ar": "إ. مونتيرو",
             "ru": "Э. Монтейро"
           }
+        },
+        "profile": {
+          "id": 1870190,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "E. Cuellar Montero",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.676Z"
         }
       },
       "team": {
@@ -17862,11 +18187,13 @@
             "position": "https://www.wikidata.org/wiki/Q124308751",
             "birthDate": "https://www.wikidata.org/wiki/Q124308751",
             "heightCm": "https://www.wikidata.org/wiki/Q124308751",
-            "country": "https://www.wikidata.org/wiki/Q124308751"
+            "country": "https://www.wikidata.org/wiki/Q124308751",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 1116477,
           "name": "Pablo Vaca",
-          "position": "D"
+          "position": "D",
+          "shortName": "Vaca"
         }
       },
       "team": {
@@ -18008,11 +18335,13 @@
             "position": "https://www.wikidata.org/wiki/Q51048453",
             "birthDate": "https://www.wikidata.org/wiki/Q51048453",
             "heightCm": "https://www.wikidata.org/wiki/Q51048453",
-            "country": "https://www.wikidata.org/wiki/Q51048453"
+            "country": "https://www.wikidata.org/wiki/Q51048453",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 927209,
           "name": "John García",
-          "position": "M"
+          "position": "M",
+          "shortName": "García"
         }
       },
       "team": {
@@ -18665,6 +18994,21 @@
             "ar": "إ. ريستريبو",
             "ru": "Э. Рестрепо"
           }
+        },
+        "profile": {
+          "id": 925172,
+          "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q43984451",
+            "birthDate": "https://www.wikidata.org/wiki/Q43984451",
+            "country": "https://www.wikidata.org/wiki/Q43984451"
+          },
+          "position": "D",
+          "sourceUrl": "https://www.wikidata.org/wiki/Q43984451",
+          "fetchedAt": "2026-12-21T01:19:52.879Z",
+          "birthDate": "1996-12-19",
+          "country": {
+            "alpha2": "CO"
+          }
         }
       },
       "team": {
@@ -18788,6 +19132,15 @@
             "ar": "ر. ميراندا",
             "ru": "Р. Миранда"
           }
+        },
+        "profile": {
+          "id": 1184218,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Rafael",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.674Z"
         }
       },
       "team": {
@@ -19194,11 +19547,13 @@
             "position": "https://www.wikidata.org/wiki/Q126374610",
             "birthDate": "https://www.wikidata.org/wiki/Q126374610",
             "heightCm": "https://www.wikidata.org/wiki/Q126374610",
-            "country": "https://www.wikidata.org/wiki/Q126374610"
+            "country": "https://www.wikidata.org/wiki/Q126374610",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 1116671,
           "name": "Lucas Chávez",
-          "position": "M"
+          "position": "M",
+          "shortName": "Chávez"
         }
       },
       "team": {
@@ -19335,11 +19690,13 @@
             "position": "https://www.wikidata.org/wiki/Q58011222",
             "birthDate": "https://www.wikidata.org/wiki/Q58011222",
             "heightCm": "https://www.wikidata.org/wiki/Q58011222",
-            "country": "https://www.wikidata.org/wiki/Q58011222"
+            "country": "https://www.wikidata.org/wiki/Q58011222",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 1117512,
           "name": "Ramiro Cristobal",
-          "position": "M"
+          "position": "M",
+          "shortName": "Cristóbal"
         }
       },
       "team": {
@@ -19463,6 +19820,15 @@
             "ar": "إ. ترونكوسو",
             "ru": "Э. Тронкосо"
           }
+        },
+        "profile": {
+          "id": 1102016,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Enrique",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.673Z"
         }
       },
       "team": {
@@ -19737,10 +20103,12 @@
           "dataSources": {
             "birthDate": "https://www.wikidata.org/wiki/Q104696068",
             "country": "https://www.wikidata.org/wiki/Q104696068",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 1015631,
-          "name": "Auli Oliveros"
+          "name": "Auli Oliveros",
+          "shortName": "Oliveros"
         }
       },
       "team": {
@@ -19864,6 +20232,15 @@
             "ar": "م. ماسيل",
             "ru": "М. Макиель"
           }
+        },
+        "profile": {
+          "id": 932255,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "M. Maciel",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.670Z"
         }
       },
       "team": {
@@ -20263,11 +20640,13 @@
             "position": "https://www.wikidata.org/wiki/Q42759359",
             "birthDate": "https://www.wikidata.org/wiki/Q42759359",
             "country": "https://www.wikidata.org/wiki/Q42759359",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 850930,
           "name": "Rodrigo Rivas González",
-          "position": "F"
+          "position": "F",
+          "shortName": "Rodrigo"
         }
       },
       "team": {
@@ -20403,10 +20782,12 @@
           "dataSources": {
             "birthDate": "https://www.wikidata.org/wiki/Q106342115",
             "country": "https://www.wikidata.org/wiki/Q106342115",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 979289,
-          "name": "Jairo Thomas"
+          "name": "Jairo Thomas",
+          "shortName": "Thomas"
         }
       },
       "team": {
@@ -20530,6 +20911,15 @@
             "ar": "خ. أليباز",
             "ru": "Х. Алипас"
           }
+        },
+        "profile": {
+          "id": 1457550,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Alipaz",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.675Z"
         }
       },
       "team": {
@@ -20663,10 +21053,12 @@
           "dataSources": {
             "birthDate": "https://www.wikidata.org/wiki/Q105205128",
             "country": "https://www.wikidata.org/wiki/Q105205128",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 886545,
-          "name": "Angel Quiñonez"
+          "name": "Angel Quiñonez",
+          "shortName": "Quiñónez"
         }
       },
       "team": {
@@ -20912,6 +21304,25 @@
           "shortNameTranslation": {
             "ar": "ر. كاردوزو",
             "ru": "Р. Кардозо"
+          }
+        },
+        "profile": {
+          "id": 64982,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "position": "https://www.wikidata.org/wiki/Q2009562",
+            "heightCm": "https://www.wikidata.org/wiki/Q2009562",
+            "birthDate": "https://www.wikidata.org/wiki/Q2009562",
+            "country": "https://www.wikidata.org/wiki/Q2009562"
+          },
+          "shortName": "Cardozo",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.664Z",
+          "position": "M",
+          "heightCm": 171,
+          "birthDate": "1990-02-14",
+          "country": {
+            "alpha2": "BO"
           }
         }
       },
@@ -21190,11 +21601,17 @@
             "birthDate": "https://www.wikidata.org/wiki/Q2477893",
             "heightCm": "https://www.wikidata.org/wiki/Q2477893",
             "country": "https://www.wikidata.org/wiki/Q2477893",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q2477893"
           },
           "id": 122667,
           "name": "Julián Velázquez",
-          "position": "D"
+          "position": "D",
+          "shortName": "Velázquez",
+          "positionsDetailed": [
+            "CB"
+          ]
         }
       },
       "team": {
@@ -21564,6 +21981,15 @@
             "ar": "م. فيريل",
             "ru": "М. Феррел"
           }
+        },
+        "profile": {
+          "id": 962853,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Ferrel",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.670Z"
         }
       },
       "team": {
@@ -21973,10 +22399,12 @@
             "birthDate": "https://www.wikidata.org/wiki/Q91333107",
             "heightCm": "https://www.wikidata.org/wiki/Q91333107",
             "country": "https://www.wikidata.org/wiki/Q91333107",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 1008536,
-          "name": "Marc Enoumba"
+          "name": "Marc Enoumba",
+          "shortName": "Enoumba"
         }
       },
       "team": {
@@ -23513,6 +23941,19 @@
             "ar": "ه. ليانوس",
             "ru": "Х. Леанос"
           }
+        },
+        "profile": {
+          "id": 846381,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "country": "https://www.wikidata.org/wiki/Q106725196"
+          },
+          "shortName": "Leaños",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.668Z",
+          "country": {
+            "alpha2": "AR"
+          }
         }
       },
       "team": {
@@ -23654,11 +24095,13 @@
             "position": "https://www.wikidata.org/wiki/Q2017783",
             "birthDate": "https://www.wikidata.org/wiki/Q2017783",
             "heightCm": "https://www.wikidata.org/wiki/Q2017783",
-            "country": "https://www.wikidata.org/wiki/Q2017783"
+            "country": "https://www.wikidata.org/wiki/Q2017783",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 162707,
           "name": "Alejandro Chumacero",
-          "position": "M"
+          "position": "M",
+          "shortName": "Chumacero"
         }
       },
       "team": {
@@ -23904,6 +24347,15 @@
             "ar": "ر. سيمييس",
             "ru": "Р. Симойнс"
           }
+        },
+        "profile": {
+          "id": 1981514,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Melgar",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.676Z"
         }
       },
       "team": {
@@ -24026,6 +24478,19 @@
           "shortNameTranslation": {
             "ar": "إ. كوندوري",
             "ru": "Э. Кондори"
+          }
+        },
+        "profile": {
+          "id": 934002,
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q106342460",
+            "country": "https://www.wikidata.org/wiki/Q106342460"
+          },
+          "birthDate": "1997-05-31",
+          "sourceUrl": "https://www.wikidata.org/wiki/Q106342460",
+          "fetchedAt": "2026-12-21T01:19:52.880Z",
+          "country": {
+            "alpha2": "BO"
           }
         }
       },
@@ -26090,11 +26555,13 @@
             "position": "https://www.wikidata.org/wiki/Q47493790",
             "birthDate": "https://www.wikidata.org/wiki/Q47493790",
             "country": "https://www.wikidata.org/wiki/Q47493790",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 973552,
           "name": "Iván Vidaurre",
-          "position": "M"
+          "position": "M",
+          "shortName": "Vidaurre"
         }
       },
       "team": {
@@ -26229,11 +26696,13 @@
             "position": "https://www.wikidata.org/wiki/Q59151219",
             "birthDate": "https://www.wikidata.org/wiki/Q59151219",
             "country": "https://www.wikidata.org/wiki/Q59151219",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 830085,
           "name": "Alex Rambal",
-          "position": "D"
+          "position": "D",
+          "shortName": "Rambal"
         }
       },
       "team": {
@@ -26356,6 +26825,23 @@
           "shortNameTranslation": {
             "ar": "خ. لينسينا",
             "ru": "Х. Ленсинас"
+          }
+        },
+        "profile": {
+          "id": 345747,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "position": "https://www.wikidata.org/wiki/Q28503653",
+            "birthDate": "https://www.wikidata.org/wiki/Q28503653",
+            "country": "https://www.wikidata.org/wiki/Q28503653"
+          },
+          "shortName": "Lencinas",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.665Z",
+          "position": "D",
+          "birthDate": "1988-05-11",
+          "country": {
+            "alpha2": "AR"
           }
         }
       },
@@ -26480,6 +26966,21 @@
           "shortNameTranslation": {
             "ar": "س. فيلاميل",
             "ru": "С. Виллами́ль"
+          }
+        },
+        "profile": {
+          "id": 1184148,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "birthDate": "https://www.wikidata.org/wiki/Q136027905",
+            "country": "https://www.wikidata.org/wiki/Q136027905"
+          },
+          "shortName": "Villamíl",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.674Z",
+          "birthDate": "1994-12-14",
+          "country": {
+            "alpha2": "BO"
           }
         }
       },
@@ -27019,11 +27520,13 @@
             "birthDate": "https://www.wikidata.org/wiki/Q104598099",
             "heightCm": "https://www.wikidata.org/wiki/Q104598099",
             "country": "https://www.wikidata.org/wiki/Q104598099",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 941449,
           "name": "Gerardo Maximiliano Gómez",
-          "position": "M"
+          "position": "M",
+          "shortName": "M. Gómez"
         }
       },
       "team": {
@@ -27757,6 +28260,15 @@
             "ar": "أ. ليانو",
             "ru": "А. Льяно"
           }
+        },
+        "profile": {
+          "id": 1495597,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Llano",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.675Z"
         }
       },
       "team": {
@@ -28252,6 +28764,15 @@
             "ar": "أ. مورينو",
             "ru": "А. Морено"
           }
+        },
+        "profile": {
+          "id": 1189877,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Andrés",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.674Z"
         }
       },
       "team": {
@@ -28389,11 +28910,13 @@
             "birthDate": "https://www.wikidata.org/wiki/Q103615840",
             "heightCm": "https://www.wikidata.org/wiki/Q103615840",
             "country": "https://www.wikidata.org/wiki/Q103615840",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 985020,
           "name": "Luis Demiquel",
-          "position": "D"
+          "position": "D",
+          "shortName": "Demiquel"
         }
       },
       "team": {
@@ -28808,6 +29331,23 @@
             "ar": "م. أفيليس",
             "ru": "М. Авилес"
           }
+        },
+        "profile": {
+          "id": 838877,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "position": "https://www.wikidata.org/wiki/Q23641990",
+            "birthDate": "https://www.wikidata.org/wiki/Q23641990",
+            "country": "https://www.wikidata.org/wiki/Q23641990"
+          },
+          "shortName": "Avilés",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.668Z",
+          "position": "M",
+          "birthDate": "1987-06-05",
+          "country": {
+            "alpha2": "VE"
+          }
         }
       },
       "team": {
@@ -28946,11 +29486,13 @@
             "birthDate": "https://www.wikidata.org/wiki/Q33126411",
             "heightCm": "https://www.wikidata.org/wiki/Q33126411",
             "country": "https://www.wikidata.org/wiki/Q33126411",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 887156,
           "name": "Luis Alí",
-          "position": "F"
+          "position": "F",
+          "shortName": "Alí"
         }
       },
       "team": {
@@ -29073,6 +29615,25 @@
           "shortNameTranslation": {
             "ar": "ل. أوترمين",
             "ru": "Л. Отормин"
+          }
+        },
+        "profile": {
+          "id": 358676,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "position": "https://www.wikidata.org/wiki/Q16301433",
+            "heightCm": "https://www.wikidata.org/wiki/Q16301433",
+            "birthDate": "https://www.wikidata.org/wiki/Q16301433",
+            "country": "https://www.wikidata.org/wiki/Q16301433"
+          },
+          "shortName": "Otormín",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.666Z",
+          "position": "F",
+          "heightCm": 176,
+          "birthDate": "1996-07-30",
+          "country": {
+            "alpha2": "UY"
           }
         }
       },
@@ -29213,11 +29774,13 @@
             "position": "https://www.wikidata.org/wiki/Q15708590",
             "birthDate": "https://www.wikidata.org/wiki/Q15708590",
             "heightCm": "https://www.wikidata.org/wiki/Q15708590",
-            "country": "https://www.wikidata.org/wiki/Q15708590"
+            "country": "https://www.wikidata.org/wiki/Q15708590",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 247115,
           "name": "Danny Bejarano",
-          "position": "M"
+          "position": "M",
+          "shortName": "Bejarano"
         }
       },
       "team": {
@@ -29341,6 +29904,15 @@
             "ar": "ه. كاردوسو",
             "ru": "У. Кардозо"
           }
+        },
+        "profile": {
+          "id": 1836576,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Rudnei",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.676Z"
         }
       },
       "team": {
@@ -29607,6 +30179,23 @@
             "ar": "ل. باربوزا",
             "ru": "Л. Барбоза"
           }
+        },
+        "profile": {
+          "id": 249285,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "position": "https://www.wikidata.org/wiki/Q6701044",
+            "birthDate": "https://www.wikidata.org/wiki/Q6701044",
+            "country": "https://www.wikidata.org/wiki/Q6701044"
+          },
+          "shortName": "L. Barboza",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.665Z",
+          "position": "D",
+          "birthDate": "1993-04-02",
+          "country": {
+            "alpha2": "BO"
+          }
         }
       },
       "team": {
@@ -29729,6 +30318,15 @@
             "ar": "س. سيفيريشي",
             "ru": "С. Севериче"
           }
+        },
+        "profile": {
+          "id": 1184185,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Severiche",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.674Z"
         }
       },
       "team": {
@@ -29856,6 +30454,17 @@
             "hi": "सी. मेनाचो",
             "ru": "С. Меначо"
           }
+        },
+        "profile": {
+          "id": 944161,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "birthDate": "https://www.wikidata.org/wiki/Q60842384"
+          },
+          "shortName": "Menacho",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.670Z",
+          "birthDate": "1999-08-09"
         }
       },
       "team": {
@@ -29979,6 +30588,15 @@
             "ar": "خ. أوريلانا",
             "ru": "Х. Орельяна"
           }
+        },
+        "profile": {
+          "id": 874470,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Orellana",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.669Z"
         }
       },
       "team": {
@@ -30101,6 +30719,21 @@
           "shortNameTranslation": {
             "ar": "د. هويوس",
             "ru": "Д. Хойос"
+          }
+        },
+        "profile": {
+          "id": 147560,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "birthDate": "https://www.wikidata.org/wiki/Q115195895",
+            "country": "https://www.wikidata.org/wiki/Q115195895"
+          },
+          "shortName": "Hoyos",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.665Z",
+          "birthDate": "1992-09-29",
+          "country": {
+            "alpha2": "BO"
           }
         }
       },
@@ -30347,6 +30980,25 @@
           "shortNameTranslation": {
             "ar": "م. رينغيل",
             "ru": "М. Ранхель"
+          }
+        },
+        "profile": {
+          "id": 1103938,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "position": "https://www.wikidata.org/wiki/Q6012876",
+            "heightCm": "https://www.wikidata.org/wiki/Q6012876",
+            "birthDate": "https://www.wikidata.org/wiki/Q6012876",
+            "country": "https://www.wikidata.org/wiki/Q6012876"
+          },
+          "shortName": "Rangel",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.673Z",
+          "position": "F",
+          "heightCm": 186,
+          "birthDate": "1991-03-08",
+          "country": {
+            "alpha2": "CO"
           }
         }
       },
@@ -30962,6 +31614,25 @@
             "ar": "خ. فيلا",
             "ru": "Х. Вила"
           }
+        },
+        "profile": {
+          "id": 1184221,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "position": "https://www.wikidata.org/wiki/Q141496697",
+            "heightCm": "https://www.wikidata.org/wiki/Q141496697",
+            "birthDate": "https://www.wikidata.org/wiki/Q141496697",
+            "country": "https://www.wikidata.org/wiki/Q141496697"
+          },
+          "shortName": "Vila",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.674Z",
+          "position": "D",
+          "heightCm": 183,
+          "birthDate": "1996-01-15",
+          "country": {
+            "alpha2": "AR"
+          }
         }
       },
       "team": {
@@ -31098,11 +31769,13 @@
             "position": "https://www.wikidata.org/wiki/Q10948555",
             "birthDate": "https://www.wikidata.org/wiki/Q10948555",
             "heightCm": "https://www.wikidata.org/wiki/Q10948555",
-            "country": "https://www.wikidata.org/wiki/Q10948555"
+            "country": "https://www.wikidata.org/wiki/Q10948555",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 311400,
           "name": "Hugo Dorrego",
-          "position": "M"
+          "position": "M",
+          "shortName": "Dorrego"
         }
       },
       "team": {
@@ -31350,6 +32023,23 @@
           "shortNameTranslation": {
             "ar": "ج. باري",
             "ru": "Д. Пари"
+          }
+        },
+        "profile": {
+          "id": 2085953,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "heightCm": "https://www.wikidata.org/wiki/Q137709563",
+            "birthDate": "https://www.wikidata.org/wiki/Q137709563",
+            "country": "https://www.wikidata.org/wiki/Q137709563"
+          },
+          "shortName": "Arce",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.676Z",
+          "heightCm": 169,
+          "birthDate": "2006-01-07",
+          "country": {
+            "alpha2": "BO"
           }
         }
       },
@@ -31750,11 +32440,13 @@
             "birthDate": "https://www.wikidata.org/wiki/Q16300466",
             "heightCm": "https://www.wikidata.org/wiki/Q16300466",
             "country": "https://www.wikidata.org/wiki/Q16300466",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 1017019,
           "name": "Bayron Garcés",
-          "position": "F"
+          "position": "F",
+          "shortName": "Garcés"
         }
       },
       "team": {
@@ -32550,6 +33242,15 @@
             "ar": "د. دا سيلفا",
             "ru": "Д. Силва"
           }
+        },
+        "profile": {
+          "id": 1798584,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Dener",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.676Z"
         }
       },
       "team": {
@@ -32673,6 +33374,15 @@
             "ar": "ر. بوستوس",
             "ru": "Р. Бустос"
           }
+        },
+        "profile": {
+          "id": 1114100,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Bustos",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.673Z"
         }
       },
       "team": {
@@ -33206,6 +33916,15 @@
             "ar": "آر. بيريز",
             "ru": "Р. Переса"
           }
+        },
+        "profile": {
+          "id": 2330622,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "R. Pérez",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.677Z"
         }
       },
       "team": {
@@ -34942,6 +35661,23 @@
           "shortNameTranslation": {
             "ar": "ت. ريبيرو"
           }
+        },
+        "profile": {
+          "id": 84604,
+          "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q15831199",
+            "heightCm": "https://www.wikidata.org/wiki/Q15831199",
+            "birthDate": "https://www.wikidata.org/wiki/Q15831199",
+            "country": "https://www.wikidata.org/wiki/Q15831199"
+          },
+          "position": "M",
+          "sourceUrl": "https://www.wikidata.org/wiki/Q15831199",
+          "fetchedAt": "2026-12-21T01:19:52.881Z",
+          "heightCm": 176,
+          "birthDate": "1985-01-23",
+          "country": {
+            "alpha2": "BR"
+          }
         }
       },
       "team": {
@@ -35076,10 +35812,12 @@
           "dataSources": {
             "birthDate": "https://www.wikidata.org/wiki/Q132130006",
             "country": "https://www.wikidata.org/wiki/Q132130006",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 1471233,
-          "name": "Damian Medina"
+          "name": "Damian Medina",
+          "shortName": "Medina"
         }
       },
       "team": {
@@ -35207,6 +35945,17 @@
             "hi": "बी. पोवेदा",
             "ru": "Б. Поведa"
           }
+        },
+        "profile": {
+          "id": 1169063,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "birthDate": "https://www.wikidata.org/wiki/Q130012939"
+          },
+          "shortName": "Poveda",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.674Z",
+          "birthDate": "2003-10-22"
         }
       },
       "team": {
@@ -35331,6 +36080,15 @@
             "ar": "خ. هيريرا",
             "ru": "Х. Эррера"
           }
+        },
+        "profile": {
+          "id": 1017481,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "J. Herrera",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.672Z"
         }
       },
       "team": {
@@ -35454,6 +36212,15 @@
             "ar": "ر. ماراز",
             "ru": "Р. Марас"
           }
+        },
+        "profile": {
+          "id": 1184225,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Méndez",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.674Z"
         }
       },
       "team": {
@@ -35850,6 +36617,15 @@
             "ar": "د. بارو",
             "ru": "Д. Барро"
           }
+        },
+        "profile": {
+          "id": 2022514,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "D. Barro",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.676Z"
         }
       },
       "team": {
@@ -36117,10 +36893,12 @@
           "dataSources": {
             "birthDate": "https://www.wikidata.org/wiki/Q113005633",
             "country": "https://www.wikidata.org/wiki/Q113005633",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 805061,
-          "name": "Alan Mercado"
+          "name": "Alan Mercado",
+          "shortName": "Mercado"
         }
       },
       "team": {
@@ -36507,10 +37285,18 @@
           "dataSources": {
             "birthDate": "https://www.wikidata.org/wiki/Q579231",
             "heightCm": "https://www.wikidata.org/wiki/Q579231",
-            "country": "https://www.wikidata.org/wiki/Q579231"
+            "country": "https://www.wikidata.org/wiki/Q579231",
+            "shortName": "https://www.reep.football/downloads/",
+            "position": "https://www.wikidata.org/wiki/Q579231",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q579231"
           },
           "id": 42892,
-          "name": "Eliaquim Mangala"
+          "name": "Eliaquim Mangala",
+          "shortName": "Mangala",
+          "position": "D",
+          "positionsDetailed": [
+            "CB"
+          ]
         }
       },
       "team": {
@@ -38325,10 +39111,12 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q108165577",
           "fetchedAt": "2026-12-04T01:47:05.486Z",
           "dataSources": {
-            "birthDate": "https://www.wikidata.org/wiki/Q108165577"
+            "birthDate": "https://www.wikidata.org/wiki/Q108165577",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 886576,
-          "name": "Freddy Abastoflor"
+          "name": "Freddy Abastoflor",
+          "shortName": "Abastoflor"
         }
       },
       "team": {
@@ -38453,6 +39241,15 @@
             "ar": "أ. خراميف",
             "ru": "Д. Араухо"
           }
+        },
+        "profile": {
+          "id": 1157709,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Araujo",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.674Z"
         }
       },
       "team": {
@@ -39115,10 +39912,14 @@
           "dataSources": {
             "birthDate": "https://www.wikidata.org/wiki/Q60842407",
             "heightCm": "https://www.wikidata.org/wiki/Q60842407",
-            "country": "https://www.wikidata.org/wiki/Q60842407"
+            "country": "https://www.wikidata.org/wiki/Q60842407",
+            "shortName": "https://www.reep.football/downloads/",
+            "position": "https://www.wikidata.org/wiki/Q60842407"
           },
           "id": 1197049,
-          "name": "José María Carrasco"
+          "name": "José María Carrasco",
+          "shortName": "Carrasco",
+          "position": "D"
         }
       },
       "team": {
@@ -39398,10 +40199,14 @@
           "fetchedAt": "2026-12-04T06:50:16.247Z",
           "dataSources": {
             "position": "https://www.wikidata.org/wiki/Q59575959",
-            "positionsDetailed": "https://www.wikidata.org/wiki/Q59575959"
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q59575959",
+            "country": "https://www.wikidata.org/wiki/Q59575959"
           },
           "id": 790105,
-          "name": "Jesús Enrique Careaga"
+          "name": "Jesús Enrique Careaga",
+          "country": {
+            "alpha2": "BO"
+          }
         }
       },
       "team": {
@@ -39649,6 +40454,23 @@
           "shortNameTranslation": {
             "ar": "ن. فيلارويل",
             "ru": "Н. Вилларроэль"
+          }
+        },
+        "profile": {
+          "id": 1881693,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "heightCm": "https://www.wikidata.org/wiki/Q137724334",
+            "birthDate": "https://www.wikidata.org/wiki/Q137724334",
+            "country": "https://www.wikidata.org/wiki/Q137724334"
+          },
+          "shortName": "Villarroel",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.676Z",
+          "heightCm": 183,
+          "birthDate": "2007-09-17",
+          "country": {
+            "alpha2": "BO"
           }
         }
       },
@@ -40275,6 +41097,15 @@
             "ar": "أ. بريتو",
             "ru": "А. Брито"
           }
+        },
+        "profile": {
+          "id": 1495595,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "A. Brito",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.675Z"
         }
       },
       "team": {
@@ -40398,6 +41229,15 @@
             "ar": "أ. ميدينا",
             "ru": "А. Медина"
           }
+        },
+        "profile": {
+          "id": 1184168,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Medina",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.674Z"
         }
       },
       "team": {
@@ -40919,6 +41759,21 @@
             "ar": "ي. فاليخوس",
             "ru": "Й. Вальехос"
           }
+        },
+        "profile": {
+          "id": 941619,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "birthDate": "https://www.wikidata.org/wiki/Q133827571",
+            "country": "https://www.wikidata.org/wiki/Q133827571"
+          },
+          "shortName": "Vallejos",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.670Z",
+          "birthDate": "1995-04-03",
+          "country": {
+            "alpha2": "BO"
+          }
         }
       },
       "team": {
@@ -41182,6 +42037,15 @@
             "ar": "ك. فيديا",
             "ru": "К. Ведья"
           }
+        },
+        "profile": {
+          "id": 1591225,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "López",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.676Z"
         }
       },
       "team": {
@@ -41311,10 +42175,12 @@
           "sourceUrl": "https://www.wikidata.org/wiki/Q117054249",
           "fetchedAt": "2026-12-04T01:48:15.994Z",
           "dataSources": {
-            "birthDate": "https://www.wikidata.org/wiki/Q117054249"
+            "birthDate": "https://www.wikidata.org/wiki/Q117054249",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 1066910,
-          "name": "Bleiner Agrón"
+          "name": "Bleiner Agrón",
+          "shortName": "Agrón"
         }
       },
       "team": {
@@ -41960,14 +42826,16 @@
             "positionsDetailed": "https://www.wikidata.org/wiki/Q20164438",
             "birthDate": "https://www.wikidata.org/wiki/Q20164438",
             "country": "https://www.wikidata.org/wiki/Q20164438",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 816862,
           "name": "Denis Pinto",
           "position": "G",
           "positionsDetailed": [
             "GK"
-          ]
+          ],
+          "shortName": "Pinto"
         }
       },
       "team": {
@@ -42091,6 +42959,19 @@
           "shortNameTranslation": {
             "ar": "م. سوليس",
             "ru": "М. Солис"
+          }
+        },
+        "profile": {
+          "id": 922846,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "country": "https://www.wikidata.org/wiki/Q93660638"
+          },
+          "shortName": "Solís",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.670Z",
+          "country": {
+            "alpha2": "EC"
           }
         }
       },
@@ -42229,11 +43110,13 @@
             "birthDate": "https://www.wikidata.org/wiki/Q17477938",
             "heightCm": "https://www.wikidata.org/wiki/Q17477938",
             "country": "https://www.wikidata.org/wiki/Q17477938",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 385318,
           "name": "Yonatan Cabral",
-          "position": "D"
+          "position": "D",
+          "shortName": "Cabral"
         }
       },
       "team": {
@@ -42480,6 +43363,15 @@
             "ar": "م. بونيلا",
             "ru": "М. Бонилья"
           }
+        },
+        "profile": {
+          "id": 1189882,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Bonilla",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.674Z"
         }
       },
       "team": {
@@ -42981,6 +43873,15 @@
             "ar": "د. ميركادو",
             "ru": "Д. Меркадо"
           }
+        },
+        "profile": {
+          "id": 1878135,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Mercado",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.676Z"
         }
       },
       "team": {
@@ -43352,10 +44253,12 @@
           "dataSources": {
             "birthDate": "https://www.wikidata.org/wiki/Q106725405",
             "country": "https://www.wikidata.org/wiki/Q106725405",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 931638,
-          "name": "Luis Serrano"
+          "name": "Luis Serrano",
+          "shortName": "Serrano"
         }
       },
       "team": {
@@ -43725,6 +44628,23 @@
             "ar": "د. رودريغيز",
             "ru": "Д. Родригес"
           }
+        },
+        "profile": {
+          "id": 1592249,
+          "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q141505194",
+            "heightCm": "https://www.wikidata.org/wiki/Q141505194",
+            "birthDate": "https://www.wikidata.org/wiki/Q141505194",
+            "country": "https://www.wikidata.org/wiki/Q141505194"
+          },
+          "position": "D",
+          "sourceUrl": "https://www.wikidata.org/wiki/Q141505194",
+          "fetchedAt": "2026-12-21T01:24:45.376Z",
+          "heightCm": 175,
+          "birthDate": "2003-09-11",
+          "country": {
+            "alpha2": "BO"
+          }
         }
       },
       "team": {
@@ -43976,6 +44896,27 @@
             "hi": "बी. लोपेज़",
             "ru": "Б. Лопес"
           }
+        },
+        "profile": {
+          "id": 1099307,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "position": "https://www.wikidata.org/wiki/Q67081668",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q67081668",
+            "birthDate": "https://www.wikidata.org/wiki/Q67081668",
+            "country": "https://www.wikidata.org/wiki/Q67081668"
+          },
+          "shortName": "Brian",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.673Z",
+          "position": "D",
+          "positionsDetailed": [
+            "CB"
+          ],
+          "birthDate": "1999-11-20",
+          "country": {
+            "alpha2": "ES"
+          }
         }
       },
       "team": {
@@ -44223,6 +45164,15 @@
             "ar": "ج. ماندز",
             "ru": "Д. Мендес"
           }
+        },
+        "profile": {
+          "id": 1157702,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Méndez",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.674Z"
         }
       },
       "team": {
@@ -44470,6 +45420,15 @@
             "ar": "إ. فارغاس",
             "ru": "И. Варгас"
           }
+        },
+        "profile": {
+          "id": 1477486,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Israel",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.675Z"
         }
       },
       "team": {
@@ -44722,11 +45681,13 @@
             "birthDate": "https://www.wikidata.org/wiki/Q29995299",
             "heightCm": "https://www.wikidata.org/wiki/Q29995299",
             "country": "https://www.wikidata.org/wiki/Q29995299",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 874468,
           "name": "Ronaldo Monteiro",
-          "position": "F"
+          "position": "F",
+          "shortName": "Ronaldo"
         }
       },
       "team": {
@@ -44851,6 +45812,15 @@
             "ar": "خ. بارادا",
             "ru": "Х. Парада"
           }
+        },
+        "profile": {
+          "id": 991341,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Parada",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.671Z"
         }
       },
       "team": {
@@ -45098,6 +46068,23 @@
             "ar": "د. كاماتشو",
             "ru": "Д. Камачо"
           }
+        },
+        "profile": {
+          "id": 874465,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "position": "https://www.wikidata.org/wiki/Q64010695",
+            "birthDate": "https://www.wikidata.org/wiki/Q64010695",
+            "country": "https://www.wikidata.org/wiki/Q64010695"
+          },
+          "shortName": "Camacho",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.669Z",
+          "position": "M",
+          "birthDate": "1998-10-15",
+          "country": {
+            "alpha2": "BO"
+          }
         }
       },
       "team": {
@@ -45222,6 +46209,15 @@
             "ar": "م. أوكامبو",
             "ru": "М. Окампо"
           }
+        },
+        "profile": {
+          "id": 2558681,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Matheo",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.677Z"
         }
       },
       "team": {
@@ -45344,6 +46340,23 @@
           "shortNameTranslation": {
             "ar": "س. توريس",
             "ru": "С. Торрес"
+          }
+        },
+        "profile": {
+          "id": 878666,
+          "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q6122306",
+            "heightCm": "https://www.wikidata.org/wiki/Q6122306",
+            "birthDate": "https://www.wikidata.org/wiki/Q6122306",
+            "country": "https://www.wikidata.org/wiki/Q6122306"
+          },
+          "position": "D",
+          "sourceUrl": "https://www.wikidata.org/wiki/Q6122306",
+          "fetchedAt": "2026-12-21T01:20:01.642Z",
+          "heightCm": 180,
+          "birthDate": "1990-03-22",
+          "country": {
+            "alpha2": "BO"
           }
         }
       },
@@ -45487,11 +46500,13 @@
             "birthDate": "https://www.wikidata.org/wiki/Q21503385",
             "heightCm": "https://www.wikidata.org/wiki/Q21503385",
             "country": "https://www.wikidata.org/wiki/Q21503385",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 127827,
           "name": "Ronny Montero",
-          "position": "D"
+          "position": "D",
+          "shortName": "Montero"
         }
       },
       "team": {
@@ -46130,6 +47145,15 @@
             "ar": "ف. أغيلار",
             "ru": "Ф. Агиляр"
           }
+        },
+        "profile": {
+          "id": 1804962,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Aguilar",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.676Z"
         }
       },
       "team": {
@@ -46254,6 +47278,15 @@
             "ar": "خ. غوميز",
             "ru": "Х. Гомес"
           }
+        },
+        "profile": {
+          "id": 1895157,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "J. Gómez",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.676Z"
         }
       },
       "team": {
@@ -46501,6 +47534,15 @@
             "ar": "ف. لوبيز",
             "ru": "Ф. Лопес"
           }
+        },
+        "profile": {
+          "id": 1472627,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Francisco",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.675Z"
         }
       },
       "team": {
@@ -46748,6 +47790,15 @@
             "ar": "ف. غاتي",
             "ru": "Ф. Гатти"
           }
+        },
+        "profile": {
+          "id": 1096661,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Gatti",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.673Z"
         }
       },
       "team": {
@@ -47132,11 +48183,13 @@
             "position": "https://www.wikidata.org/wiki/Q657823",
             "birthDate": "https://www.wikidata.org/wiki/Q657823",
             "heightCm": "https://www.wikidata.org/wiki/Q657823",
-            "country": "https://www.wikidata.org/wiki/Q657823"
+            "country": "https://www.wikidata.org/wiki/Q657823",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 80934,
           "name": "Jonathan Cristaldo",
-          "position": "F"
+          "position": "F",
+          "shortName": "Cristaldo"
         }
       },
       "team": {
@@ -47404,6 +48457,15 @@
             "ar": "م. كوادياي",
             "ru": "М. Куадия"
           }
+        },
+        "profile": {
+          "id": 2192090,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Mario",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.677Z"
         }
       },
       "team": {
@@ -48440,6 +49502,15 @@
             "ar": "س. سوليز",
             "ru": "С. Солис"
           }
+        },
+        "profile": {
+          "id": 1878493,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Santiago",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.676Z"
         }
       },
       "team": {
@@ -48563,6 +49634,21 @@
           "shortNameTranslation": {
             "ar": "س. ألتاميرانو",
             "ru": "С. Альтамирано"
+          }
+        },
+        "profile": {
+          "id": 1484148,
+          "dataSources": {
+            "heightCm": "https://www.wikidata.org/wiki/Q137701321",
+            "birthDate": "https://www.wikidata.org/wiki/Q137701321",
+            "country": "https://www.wikidata.org/wiki/Q137701321"
+          },
+          "heightCm": 173,
+          "sourceUrl": "https://www.wikidata.org/wiki/Q137701321",
+          "fetchedAt": "2026-12-21T01:20:01.642Z",
+          "birthDate": "2006-05-09",
+          "country": {
+            "alpha2": "BO"
           }
         }
       },
@@ -49451,10 +50537,12 @@
           "dataSources": {
             "birthDate": "https://www.wikidata.org/wiki/Q127162628",
             "country": "https://www.wikidata.org/wiki/Q127162628",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 979780,
-          "name": "Carlos Andrés Chore"
+          "name": "Carlos Andrés Chore",
+          "shortName": "Chore"
         }
       },
       "team": {
@@ -51340,6 +52428,15 @@
             "ar": "ف. فاسكيز",
             "ru": "Ф. Васкес"
           }
+        },
+        "profile": {
+          "id": 1882633,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Fabricio",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.676Z"
         }
       },
       "team": {
@@ -51464,6 +52561,15 @@
             "ar": "دي. سيخاس",
             "ru": "Д. Сехас"
           }
+        },
+        "profile": {
+          "id": 2329773,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "D. Sejas",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.677Z"
         }
       },
       "team": {
@@ -52477,6 +53583,15 @@
             "ar": "م. سالازار",
             "ru": "М. Салазар"
           }
+        },
+        "profile": {
+          "id": 1468161,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Salazar",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.675Z"
         }
       },
       "team": {
@@ -52866,6 +53981,15 @@
             "ar": "د. غوتيريز",
             "ru": "Д. Гутиеррес"
           }
+        },
+        "profile": {
+          "id": 1197423,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Gutiérrez",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.674Z"
         }
       },
       "team": {
@@ -54633,11 +55757,13 @@
             "birthDate": "https://www.wikidata.org/wiki/Q16233646",
             "heightCm": "https://www.wikidata.org/wiki/Q16233646",
             "country": "https://www.wikidata.org/wiki/Q16233646",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 247121,
           "name": "Rodrigo Vargas",
-          "position": "F"
+          "position": "F",
+          "shortName": "Vargas"
         }
       },
       "team": {
@@ -54762,6 +55888,15 @@
             "ar": "ب. لوزا",
             "ru": "П. Лоса"
           }
+        },
+        "profile": {
+          "id": 1526625,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Loza",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.675Z"
         }
       },
       "team": {
@@ -54896,10 +56031,12 @@
           "dataSources": {
             "birthDate": "https://www.wikidata.org/wiki/Q116439989",
             "country": "https://www.wikidata.org/wiki/Q116439989",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 1116654,
-          "name": "Eduardo Álvarez"
+          "name": "Eduardo Álvarez",
+          "shortName": "Álvarez"
         }
       },
       "team": {
@@ -55022,6 +56159,23 @@
           "shortNameTranslation": {
             "ar": "أ. بالدوما",
             "ru": "О. Бальдома"
+          }
+        },
+        "profile": {
+          "id": 805218,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "position": "https://www.wikidata.org/wiki/Q35830701",
+            "heightCm": "https://www.wikidata.org/wiki/Q35830701",
+            "country": "https://www.wikidata.org/wiki/Q35830701"
+          },
+          "shortName": "Baldomar",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.667Z",
+          "position": "D",
+          "heightCm": 179,
+          "country": {
+            "alpha2": "BO"
           }
         }
       },
@@ -55146,6 +56300,15 @@
             "ar": "خ. بريثينو",
             "ru": "Х. Брисеньо"
           }
+        },
+        "profile": {
+          "id": 1147179,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Briceño",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.674Z"
         }
       },
       "team": {
@@ -56018,10 +57181,12 @@
           "dataSources": {
             "birthDate": "https://www.wikidata.org/wiki/Q132144218",
             "country": "https://www.wikidata.org/wiki/Q132144218",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 1484347,
-          "name": "Jairo Rojas"
+          "name": "Jairo Rojas",
+          "shortName": "Rojas"
         }
       },
       "team": {
@@ -56146,6 +57311,15 @@
             "ar": "أ. غارسيا",
             "ru": "А. Гарсия"
           }
+        },
+        "profile": {
+          "id": 1184165,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "García",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.674Z"
         }
       },
       "team": {
@@ -56269,6 +57443,15 @@
             "ar": "ل. بالما",
             "ru": "Л. Пальма"
           }
+        },
+        "profile": {
+          "id": 1187243,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "L. Palma",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.674Z"
         }
       },
       "team": {
@@ -56526,11 +57709,13 @@
           "dataSources": {
             "position": "https://www.wikidata.org/wiki/Q57313818",
             "birthDate": "https://www.wikidata.org/wiki/Q57313818",
-            "heightCm": "https://www.wikidata.org/wiki/Q57313818"
+            "heightCm": "https://www.wikidata.org/wiki/Q57313818",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 941087,
           "name": "Hernán Tifner",
-          "position": "M"
+          "position": "M",
+          "shortName": "Hernán"
         }
       },
       "team": {
@@ -56769,6 +57954,15 @@
             "ar": "ف. رودريغيز",
             "ru": "Ф. Родригес"
           }
+        },
+        "profile": {
+          "id": 805447,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Rodríguez",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.667Z"
         }
       },
       "team": {
@@ -57272,10 +58466,12 @@
           "dataSources": {
             "birthDate": "https://www.wikidata.org/wiki/Q116382227",
             "country": "https://www.wikidata.org/wiki/Q116382227",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 1177432,
-          "name": "Juan Magallanes"
+          "name": "Juan Magallanes",
+          "shortName": "Magallanes"
         }
       },
       "team": {
@@ -57399,6 +58595,23 @@
           "shortNameTranslation": {
             "ar": "س. غويرا",
             "ru": "С. Герра"
+          }
+        },
+        "profile": {
+          "id": 868702,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "position": "https://www.wikidata.org/wiki/Q28816040",
+            "birthDate": "https://www.wikidata.org/wiki/Q28816040",
+            "country": "https://www.wikidata.org/wiki/Q28816040"
+          },
+          "shortName": "Guerra",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.669Z",
+          "position": "M",
+          "birthDate": "1992-09-14",
+          "country": {
+            "alpha2": "BO"
           }
         }
       },
@@ -57908,11 +59121,13 @@
             "position": "https://www.wikidata.org/wiki/Q62686169",
             "birthDate": "https://www.wikidata.org/wiki/Q62686169",
             "country": "https://www.wikidata.org/wiki/Q62686169",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 941421,
           "name": "Francisco Nouet",
-          "position": "F"
+          "position": "F",
+          "shortName": "Francisco"
         }
       },
       "team": {
@@ -58678,6 +59893,15 @@
             "ar": "ي. كالي",
             "ru": "Я. Калье"
           }
+        },
+        "profile": {
+          "id": 1863798,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Calle",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.676Z"
         }
       },
       "team": {
@@ -59596,6 +60820,15 @@
             "ar": "أ. ماندي",
             "ru": "А. Сейманди"
           }
+        },
+        "profile": {
+          "id": 873807,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "A. Seimandi",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.669Z"
         }
       },
       "team": {
@@ -60356,6 +61589,15 @@
             "ar": "ل. أمارال",
             "ru": "Р. Лутковский"
           }
+        },
+        "profile": {
+          "id": 1972791,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Rafael",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.676Z"
         }
       },
       "team": {
@@ -60605,6 +61847,15 @@
             "ar": "خ. بينتو",
             "ru": "Х. Пинто"
           }
+        },
+        "profile": {
+          "id": 2071030,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Pinto",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.676Z"
         }
       },
       "team": {
@@ -60854,6 +62105,15 @@
             "ar": "ل. رودريغيز",
             "ru": "Л. Родригес"
           }
+        },
+        "profile": {
+          "id": 1108720,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Rodríguez",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.673Z"
         }
       },
       "team": {
@@ -61226,6 +62486,15 @@
             "ar": "ل. سواريز",
             "ru": "Л. Суарез"
           }
+        },
+        "profile": {
+          "id": 2569291,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "L. Suarez",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.677Z"
         }
       },
       "team": {
@@ -61864,6 +63133,15 @@
             "ar": "ه. باديا",
             "ru": "Х. Падилья"
           }
+        },
+        "profile": {
+          "id": 1184186,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Hallysson",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.674Z"
         }
       },
       "team": {
@@ -62374,11 +63652,13 @@
             "birthDate": "https://www.wikidata.org/wiki/Q60842409",
             "heightCm": "https://www.wikidata.org/wiki/Q60842409",
             "country": "https://www.wikidata.org/wiki/Q60842409",
-            "countryBasis": "citizenship"
+            "countryBasis": "citizenship",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 876826,
           "name": "Juan Sebastián Reyes",
-          "position": "D"
+          "position": "D",
+          "shortName": "Reyes"
         }
       },
       "team": {
@@ -62506,6 +63786,21 @@
             "bn": "জে. আই. সি. অরোসেমেনা",
             "hi": "जे.आई. सी. अरोसेमना",
             "ru": "Ж. Катуй"
+          }
+        },
+        "profile": {
+          "id": 1186086,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "birthDate": "https://www.wikidata.org/wiki/Q99968398",
+            "country": "https://www.wikidata.org/wiki/Q99968398"
+          },
+          "shortName": "J. Catuy",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.674Z",
+          "birthDate": "1992-01-28",
+          "country": {
+            "alpha2": "PA"
           }
         }
       },
@@ -62999,6 +64294,15 @@
             "ar": "س. فيريرا",
             "ru": "С. Феррейра"
           }
+        },
+        "profile": {
+          "id": 1457555,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Ferreira",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.675Z"
         }
       },
       "team": {
@@ -63138,11 +64442,13 @@
             "position": "https://www.wikidata.org/wiki/Q20991336",
             "birthDate": "https://www.wikidata.org/wiki/Q20991336",
             "heightCm": "https://www.wikidata.org/wiki/Q20991336",
-            "country": "https://www.wikidata.org/wiki/Q20991336"
+            "country": "https://www.wikidata.org/wiki/Q20991336",
+            "shortName": "https://www.reep.football/downloads/"
           },
           "id": 789199,
           "name": "Kévin Soni",
-          "position": "M"
+          "position": "M",
+          "shortName": "Soni"
         }
       },
       "team": {
@@ -63264,6 +64570,25 @@
           "shortNameTranslation": {
             "ar": "أ. بارون",
             "ru": "А. Баррон"
+          }
+        },
+        "profile": {
+          "id": 874960,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/",
+            "position": "https://www.wikidata.org/wiki/Q141800484",
+            "heightCm": "https://www.wikidata.org/wiki/Q141800484",
+            "birthDate": "https://www.wikidata.org/wiki/Q141800484",
+            "country": "https://www.wikidata.org/wiki/Q141800484"
+          },
+          "shortName": "Barrón",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.669Z",
+          "position": "F",
+          "heightCm": 178,
+          "birthDate": "1999-07-27",
+          "country": {
+            "alpha2": "BO"
           }
         }
       },
@@ -63512,6 +64837,15 @@
             "ar": "ز. لا فونتي",
             "ru": "З. Фуэнтэ"
           }
+        },
+        "profile": {
+          "id": 1493027,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Zinedinne",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.675Z"
         }
       },
       "team": {
@@ -63636,6 +64970,15 @@
             "ar": "ج. فيليغاس",
             "ru": "Д. Вильегас"
           }
+        },
+        "profile": {
+          "id": 978684,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Villegas",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.671Z"
         }
       },
       "team": {
@@ -63760,6 +65103,15 @@
             "ar": "س. كلور",
             "ru": "С. Клауре"
           }
+        },
+        "profile": {
+          "id": 1018548,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "S. Claure",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.672Z"
         }
       },
       "team": {
@@ -64294,6 +65646,19 @@
             "ar": "ه. فيلاميل",
             "ru": "Х. Вильямиль"
           }
+        },
+        "profile": {
+          "id": 876827,
+          "dataSources": {
+            "birthDate": "https://www.wikidata.org/wiki/Q105982056",
+            "country": "https://www.wikidata.org/wiki/Q105982056"
+          },
+          "birthDate": "1992-10-05",
+          "sourceUrl": "https://www.wikidata.org/wiki/Q105982056",
+          "fetchedAt": "2026-12-21T01:24:45.376Z",
+          "country": {
+            "alpha2": "BO"
+          }
         }
       },
       "team": {
@@ -64544,6 +65909,27 @@
             "bn": "ই. ফ্লোরেস",
             "hi": "ई. फ्लोरेस",
             "ru": "Э. Флорес"
+          }
+        },
+        "profile": {
+          "id": 246979,
+          "dataSources": {
+            "position": "https://www.wikidata.org/wiki/Q16300417",
+            "positionsDetailed": "https://www.wikidata.org/wiki/Q16300417",
+            "heightCm": "https://www.wikidata.org/wiki/Q16300417",
+            "birthDate": "https://www.wikidata.org/wiki/Q16300417",
+            "country": "https://www.wikidata.org/wiki/Q16300417"
+          },
+          "position": "D",
+          "sourceUrl": "https://www.wikidata.org/wiki/Q16300417",
+          "fetchedAt": "2026-12-21T01:20:01.643Z",
+          "positionsDetailed": [
+            "FB"
+          ],
+          "heightCm": 175,
+          "birthDate": "1994-02-01",
+          "country": {
+            "alpha2": "BO"
           }
         }
       },
@@ -65291,6 +66677,15 @@
             "ar": "خ. بيريّوس",
             "ru": "Х. Берриос"
           }
+        },
+        "profile": {
+          "id": 1860519,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Lizarraga",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.676Z"
         }
       },
       "team": {
@@ -66167,6 +67562,15 @@
             "ar": "ر. كوراليس",
             "ru": "Р. Корралес"
           }
+        },
+        "profile": {
+          "id": 1798644,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Corrales",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.676Z"
         }
       },
       "team": {
@@ -66724,6 +68128,15 @@
             "ar": "ك. جيميو",
             "ru": "К. Хемио"
           }
+        },
+        "profile": {
+          "id": 1585653,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Jemio",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.676Z"
         }
       },
       "team": {
@@ -67094,6 +68507,15 @@
             "ar": "خ. أبريغو",
             "ru": "Х. Абрего"
           }
+        },
+        "profile": {
+          "id": 1609215,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Abrego",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.676Z"
         }
       },
       "team": {
@@ -67218,6 +68640,15 @@
             "ar": "د. أغيليرا",
             "ru": "Д. Агилера"
           }
+        },
+        "profile": {
+          "id": 1564072,
+          "dataSources": {
+            "shortName": "https://www.reep.football/downloads/"
+          },
+          "shortName": "Eid",
+          "sourceUrl": "https://www.reep.football/downloads/",
+          "fetchedAt": "2026-12-21T01:18:40.676Z"
         }
       },
       "team": {
