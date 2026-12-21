@@ -15,7 +15,7 @@ nav button:hover{background:var(--raised)}
 nav b{margin-left:auto;font:700 12px monospace}
 .nav-icon{width:18px;text-align:center;font-size:17px}
 aside footer{margin-top:auto;padding:18px 8px 0;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
-main{min-width:0;max-width:1780px;padding:27px 32px 36px;width:100%;margin:auto;align-self:start}
+main{min-width:0;padding:27px 32px 36px;width:100%;margin:auto;align-self:start}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:19px}
 .source{font-size:14px;color:var(--muted);overflow-wrap:anywhere}.source strong{color:var(--text);font-weight:650}
 .btn{border:1px solid #395047;background:#1b2d26;color:var(--text);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:650;white-space:nowrap}
