@@ -69,7 +69,7 @@ function commonsPhoto(payload) {
     const author = credit?.details?.author;
     if (image.origin !== "https://upload.wikimedia.org" || !/^\/wikipedia\/commons\/[a-f0-9]\/[a-f0-9]{2}\/.+/i.test(image.pathname) ||
         source.origin !== "https://commons.wikimedia.org" || !source.pathname.startsWith("/wiki/File:") ||
-        license.origin !== "https://creativecommons.org" || !/^\/(licenses\/(by|by-sa)\/(2\.0|3\.0|4\.0)|publicdomain\/zero\/1\.0)\/?$/.test(license.pathname) ||
+        license.origin !== "https://creativecommons.org" || !/^\/(licenses\/(by|by-sa)\/(2\.0|2\.5|3\.0|4\.0)|licenses\/by\/3\.0\/br|licenses\/by-sa\/3\.0\/(at|ch)|publicdomain\/zero\/1\.0)\/?$/.test(license.pathname) ||
         [image,source,license].some(url=>url.username || url.password) || typeof author !== "string" || !author.trim()) return null;
     return {url:image.origin+image.pathname,source:source.href,licenseUrl:license.href,license:credit.license,author};
   } catch { return null; }
