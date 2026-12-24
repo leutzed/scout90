@@ -60,6 +60,21 @@ function safePhoto(value,id) {
   } catch { return null; }
 }
 
+function commonsPhoto(payload) {
+  const credit = payload.fieldProvenance?.photoUrl;
+  try {
+    const image = new URL(payload.photoUrl);
+    const source = new URL(credit?.sourceUrl);
+    const license = new URL(credit?.details?.licenseUrl);
+    const author = credit?.details?.author;
+    if (image.origin !== "https://upload.wikimedia.org" || !/^\/wikipedia\/commons\/[a-f0-9]\/[a-f0-9]{2}\/.+/i.test(image.pathname) ||
+        source.origin !== "https://commons.wikimedia.org" || !source.pathname.startsWith("/wiki/File:") ||
+        license.origin !== "https://creativecommons.org" || !/^\/(licenses\/(by|by-sa)\/(2\.0|3\.0|4\.0)|publicdomain\/zero\/1\.0)\/?$/.test(license.pathname) ||
+        [image,source,license].some(url=>url.username || url.password) || typeof author !== "string" || !author.trim()) return null;
+    return {url:image.origin+image.pathname,source:source.href,licenseUrl:license.href,license:credit.license,author};
+  } catch { return null; }
+}
+
 function normalizePlayerProfile(payload,id) {
   if (!payload || typeof payload !== "object" || Array.isArray(payload)) return {};
   if (payload.id != null && Number(payload.id) !== id) return {};
@@ -75,7 +90,8 @@ function normalizePlayerProfile(payload,id) {
   const valuation = payload.marketValue ?? payload.proposedMarketValueRaw;
   const club = payload.currentTeam ?? payload.team;
   const shirt = payload.shirtNumber ?? payload.jerseyNumber;
-  const photo = safePhoto(payload.photoUrl,id);
+  const credit = commonsPhoto(payload);
+  const photo = safePhoto(payload.photoUrl,id) ?? credit?.url;
   if (country) profile.nationality = country;
   if (birth) profile.birthDate = birth;
   if (foot) profile.preferredFoot = foot;
@@ -89,6 +105,7 @@ function normalizePlayerProfile(payload,id) {
   if (typeof club?.name === "string" && club.name.trim()) profile.currentTeam = club.name.trim();
   if (Number.isInteger(shirt) && shirt >= 0) profile.shirtNumber = shirt;
   if (photo) profile.photoUrl = photo;
+  if (credit && photo === credit.url) profile.photoCredit = credit;
   return profile;
 }
 
@@ -157,13 +174,17 @@ function initials(name) {
 
 function portrait(row,data = athlete(row)) {
   const photo = data.photoUrl;
-  return '<span class="portrait"><span aria-hidden="true">' + h(initials(row.player.name)) + '</span>' +
-    (photo ? '<img class="player-photo" src="' + h(photo) + '" alt="" referrerpolicy="no-referrer">' : "") + '</span>';
+  const credit = data.photoCredit?.url === photo ? data.photoCredit : null;
+  const label = credit && h(credit.author + ' · ' + credit.license + ' · Wikimedia Commons');
+  const opening = credit ? '<a class="portrait" href="' + h(credit.source) + '" title="' + label + '" aria-label="' + label + '">' : '<span class="portrait">';
+  return opening + '<span aria-hidden="true">' + h(initials(row.player.name)) + '</span>' +
+    (photo ? '<img class="player-photo" src="' + h(photo) + '" alt="" referrerpolicy="no-referrer">' : "") + (credit ? '</a>' : '</span>');
 }
 
 function playerBiography(data) {
   const valuation = data.marketValue;
   const estimated = valuation ? new Intl.NumberFormat("pt-BR",{style:"currency",currency:valuation.currency}).format(valuation.value) : "—";
+  const credit = data.photoCredit?.url === data.photoUrl ? data.photoCredit : null;
   return [
     ["Nacionalidade",countryName(data.nationality)],
     ["Nascimento",formatted(data.birthDate ?? null,"birthDate")],
@@ -173,7 +194,8 @@ function playerBiography(data) {
     ["Clube informado no perfil",data.currentTeam || "—"],
     ["Contrato informado no perfil",formatted(data.contractUntil ?? null,"birthDate")],
     ["Valor estimado pela fonte",estimated]
-  ].map(([label,value])=>"<div><dt>" + h(label) + "</dt><dd>" + h(value) + "</dd></div>").join("");
+  ].map(([label,value])=>"<div><dt>" + h(label) + "</dt><dd>" + h(value) + "</dd></div>").join("") +
+    (credit ? '<div><dt>Foto</dt><dd><a href="' + h(credit.source) + '">' + h(credit.author) + '</a> · <a href="' + h(credit.licenseUrl) + '">' + h(credit.license) + '</a></dd></div>' : '');
 }
 
 function profileDetail(row) {

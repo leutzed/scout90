@@ -77,3 +77,7 @@ Em **Jogadores → Mapa do recorte**, compare duas métricas e veja a zona-alvo 
 **Passagem pelos filtros** mostra a perda na primeira etapa que elimina cada registro, distinguindo valor fora do critério de dado indisponível. A contagem final é a mesma da tabela. A ordem das etapas muda onde as perdas aparecem, não o resultado final.
 
 Em **Ver histórico visual** na ficha, compare minutos e métricas por clube, liga e temporada. Cada métrica tem sua escala; não há ajuste de nível da liga. Dados ausentes não são zero, e recortes de amostra curta são sinalizados.
+
+## Fontes de perfis e fotos
+
+Os campos identificados como Wyscout foram selecionados e normalizados pelo Scout90 a partir de [Players, versão 3](https://doi.org/10.6084/m9.figshare.7765196.v3), de Luca Pappalardo e Emanuele Massucco, sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Consulte também [Pappalardo et al. (2019), Scientific Data 6, 236](https://doi.org/10.1038/s41597-019-0247-7). As fotos do Wikimedia Commons são exibidas por URL, com autoria e licença individuais no perfil e no arquivo de origem.
