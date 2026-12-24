@@ -137,7 +137,7 @@ function openVisualReport(model) {
   if (!dialog.open) dialog.showModal();
 }
 
-function openRankingVisualReport(players,origin,columns,records=players.map(row=>({row,entry:base}))) {
+function openRankingVisualReport(players,origin,columns,records=players.map(row=>({row,entry:row._edition ?? base}))) {
   if (!visualReportFits(records)) {
     notice("O resumo visual aceita até 6 jogadores e uma referência fixada. Para listas maiores, use Exportar relatório.");
     return;

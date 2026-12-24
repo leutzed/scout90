@@ -129,7 +129,7 @@ async function loadRankingCut(withMarked) {
   const cut = updateCutActions();
   if (!cut) return;
   const message = $("ranking-cut-message");
-  if (!library.has(cut.baseId)) {
+  if (!library.has(cut.baseId) && !combinedSeasons().some(e=>e.id===cut.baseId)) {
     message.textContent = "A competição e temporada deste recorte não estão disponíveis.";
     return;
   }

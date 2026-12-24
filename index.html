@@ -81,6 +81,11 @@
 <div class="toolbar color-toolbar"><span class="scale" title="A escala vai do percentil 5 ao 95 quando há variação. A cor segue a direção da métrica; colunas neutras não são coloridas."><span>Menos favorável</span><i aria-hidden="true"></i><span>Mais favorável<span class="scale-context"> · no grupo de comparação</span></span></span><label class="heat-control"><input id="heat-toggle" type="checkbox" checked> Colorir células</label></div>
 <p id="ranking-pin-hint" class="hint" hidden>Algumas colunas fixadas não cabem na tela. Elas aparecem primeiro e voltam a ficar fixas quando houver espaço.</p>
 <div id="ranking-scroll" class="table-scroll" tabindex="0" role="region" aria-label="Ranking completo, com rolagem horizontal e vertical"><table id="ranking-table" aria-label="Ranking de jogadores"></table></div>
+<div class="toolbar" id="ranking-pages" hidden>
+<button class="btn" type="button" id="ranking-prev">Anterior</button>
+<span class="hint" id="ranking-range" aria-live="polite"></span>
+<button class="btn" type="button" id="ranking-next">Próxima</button>
+</div>
 </div>
 </section>
 <section class="workspace" id="global-search" hidden>
@@ -334,24 +339,24 @@
 <script defer src="./scout90-flags.js"></script>
 <script defer src="./scout90-state.js"></script>
 <script defer src="./scout90-profiles.js?v=graficos-1"></script>
-<script defer src="./scout90-metrics.js?v=referencia-relatorio-1"></script>
+<script defer src="./scout90-metrics.js?v=ranking-todas-1"></script>
 <script defer src="./scout90-charts.js"></script>
 <script defer src="./scout90-report.js?v=referencia-1"></script>
-<script defer src="./scout90-pins.js?v=2"></script>
-<script defer src="./scout90-ui.js?v=referencia-relatorio-1"></script>
+<script defer src="./scout90-pins.js?v=ranking-todas-1"></script>
+<script defer src="./scout90-ui.js?v=ranking-todas-1"></script>
 <script defer src="./scout90-similar-radar.js?v=1"></script>
-<script defer src="./scout90-similarity.js?v=resumo-visual-1"></script>
-<script defer src="./scout90-explore.js?v=recortes-1"></script>
+<script defer src="./scout90-similarity.js?v=ranking-todas-1"></script>
+<script defer src="./scout90-explore.js?v=ranking-todas-1"></script>
 <script defer src="./scout90-search-data.js?v=2"></script>
-<script defer src="./scout90-library.js?v=2"></script>
-<script defer src="./scout90-github.js?v=sqlite-1"></script>
-<script defer src="./scout90-global-search.js?v=sqlite-1"></script>
-<script defer src="./scout90-cuts.js?v=1"></script>
+<script defer src="./scout90-library.js?v=ranking-todas-1"></script>
+<script defer src="./scout90-github.js?v=ranking-todas-1"></script>
+<script defer src="./scout90-global-search.js?v=ranking-todas-1"></script>
+<script defer src="./scout90-cuts.js?v=ranking-todas-1"></script>
 <script defer src="./scout90-cut-map.js?v=1"></script>
 <script defer src="./scout90-cut-funnel.js?v=1"></script>
 <script defer src="./scout90-coverage.js?v=1"></script>
 <script defer src="./scout90-history-chart.js?v=1"></script>
-<script defer src="./scout90-visual-report.js?v=2"></script>
+<script defer src="./scout90-visual-report.js?v=ranking-todas-1"></script>
 <script defer src="./scout90-start.js"></script>
 </body>
 </html>

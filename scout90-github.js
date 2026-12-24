@@ -26,7 +26,7 @@ async function readPublishedCatalog() {
   const response = await fetch("./" + catalogFile,{cache:"no-cache"});
   if (!response.ok) throw new Error("Catálogo publicado indisponível.");
   const catalog = readCatalog(await response.json());
-  return catalog.competitions.map(entry=>({...entry,bundle:catalog.bundle}));
+  return catalog.competitions.map(entry=>({...entry,bundle:catalog.bundle,rankingBundle:catalog.rankingBundle}));
 }
 
 async function downloadPublished(entry) {
@@ -126,6 +126,7 @@ async function publishCompetition(record,originals,token,replace,progress) {
   const next = {...catalog,competitions:[...catalog.competitions.filter(item=>!sameCompetition(item)),entry]};
   // A direct GitHub import invalidates the snapshot until the next SQLite build.
   delete next.bundle;
+  delete next.rankingBundle;
   await upload(catalogFile,encoder.encode(JSON.stringify(next,null,2)+"\n"));
   const newTree = await api("/git/trees",{method:"POST",body:{base_tree:head.tree.sha,tree}});
   const commit = await api("/git/commits",{method:"POST",body:{

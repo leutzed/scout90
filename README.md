@@ -4,6 +4,12 @@
 
 Cada campeonato e temporada tem um JSON consolidado. A base inicial do Brasileirão Série A 2026 tem 734 jogadores. As oito partes originais estão em `brasileirao-serie-a-2026-originais.zip`.
 
+## Ranking com todas as ligas
+
+Na tela principal, selecione **Competição → Todas as ligas**. A visão geral começa com todas as temporadas, goleiros e jogadores de linha, e zero minutos mínimos. Cada linha identifica clube, competição e temporada. Um atleta pode ter mais de um registro. Selecione uma temporada para restringir o conjunto ou uma liga para voltar ao ranking individual.
+
+Filtros, ordenação, percentis, seleção em lote e CSV consideram o resultado inteiro, mesmo quando a página exibe só 100 linhas. A opção **Baixar JSON** neste modo gera um arquivo multiliga para análise externa. Para reimportar no Scout90, baixe uma competição por vez.
+
 ## Banco incremental
 
 Consulte [operação, atualização e recuperação do SQLite](SQLITE.md). A publicação direta pelo painel invalida o índice global até o próximo build.

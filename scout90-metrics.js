@@ -212,10 +212,11 @@ const positionCodes = {
 const decimalRates = new Set(["xg","goalsOverXg","npxg","nonPenaltyOverXg"]);
 
 
-const playerKey = row => row.player.id + "/" + row.team.id;
+const playerClubKey = row => row.player.id + "/" + row.team.id;
+const playerKey = row => playerClubKey(row) + (row._edition ? "/" + encodeURIComponent(row._edition.id) : "");
 const scout = row => info.scouts[row.player.id] || {};
-const financial = row => info.finance[playerKey(row)] || {};
-const periodCost = row => financial(row).periodCosts?.[snapshot] ?? null;
+const financial = row => info.finance[playerClubKey(row)] || {};
+const periodCost = row => financial(row).periodCosts?.[row._edition?.snapshot ?? snapshot] ?? null;
 
 function datasetKey(data) {
   const canonical = [...data.results].sort((a,b) => a.player.id - b.player.id || a.team.id - b.team.id)
@@ -298,8 +299,12 @@ function cell(row, key, mode = unit, bio) {
   return formatted(value, key, mode);
 }
 
+let financeCache;
 function availableFinanceColumns() {
-  return financeColumns.filter(key=>base.results.some(row=>raw(row,key) != null));
+  if (financeCache?.profiles !== activeProfiles) {
+    financeCache = {profiles:activeProfiles,columns:financeColumns.filter(key=>base.results.some(row=>raw(row,key) != null))};
+  }
+  return financeCache.columns;
 }
 
 function activeColumns(configuring = false) {

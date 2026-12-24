@@ -78,19 +78,19 @@ function decodeGlobalIndex(index,entry) {
 }
 
 const globalBundles = new Map();
-function readGlobalBundle(sha) {
+function readGlobalBundle(sha,ranking=false) {
   if (!globalBundles.has(sha)) {
     const result = new Promise(resolve=>{
-      const worker = new Worker("./scout90-search-worker.js");
+      const worker = new Worker("./scout90-search-worker.js?v=ranking-1");
       const finish = data=>{
         clearTimeout(timer);
         worker.terminate();
         resolve(data);
       };
-      const timer = setTimeout(()=>finish(null),20000);
+      const timer = setTimeout(()=>finish(null),ranking ? 60000 : 20000);
       worker.onerror = ()=>finish(null);
       worker.onmessage = event=>finish(event.data);
-      worker.postMessage(sha);
+      worker.postMessage(ranking ? {sha,ranking:true} : sha);
     }).catch(()=>null);
     globalBundles.set(sha,result);
   }
@@ -575,14 +575,14 @@ $("global-restore").addEventListener("click",()=>{
 });
 $("detail-history").addEventListener("click",async()=>{
   const row = activePlayer;
-  const entry = library.get(activeBaseId);
+  const entry = library.get(row?._edition?.id ?? activeBaseId);
   if (!row || !entry) return;
   const button = $("detail-history"), dialog = $("player-dialog"), status = $("detail-history-status");
   button.disabled = true;
   status.textContent = "Carregando o histórico…";
   try {
     await refreshGlobalIndexes();
-    if (!dialog.open || activePlayer !== row || activeBaseId !== entry.id) return;
+    if (!dialog.open || activePlayer !== row || (row._edition?.id ?? activeBaseId) !== entry.id) return;
     const key = globalRecordKey(entry,row);
     if (globalLoading || !globalByKey.has(key)) {
       status.textContent = "Não foi possível localizar este recorte no índice. Tente novamente.";

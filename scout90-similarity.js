@@ -276,7 +276,7 @@ function renderSimilarityBreakdown() {
 
 function startSimilarity(row) {
   if (!row || hiddenPlayers.has(row.player.id)) return;
-  similarityReference = globalRecordKey(base,row);
+  similarityReference = globalRecordKey(row._edition ?? base,row);
   $("similar-search").value = "";
   $("similar-position").checked = false;
   const group = similarityPosition(row);

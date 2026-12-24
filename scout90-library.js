@@ -127,16 +127,70 @@ function seasonsFor(competition) {
     .sort((a,b) => b.season.localeCompare(a.season,"pt-BR",{numeric:true,sensitivity:"base"}));
 }
 
+const allLeaguesId = "@all:";
+const rankingRows = new WeakMap();
+function combinedSeasons() {
+  const labels = [...new Set([...library.values()].map(e=>e.season))].sort((a,b)=>b.localeCompare(a,"pt-BR",{numeric:true}));
+  return ["",...labels].map(label=>({id:allLeaguesId+label,season:label || "Todas as temporadas"}));
+}
+
+async function editionRows(entry) {
+  if (rankingRows.has(entry)) return rankingRows.get(entry);
+  let results = entry.results;
+  if (!results && entry.rankingBundle) {
+    const packed = (await readGlobalBundle(entry.rankingBundle,true))?.[entry.path];
+    if (packed?.lines?.length) {
+      results = packed.lines.map(line=>{
+        const keys = packed.shapes[line[0]];
+        return Object.fromEntries(keys.map((key,i)=>[key,line[i+1]]));
+      });
+    }
+  }
+  results ??= (await downloadPublished(entry)).results;
+  const {id,competition,season,country} = entry;
+  const edition = {id,competition,season,country,snapshot:datasetKey({...entry,results})};
+  const tagged = results.map(row=>({...row,_edition:edition}));
+  rankingRows.set(entry,tagged);
+  return tagged;
+}
+
+async function selectCombined(id) {
+  const season = id.slice(allLeaguesId.length);
+  const entries = [...library.values()].filter(e=>!season || e.season===season);
+  const status = $("library-status");
+  libraryBusy = true;
+  refreshLibrary();
+  $("competition-select").value = "";
+  if (base.combined) $("dataset").value = id;
+  status.textContent = "Carregando o ranking de todas as ligas…";
+  try {
+    if (!entries.length) throw Error("Temporada indisponível.");
+    const groups = [];
+    // Bound the number of simultaneous requests when the snapshot is unavailable.
+    for (let i=0;i<entries.length;i+=4) {
+      groups.push(...await Promise.all(entries.slice(i,i+4).map(editionRows)));
+    }
+    status.textContent = "";
+    activateBase(id,{id,combined:true,competition:"Todas as ligas",season:season || "Todas as temporadas",
+      results:groups.flat(),editions:entries.length});
+  } catch (error) {
+    status.textContent = "Não foi possível reunir todas as ligas. "+error.message;
+    if (!activeBaseId && library.size) await selectBase(originalBaseId || library.keys().next().value);
+  } finally {
+    libraryBusy = false;
+    refreshLibrary();
+  }
+}
+
 function refreshLibrary() {
   const competitions = new Map([...library.values()].map(record =>
     [baseLabelKey(record.competition),record.competition]));
   const choices = [...competitions].sort((a,b) => a[1].localeCompare(b[1],"pt-BR",{sensitivity:"base"}));
-  const competition = activeBaseId ? baseLabelKey(base.competition) : "";
-  const seasons = seasonsFor(competition);
-  $("competition-select").innerHTML = choices.map(([key,label]) =>
-    '<option value="' + h(key) + '">' + h(label) + '</option>').join("") ||
-    "<option>Nenhuma competição disponível</option>";
-  if (competition) $("competition-select").value = competition;
+  const competition = activeBaseId && !base.combined ? baseLabelKey(base.competition) : "";
+  const seasons = base.combined ? combinedSeasons() : seasonsFor(competition);
+  $("competition-select").innerHTML = '<option value="">Todas as ligas</option>' + choices.map(([key,label]) =>
+    '<option value="' + h(key) + '">' + h(label) + '</option>').join("");
+  $("competition-select").value = competition;
   $("dataset").innerHTML = seasons.map(record =>
     '<option value="' + h(record.id) + '">' + h(record.season) + '</option>').join("") ||
     "<option>—</option>";
@@ -148,12 +202,21 @@ function refreshLibrary() {
   $("export-dataset").disabled = libraryBusy || !activeBaseId;
 }
 
-function activateBase(id) {
-  const record = library.get(id);
+function activateBase(id,record=library.get(id)) {
   if (!record) return;
   if (activeBaseId !== id) {
+    if (Boolean(record.combined) !== Boolean(base.combined)) {
+      $("minutes").value = record.combined ? 0 : 900;
+      if (record.combined && view==="ranking") {
+        profile = rankingProfile = "overview";
+        order = {key:"min",asc:false};
+        rankingFilters.clear();
+      }
+    }
     selection = [];
-    for (const filter of ["search","team","position","budget",...personalInputs]) $(filter).value = "";
+    if (!record.combined || !base.combined) {
+      for (const filter of ["search","team","position","budget",...personalInputs]) $(filter).value = "";
+    }
   }
   activeBaseId = id;
   base = record;
@@ -178,7 +241,9 @@ function portableBase(record) {
 
 function downloadDataset() {
   const filename = normalized(base.competition + "-" + base.season).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-  const blob = new Blob([JSON.stringify(portableBase(base),null,2) + "\n"],{type:"application/json;charset=utf-8"});
+  const data = base.combined ? {format:"scout90-multi",version:1,results:base.results.map(({_edition,...row})=>
+    ({...row,competition:_edition.competition,season:_edition.season}))} : portableBase(base);
+  const blob = new Blob([JSON.stringify(data,null,2) + "\n"],{type:"application/json;charset=utf-8"});
   const url = URL.createObjectURL(blob);
   Object.assign(document.createElement("a"),{href:url,download:(filename || "scout90-base") + ".json"}).click();
   setTimeout(() => URL.revokeObjectURL(url),1000);
@@ -250,7 +315,8 @@ async function initializeLibrary() {
   }
   libraryBusy = false;
   const preferred = readLocal(activeBaseKey,legacyId);
-  const initial = library.has(preferred) ? preferred : library.has(originalBaseId) ? originalBaseId : library.keys().next().value;
+  const initial = library.has(preferred) || combinedSeasons().some(e=>e.id===preferred) ? preferred :
+    library.has(originalBaseId) ? originalBaseId : library.keys().next().value;
   if (initial) await selectBase(initial);
   else {
     refreshLibrary();
@@ -269,6 +335,7 @@ function clearReplacement() {
 }
 
 async function selectBase(id) {
+  if (id.startsWith(allLeaguesId)) return selectCombined(id);
   const entry = library.get(id);
   if (!entry?.remote) {
     activateBase(id);
@@ -291,6 +358,7 @@ async function selectBase(id) {
 }
 
 $("competition-select").addEventListener("change",event => {
+  if (!event.target.value) return selectBase(allLeaguesId);
   const [latest] = seasonsFor(event.target.value);
   if (latest) selectBase(latest.id);
 });

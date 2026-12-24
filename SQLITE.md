@@ -40,6 +40,10 @@ git status --short
 
 O botão de publicação direta continua disponível. Ele grava na branch de publicação e remove a referência ao índice global para evitar leituras desatualizadas. Após uma alteração direta, sincronize o Git e incorpore as alterações ao banco antes de gerar novamente. Novos originais devem ser guardados separadamente com a identificação da fonte. O importador de consolidados não cria arquivos originais.
 
+## Ranking principal sem liga selecionada
+
+O build também gera `snapshots/<rankingBundle>.gz` com as linhas completas das edições. A compactação compartilha os nomes dos campos entre linhas de mesma estrutura. O Worker descompacta e valida o SHA-256 do conteúdo antes da leitura. A primeira escolha de **Todas as ligas** usa esse arquivo. Se indisponível, o painel usa os consolidados em grupos de até quatro requisições. As bases locais têm prioridade. Uma falha de edição impede apresentar um ranking parcial como completo. O índice menor da aba de busca continua independente.
+
 ## Integridade e recuperação
 
 `edition` registra competição, temporada e metadados. `player_stat` preserva o JSON e expõe as métricas do índice como colunas numéricas virtuais. Há índices por jogador, clube, ordem e minutos por edição. `player_profile` guarda as fichas separadas. `revision` guarda fonte, corte, modo, hashes SHA-256 e fotografia integral de cada revisão. Monitore o espaço local, pois o histórico cresce a cada corte. WAL permite leituras simultâneas e serializa gravações. O backup usa VACUUM INTO. Para restaurar, feche os processos, use uma cópia do backup como SCOUT90_DB e valide contra a revisão Git correspondente.

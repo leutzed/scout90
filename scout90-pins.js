@@ -21,11 +21,11 @@ function rankingReferenceRecord(pin,baseId,byKey,results) {
 }
 
 function reportRecordsWithRankingReference(players,entry,pin,byKey) {
-  const records = players.map(row=>({row,entry}));
+  const records = players.map(row=>({row,entry:row._edition ?? entry}));
   const reference = rankingReferenceRecord(pin,entry.id,byKey,players);
   if (!reference) return records;
   if (reference.index >= 0) records.splice(reference.index,1);
-  return [{row:reference.row,entry:reference.current ? entry : {
+  return [{row:reference.row,entry:reference.current ? reference.row._edition ?? entry : {
     id:pin.baseId,competition:pin.competition,season:pin.season
   },bio:reference.current ? undefined : pin.athlete ?? {},pinned:true,usesSnapshot:!reference.current},...records];
 }
@@ -45,7 +45,8 @@ function toggleRankingReference(key) {
   } else {
     const row = rows.get(key);
     if (!row) return;
-    rankReference = {key,baseId:activeBaseId,competition:base.competition,season:base.season,row,athlete:athlete(row)};
+    const source = row._edition ?? base;
+    rankReference = {key,baseId:activeBaseId,competition:source.competition,season:source.season,row,athlete:athlete(row)};
   }
   persist(rankPinKey,rankReference);
   renderRanking();

@@ -2,6 +2,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const os = require("node:os");
+const {gzipSync,gunzipSync} = require("node:zlib");
 const {createHash,randomUUID} = require("node:crypto");
 const assert = require("node:assert/strict");
 const {openStore,hash} = require("./sqlite-store.cjs");
@@ -51,6 +52,7 @@ function build(store,verify,allowLegacy=false) {
   const manifest = load(catalog);
   const entries = new Map(manifest.competitions.map(e=>[e.path,e]));
   const indexes = {}, pending = [], ids = new Set();
+  const ranking = {};
   let rows = 0;
   store.db.exec("BEGIN");
   try {
@@ -66,6 +68,14 @@ function build(store,verify,allowLegacy=false) {
       assert.equal(hash(doc),latest.get(item.path).hash,"Revisão incompatível em "+item.path);
       validate(doc,e);
       const idx = buildSearchIndex(doc);
+      // Store field names once per row shape. Missing fields stay distinct from null.
+      const shapes = [], shapeIds = new Map();
+      const lines = doc.results.map(row=>{
+        const keys = Object.keys(row), shape = JSON.stringify(keys);
+        if (!shapeIds.has(shape)) shapeIds.set(shape,shapes.push(keys)-1);
+        return [shapeIds.get(shape),...Object.values(row)];
+      });
+      ranking[item.path] = {shapes,lines};
       indexes[item.path] = idx;
       rows += doc.results.length;
       for (const r of doc.results) ids.add(r.player.id);
@@ -95,7 +105,10 @@ function build(store,verify,allowLegacy=false) {
   const bytes = JSON.stringify(indexes)+"\n";
   const bundle = sha(bytes);
   const file = "snapshots/"+bundle+".json";
-  const next = {...manifest,competitions:[...entries.values()],bundle};
+  const raw = Buffer.from(JSON.stringify(ranking));
+  const rankingBundle = sha(raw);
+  const archive = "snapshots/"+rankingBundle+".gz";
+  const next = {...manifest,competitions:[...entries.values()],bundle,rankingBundle};
   if (verify && allowLegacy && !manifest.bundle) {
     console.log("Publicação direta com índices individuais verificados.");
     return;
@@ -104,6 +117,12 @@ function build(store,verify,allowLegacy=false) {
   else {
     assert(!verify,"Snapshot ausente");
     write(file,bytes);
+  }
+  if (fs.existsSync(path.join(root,archive))) {
+    assert.equal(sha(gunzipSync(fs.readFileSync(path.join(root,archive)))),rankingBundle);
+  } else {
+    assert(!verify,"Snapshot do ranking ausente");
+    write(archive,gzipSync(raw));
   }
   if (verify) assert.deepEqual(manifest,next);
   else {

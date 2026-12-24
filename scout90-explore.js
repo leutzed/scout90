@@ -42,7 +42,7 @@ function exploreSeasonDate(season) {
 }
 
 function exploreAge(row,date) {
-  return ageAtDate(athlete(row).birthDate,date);
+  return ageAtDate(athlete(row).birthDate,row._edition ? exploreSeasonDate(row._edition.season) : date);
 }
 
 function exploreLabel(key) {
@@ -67,7 +67,7 @@ function exploreQuantile(sorted,fraction) {
 }
 
 function exploreRowLabel(row) {
-  return row.player.name + " · " + row.team.name;
+  return row.player.name + " · " + row.team.name + (row._edition ? " · "+globalEntryLabel(row._edition) : "");
 }
 
 function exploreSortedPlayers(records) {

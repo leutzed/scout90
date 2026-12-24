@@ -20,5 +20,6 @@ for (const entry of catalog.competitions) {
   fs.writeFileSync(path.join(root,entry.search),JSON.stringify(buildSearchIndex(source))+"\n");
 }
 delete catalog.bundle;
+delete catalog.rankingBundle;
 fs.writeFileSync(file,JSON.stringify(catalog,null,2)+"\n");
 console.log(catalog.competitions.length + " índices de busca atualizados.");
