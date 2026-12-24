@@ -80,7 +80,7 @@ async function publishCompetition(record,originals,token,replace,progress) {
     throw new Error("Para publicar, os arquivos originais devem ter extensão .json ou .txt.");
   }
   const api = githubClient(token);
-  const branch = "codex/sqlite-incremental";
+  const branch = "main";
   const reference = await api("/git/ref/heads/" + branch);
   const parent = reference.object.sha;
   const head = await api("/git/commits/" + parent);

@@ -1,6 +1,6 @@
 # Operação do Scout90 com SQLite
 
-A branch `codex/sqlite-incremental` serve a raiz do GitHub Pages. O banco fica no computador que prepara a publicação. O navegador recebe apenas arquivos estáticos. O SQLite local exige Node 24 com node:sqlite e dispensa npm, servidor e Docker.
+A branch `main` serve a raiz do GitHub Pages. O banco fica no computador que prepara a publicação. O navegador recebe apenas arquivos estáticos. O SQLite local exige Node 24 com node:sqlite e dispensa npm, servidor e Docker.
 
 ## Carga e conferência
 
@@ -48,7 +48,7 @@ O build também gera `snapshots/<rankingBundle>.gz` com as linhas completas das 
 
 `edition` registra competição, temporada e metadados. `player_stat` preserva o JSON e expõe as métricas do índice como colunas numéricas virtuais. Há índices por jogador, clube, ordem e minutos por edição. `player_profile` guarda as fichas separadas. `revision` guarda fonte, corte, modo, hashes SHA-256 e fotografia integral de cada revisão. Monitore o espaço local, pois o histórico cresce a cada corte. WAL permite leituras simultâneas e serializa gravações. O backup usa VACUUM INTO. Para restaurar, feche os processos, use uma cópia do backup como SCOUT90_DB e valide contra a revisão Git correspondente.
 
-O build confere integridade SQLite, chaves estrangeiras e hashes, escreve o índice imutável e atualiza o catálogo por último. Os arquivos de detalhe mantêm os caminhos antigos por compatibilidade. O histórico completo da publicação é o commit Git. Para reverter uma publicação, reverta o commit correspondente na branch e valide antes do push. Para voltar à versão anterior à migração, configure o Pages para `main`, pasta raiz.
+O build confere integridade SQLite, chaves estrangeiras e hashes, escreve o índice imutável e atualiza o catálogo por último. Os arquivos de detalhe mantêm os caminhos antigos por compatibilidade. O histórico completo da publicação é o commit Git. Para reverter uma publicação, reverta o commit correspondente na branch e valide antes do push. Para restaurar temporariamente a publicação anterior à promoção, configure o Pages para `codex/sqlite-incremental`, pasta raiz. Essa cópia usa seu próprio catálogo e grava na própria branch. Retome as atualizações pela `main` após a recuperação.
 
 O Worker verifica o SHA-256 do índice global e decodifica o JSON uma vez por sessão da página. A filtragem continua em JavaScript. Uma falha usa os índices individuais e depois os consolidados. Para reproduzir o teste local, sirva a raiz em localhost e abra **Todas as ligas**, escolha todas as temporadas, mínimo de zero minutos e ID 1843731. Verifique Grêmio e CRB. O filtro padrão de 900 minutos exclui a passagem de 373 minutos pelo CRB.
 

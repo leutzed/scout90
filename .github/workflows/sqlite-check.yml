@@ -1,7 +1,7 @@
 name: Paridade do Scout90
 on:
   push:
-    branches: [codex/sqlite-incremental]
+    branches: [main]
   pull_request:
 permissions:
   contents: read
