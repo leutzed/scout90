@@ -22,10 +22,11 @@ function readCatalog(value) {
 }
 
 async function readPublishedCatalog() {
-  if (!canPublish) return [];
+  if (!canPublish && !["localhost","127.0.0.1"].includes(location.hostname)) return [];
   const response = await fetch("./" + catalogFile,{cache:"no-cache"});
   if (!response.ok) throw new Error("Catálogo publicado indisponível.");
-  return readCatalog(await response.json()).competitions;
+  const catalog = readCatalog(await response.json());
+  return catalog.competitions.map(entry=>({...entry,bundle:catalog.bundle}));
 }
 
 async function downloadPublished(entry) {
@@ -59,7 +60,7 @@ function githubClient(token) {
       throw new Error("O GitHub negou o acesso. Confira as permissões ou tente novamente se houver limite de requisições.");
     }
     if (branchUpdate && [409,422].includes(response.status)) {
-      throw new Error("O GitHub recusou a atualização da main. Nenhum arquivo foi publicado por esta tentativa. Confira se a branch mudou ou está protegida.");
+      throw new Error("O GitHub recusou a atualização da branch de publicação. Confira se a branch mudou ou está protegida.");
     }
     if (!response.ok) throw new Error("A API do GitHub respondeu com erro " + response.status + ".");
     return response.json();
@@ -79,7 +80,8 @@ async function publishCompetition(record,originals,token,replace,progress) {
     throw new Error("Para publicar, os arquivos originais devem ter extensão .json ou .txt.");
   }
   const api = githubClient(token);
-  const reference = await api("/git/ref/heads/main");
+  const branch = "codex/sqlite-incremental";
+  const reference = await api("/git/ref/heads/" + branch);
   const parent = reference.object.sha;
   const head = await api("/git/commits/" + parent);
   const manifestBlob = await api("/contents/" + catalogFile + "?ref=" + parent);
@@ -122,13 +124,15 @@ async function publishCompetition(record,originals,token,replace,progress) {
   await upload(search,encoder.encode(JSON.stringify(buildSearchIndex(record))+"\n"));
   const entry = {competition:record.competition,season:record.season,path,search,originals:attachments,...(country ? {country} : {})};
   const next = {...catalog,competitions:[...catalog.competitions.filter(item=>!sameCompetition(item)),entry]};
+  // A direct GitHub import invalidates the snapshot until the next SQLite build.
+  delete next.bundle;
   await upload(catalogFile,encoder.encode(JSON.stringify(next,null,2)+"\n"));
   const newTree = await api("/git/trees",{method:"POST",body:{base_tree:head.tree.sha,tree}});
   const commit = await api("/git/commits",{method:"POST",body:{
     message:"Atualiza base de " + record.competition + " (" + record.season + ")",
     tree:newTree.sha,parents:[parent]
   }});
-  await api("/git/refs/heads/main",{method:"PATCH",branchUpdate:true,body:{sha:commit.sha,force:false}});
+  await api("/git/refs/heads/" + branch,{method:"PATCH",branchUpdate:true,body:{sha:commit.sha,force:false}});
   return {entry,sha:commit.sha};
 }
 

@@ -2,7 +2,7 @@ const {test} = require("node:test");
 const assert = require("node:assert/strict");
 const vm = require("node:vm");
 const fs = require("node:fs");
-const code = fs.readFileSync(new URL("../scout90-pins.js","file://"+__filename),"utf8").split("const rankingPinResize")[0];
+const code = fs.readFileSync(new URL("../scout90-pins.js",require("node:url").pathToFileURL(__filename)),"utf8").split("const rankingPinResize")[0];
 const env = vm.createContext({readLocal:(_key,fallback)=>fallback});
 vm.runInContext(code,env);
 const run = code=>vm.runInContext(code,env);

@@ -2,7 +2,7 @@ const {test} = require("node:test");
 const assert = require("node:assert/strict");
 const vm = require("node:vm");
 const fs = require("node:fs");
-const read = file=>fs.readFileSync(new URL("../"+file,"file://"+__filename),"utf8");
+const read = file=>fs.readFileSync(new URL("../"+file,require("node:url").pathToFileURL(__filename)),"utf8");
 const ui = read("scout90-ui.js").split("const rankingFilters")[1].split("function filtered")[0];
 const metrics = read("scout90-metrics.js").split("const lowerIsBetter")[1];
 const similar = read("scout90-similarity.js").split("function similaritySearchTokens")[1].split("function renderSimilarityChoices")[0];

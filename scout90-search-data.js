@@ -39,4 +39,4 @@ function buildSearchIndex(record) {
   return {version:searchIndexVersion,competition:record.competition,season:record.season,players,teams,lines};
 }
 
-if (typeof module !== "undefined") module.exports = {buildSearchIndex,searchIndexPath};
+if (typeof module !== "undefined") module.exports = {buildSearchIndex,searchIndexPath,searchSourceFields};

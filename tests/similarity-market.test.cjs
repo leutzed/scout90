@@ -2,7 +2,7 @@ const {test}=require("node:test");
 const assert=require("node:assert/strict");
 const vm=require("node:vm");
 const fs=require("node:fs");
-const src=fs.readFileSync(new URL("../scout90-similarity.js","file://"+__filename),"utf8").split("function similarityLeagueRegions")[1].split("function similarityMarket(records)")[0];
+const src=fs.readFileSync(new URL("../scout90-similarity.js",require("node:url").pathToFileURL(__filename)),"utf8").split("function similarityLeagueRegions")[1].split("function similarityMarket(records)")[0];
 const {similarityLeagueRegions,similarityCompetitionRegion,similarityMarketMatch}=vm.runInNewContext("function similarityLeagueRegions"+src+"\n({similarityLeagueRegions,similarityCompetitionRegion,similarityMarketMatch})",{
  leagueContinents:{europe:{countries:["pt","gb-eng"]},"south-america":{countries:["br","ar"]}},
  profileCountry:value=>value||null,baseLabelKey:value=>value.toLowerCase()

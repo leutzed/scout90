@@ -1,12 +1,16 @@
-﻿# Scout90
+# Scout90
 
 [Abrir o painel](https://leutzed.github.io/scout90/)
 
 Cada campeonato e temporada tem um JSON consolidado. A base inicial do Brasileirão Série A 2026 tem 734 jogadores. As oito partes originais estão em `brasileirao-serie-a-2026-originais.zip`.
 
+## Banco incremental
+
+Consulte [operação, atualização e recuperação do SQLite](SQLITE.md). A publicação direta pelo painel invalida o índice global até o próximo build.
+
 ## Publicar um campeonato
 
-No painel, abra **Importar base**, selecione todas as partes da mesma exportação e informe o campeonato e a temporada. Marque **Salvar também no GitHub** para publicar o lote. O painel valida a paginação e salva os originais, o consolidado e o catálogo em um único commit na branch `main`. Revisões anteriores dos originais continuam no repositório.
+No painel, abra **Importar base**, selecione todas as partes da mesma exportação e informe o campeonato e a temporada. Marque **Salvar também no GitHub** para publicar o lote. O painel valida a paginação e salva os originais, o consolidado e o catálogo em um único commit na branch `codex/sqlite-incremental`. Revisões anteriores dos originais continuam no repositório.
 
 Use um [token fine-grained](https://github.com/settings/personal-access-tokens/new) com acesso apenas a `leutzed/scout90` e **Contents: Read and write**. O painel usa o token diretamente na API do GitHub e não o grava. Os arquivos enviados ao repositório são públicos e aparecem no seletor depois da implantação do GitHub Pages.
 

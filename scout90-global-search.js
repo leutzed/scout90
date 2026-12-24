@@ -77,10 +77,37 @@ function decodeGlobalIndex(index,entry) {
   return records;
 }
 
+const globalBundles = new Map();
+function readGlobalBundle(sha) {
+  if (!globalBundles.has(sha)) {
+    const result = new Promise(resolve=>{
+      const worker = new Worker("./scout90-search-worker.js");
+      const finish = data=>{
+        clearTimeout(timer);
+        worker.terminate();
+        resolve(data);
+      };
+      const timer = setTimeout(()=>finish(null),20000);
+      worker.onerror = ()=>finish(null);
+      worker.onmessage = event=>finish(event.data);
+      worker.postMessage(sha);
+    }).catch(()=>null);
+    globalBundles.set(sha,result);
+  }
+  return globalBundles.get(sha);
+}
+
 function loadGlobalIndex(entry) {
   if (globalIndexCache.has(entry)) return globalIndexCache.get(entry);
   const request = (async()=>{
     if (entry.results) return decodeGlobalIndex(buildSearchIndex(entry),entry);
+    if (entry.bundle) {
+      const snapshot = await readGlobalBundle(entry.bundle);
+      if (snapshot?.[entry.path]) {
+        try { return decodeGlobalIndex(snapshot[entry.path],entry); }
+        catch { /* Retry with the independent per-edition index. */ }
+      }
+    }
     if (entry.search) {
       try {
         const response = await fetch("./" + entry.search,{cache:"no-cache"});

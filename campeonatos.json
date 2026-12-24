@@ -1122,5 +1122,6 @@
         "notes": "Assistências primárias. Jogos conforme count_games do endpoint de passes. IDs numéricos derivados de IDs ASA, que são preservados em sourceId. Métricas indisponíveis permanecem ausentes."
       }
     }
-  ]
+  ],
+  "bundle": "213befe66e03cf6fd5701a173acf8dae3531723b03c4a80174b34abb13a1d348"
 }
