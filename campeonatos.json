@@ -1121,8 +1121,78 @@
         "distinctPlayers": 878,
         "notes": "Assistências primárias. Jogos conforme count_games do endpoint de passes. IDs numéricos derivados de IDs ASA, que são preservados em sourceId. Métricas indisponíveis permanecem ausentes."
       }
+    },
+    {
+      "competition": "Bundesliga",
+      "season": "2024/25",
+      "path": "dados/de-2024-25-11footy/consolidado.json",
+      "search": "dados/de-2024-25-11footy/indice.json",
+      "country": "de",
+      "status": "partial",
+      "source": {
+        "author": "11footy",
+        "license": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "release": "https://github.com/fm-devlab/11footy-dataset/releases/tag/11footy-2026-11-10",
+        "competitionId": 7,
+        "seasonId": 63,
+        "stage": "regular",
+        "excludedMatches": [
+          9239
+        ],
+        "changes": "Agregação por jogador e clube em 305 partidas. Minutos e titularidade de match_players, jogos de appeared em player_match_statistics, demais indicadores de player_match_statistics apenas para quem atuou. Sem totais cumulativos, sem imputação. IDs locais separados do Sofascore.",
+        "scope": "Uso não comercial. 305 de 306 jogos. Passes-chave indisponíveis em 31 recortes. Excluído Union Berlin x Bochum por decisão administrativa. Disciplina omitida. 176 divergências de aparições por clube explicadas por entradas com zero minuto. Em 9232/7, a expulsão aos 91 minutos levou a 991 minutos na equipe, preservados conforme a escalação.",
+        "provider": "11footy",
+        "coverage": {
+          "matches": 305,
+          "scheduled": 306,
+          "unavailable": [
+            "rating",
+            "expectedGoals",
+            "tackles",
+            "passes",
+            "duels",
+            "cards",
+            "saves"
+          ]
+        }
+      }
+    },
+    {
+      "competition": "Serie A (Itália)",
+      "season": "2024/25",
+      "path": "dados/it-2024-25-11footy/consolidado.json",
+      "search": "dados/it-2024-25-11footy/indice.json",
+      "country": "it",
+      "status": "partial",
+      "source": {
+        "author": "11footy",
+        "license": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "release": "https://github.com/fm-devlab/11footy-dataset/releases/tag/11footy-2026-11-10",
+        "competitionId": 5,
+        "seasonId": 294,
+        "stage": "regular",
+        "excludedMatches": [],
+        "changes": "Agregação por jogador e clube em 380 partidas. Minutos e titularidade de match_players, jogos pelas titularidades e entradas registradas em match_players, demais indicadores de player_match_statistics apenas para quem atuou. Sem totais cumulativos, sem imputação. IDs locais separados do Sofascore.",
+        "scope": "Uso não comercial. 380 jogos da fase regular. Uma ficha de eventos ausente para Georgios Kyriakopoulos (Monza). Minutos e participações preservados, eventos nulos para esse recorte.",
+        "provider": "11footy",
+        "coverage": {
+          "matches": 380,
+          "scheduled": 380,
+          "unavailable": [
+            "rating",
+            "expectedGoals",
+            "tackles",
+            "passes",
+            "duels",
+            "cards",
+            "saves"
+          ]
+        }
+      }
     }
   ],
-  "bundle": "983b8016a54ef1796e63c7b5303cf3758924f27fff10bcb7028e75acb62e8df6",
-  "rankingBundle": "c98aaaa818cb69d90194b43f83be4ec6f72715f2b4fa984ff6f9358de6713bee"
+  "bundle": "028053c19dd2b98a25aab3393f2c8ecaed51cc8b2387d92429b56f2c2de0449b",
+  "rankingBundle": "266c2132416a0a028fb4ada778053dc933374a4abc661ad8d25fd271e84b66f6"
 }

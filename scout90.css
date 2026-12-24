@@ -241,3 +241,13 @@ td.heat.highlight{font-weight:800}
 #ranking-table .identity .ranking-range{justify-content:flex-start}
 #ranking-table .identity .ranking-range input{width:100%}
 #ranking-table .ranking-range select{width:65px;min-width:0;padding:4px}
+
+.historical-coverage {
+  margin: 8px 0 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: inherit;
+}
+.historical-coverage summary { cursor: pointer; font-weight: 600; }
+.historical-coverage p { max-width: 90ch; margin: 8px 0; }
+.historical-coverage a { color: inherit; text-decoration: underline; }
