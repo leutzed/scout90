@@ -1386,8 +1386,50 @@
           ]
         }
       }
+    },
+    {
+      "competition": "Serie A (Itália)",
+      "season": "2022/23",
+      "path": "dados/it-2022-23-11footy/consolidado.json",
+      "search": "dados/it-2022-23-11footy/indice.json",
+      "country": "it",
+      "status": "partial",
+      "source": {
+        "author": "11footy",
+        "license": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "release": "https://github.com/fm-devlab/11footy-dataset/releases/tag/11footy-2026-11-10",
+        "competitionId": 5,
+        "seasonId": 292,
+        "stage": "regular",
+        "excludedMatches": [
+          {
+            "id": 66301,
+            "date": "2023-06-11",
+            "home": "Spezia",
+            "away": "Hellas Verona",
+            "score": "1-3",
+            "stage": "play-off"
+          }
+        ],
+        "changes": "Agregação por jogador e clube em 380 partidas. Minutos e titularidade de match_players, jogos pelas titularidades e entradas registradas em match_players, demais indicadores de player_match_statistics apenas para quem atuou. Sem totais cumulativos, sem imputação. IDs locais separados do Sofascore. Exclusão do desempate contra o rebaixamento. Os minutos das escalações foram mantidos, inclusive um minuto de Moise Kean nos acréscimos contra a Roma.",
+        "scope": "Uso não comercial. 38 rodadas regulares. Sem o desempate Spezia x Verona. Entradas com zero minuto contam como jogo. Campos sem cobertura permanecem nulos ou ausentes.",
+        "coverage": {
+          "matches": 380,
+          "scheduled": 380,
+          "unavailable": [
+            "rating",
+            "expectedGoals",
+            "tackles",
+            "passes",
+            "duels",
+            "cards",
+            "saves"
+          ]
+        }
+      }
     }
   ],
-  "bundle": "69c40a32c7873ab3e3768677db5efdfcf24c3693ac6768b16cb9678d5a8ced26",
-  "rankingBundle": "358f644df50d8b61bc549c1afbc7241a0434c25345cb407dd2efc29891f66ef6"
+  "bundle": "0cfd1598825023b5595b16ae416f4b2d9c94d5992198d02da556a56bc6ede1bb",
+  "rankingBundle": "e12976fe1cc0c5bfe00c5bca5c4b917acd80b5ff917d69690c2abb89441b199b"
 }
