@@ -1237,8 +1237,42 @@
         "distinctPlayers": 850,
         "notes": "Scout90 adaptou nomes, posições e IDs, preservando sourceId e estatísticas ASA. Somente temporada regular. Minutos incluem acréscimos. Assistências primárias e participações conforme count_games de passes. Gols individuais da ASA. Sem imputação de duelos, notas ou métricas defensivas. Perfis históricos separados dos atuais."
       }
+    },
+    {
+      "competition": "Bundesliga",
+      "season": "2023/24",
+      "path": "dados/de-2023-24-11footy/consolidado.json",
+      "search": "dados/de-2023-24-11footy/indice.json",
+      "country": "de",
+      "status": "partial",
+      "source": {
+        "author": "11footy",
+        "license": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "release": "https://github.com/fm-devlab/11footy-dataset/releases/tag/11footy-2026-11-10",
+        "competitionId": 7,
+        "seasonId": 62,
+        "stage": "regular",
+        "excludedMatches": [],
+        "changes": "Agregação por jogador e clube em 306 partidas. Minutos e titularidade de match_players, jogos de appeared em player_match_statistics, demais indicadores de player_match_statistics apenas para quem atuou. Sem totais cumulativos, sem imputação. IDs locais separados do Sofascore.",
+        "scope": "Uso não comercial. Fase regular inteira, sem repescagem. Os minutos de escalação prevalecem sobre os eventos para entradas de duração zero. Estatísticas ausentes permanecem nulas ou omitidas.",
+        "provider": "11footy",
+        "coverage": {
+          "matches": 306,
+          "scheduled": 306,
+          "unavailable": [
+            "rating",
+            "expectedGoals",
+            "tackles",
+            "passes",
+            "duels",
+            "cards",
+            "saves"
+          ]
+        }
+      }
     }
   ],
-  "bundle": "d23fbe0823fb596c5475bd5913b5b88325ab067cc5b2b8c9c1f8bc2fffdd9918",
-  "rankingBundle": "e4dcd32cd4e6f4abc2a38b767431bee6256955bb5ae7ccaa92a487430ffbffe6"
+  "bundle": "1a17a08378efc24bbeddf1ece889d74299ad92cf8b61003da34895df88ac18d4",
+  "rankingBundle": "04934ce60e3a342be7eba9bdaf2e426d0dbf92e84d0d64bf286074fe975396cb"
 }
