@@ -1475,8 +1475,42 @@
         "notes": "Scout90 adaptou nomes de campos, posições e IDs e manteve os IDs ASA em sourceId. Temporada regular, sem playoffs. Minutos incluem acréscimos, assistências primárias e aparições segundo count_games de passes. Diferenças de placar não atribuídas a atletas. Sem duelos, notas ou métricas defensivas.",
         "seasonStart": "2023-02-25"
       }
+    },
+    {
+      "competition": "Premier League",
+      "season": "2022/23",
+      "path": "dados/eng-2022-23-11footy/consolidado.json",
+      "search": "dados/eng-2022-23-11footy/indice.json",
+      "country": "gb-eng",
+      "status": "partial",
+      "source": {
+        "author": "11footy",
+        "license": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "release": "https://github.com/fm-devlab/11footy-dataset/releases/tag/11footy-2026-11-10",
+        "competitionId": 1,
+        "seasonId": 266,
+        "stage": "regular",
+        "excludedMatches": [],
+        "changes": "Agregação por jogador e clube em 380 partidas. Minutos e titularidade de match_players, jogos de appeared em player_match_statistics, demais indicadores de player_match_statistics apenas para quem atuou. Sem totais cumulativos, sem imputação. IDs locais separados do Sofascore.",
+        "scope": "Uso não comercial. Toda a fase regular. Liga inglesa, 38 rodadas em turno e returno, sem copas. Minutos conforme escalações e totais do jogador no clube. Entradas de zero minuto mantidas como participações. Sem imputação de métricas ausentes.",
+        "provider": "11footy",
+        "coverage": {
+          "matches": 380,
+          "scheduled": 380,
+          "unavailable": [
+            "rating",
+            "expectedGoals",
+            "tackles",
+            "passes",
+            "duels",
+            "cards",
+            "saves"
+          ]
+        }
+      }
     }
   ],
-  "bundle": "08df77402207ef336f1db21ecd9d7d572f3f9920a5c02055144dd7006e5c0a66",
-  "rankingBundle": "4dce990f42f0b270de9b0ecdd7052ba235602a5dc821fface1e09b7456e226ce"
+  "bundle": "d135aa0c1b6ce755f022f3f9920e630b965b168b87943021093dc1d4e629da0c",
+  "rankingBundle": "5f2039a39b1f4f029f6e4a413864e6631bc804de38f29abb41479c053eeda253"
 }
