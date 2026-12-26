@@ -1623,8 +1623,42 @@
         "notes": "Scout90 adaptou nomes de campos, posições e IDs e manteve os IDs ASA em sourceId. Temporada regular, sem playoffs. Minutos incluem acréscimos, assistências primárias e aparições segundo count_games de passes. Diferenças de placar não atribuídas a atletas. Sem duelos, notas ou métricas defensivas.",
         "seasonStart": "2022-02-26"
       }
+    },
+    {
+      "competition": "Premier League",
+      "season": "2021/22",
+      "path": "dados/eng-2021-22-11footy/consolidado.json",
+      "search": "dados/eng-2021-22-11footy/indice.json",
+      "country": "gb-eng",
+      "status": "partial",
+      "source": {
+        "author": "11footy",
+        "license": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "release": "https://github.com/fm-devlab/11footy-dataset/releases/tag/11footy-2026-11-10",
+        "competitionId": 1,
+        "seasonId": 265,
+        "stage": "regular",
+        "excludedMatches": [],
+        "changes": "Agregação por jogador e clube em 380 partidas. Minutos e titularidade de match_players, jogos de appeared em player_match_statistics, demais indicadores de player_match_statistics apenas para quem atuou. Sem totais cumulativos, sem imputação. IDs locais separados do Sofascore. Em 20/03/2022 corrigimos a identificação da substituição de Rico Henry por Tariqe Fosu-Henry. A ficha individual de Fosu veio dos totais sazonais de sua única participação. Não redistribuímos eventos.",
+        "scope": "Uso não comercial. Toda a fase regular. Liga inglesa, 38 rodadas em turno e returno, sem copas. Minutos conforme escalações e totais do jogador no clube. Entradas de zero minuto mantidas como participações. Em Leicester x Brentford, Fosu substituiu Rico Henry. Na única atuação de Fosu, usamos os totais do clube na temporada. Chutes no alvo e faltas de Fosu ficaram nulos.",
+        "provider": "11footy",
+        "coverage": {
+          "matches": 380,
+          "scheduled": 380,
+          "unavailable": [
+            "rating",
+            "expectedGoals",
+            "tackles",
+            "passes",
+            "duels",
+            "cards",
+            "saves"
+          ]
+        }
+      }
     }
   ],
-  "bundle": "6bd6fec364e3666382b79f9d7ba225e73ae18baade89d491d97bffda9b4b5af4",
-  "rankingBundle": "8827871054d43a0f713ef473e6ee5dd0e8655d380dc97470680965fc7e7b1567"
+  "bundle": "898ce950868b098edb472ec65b5582b7d125bdd052e7a7fad3c3d58e05411bd9",
+  "rankingBundle": "fea76914841114fa39a2ce21d7d80a95a73e4ce62acb2ebaeb31f10c7997dc33"
 }
