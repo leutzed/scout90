@@ -1657,8 +1657,42 @@
           ]
         }
       }
+    },
+    {
+      "competition": "Bundesliga",
+      "season": "2020/21",
+      "path": "dados/de-2020-21-11footy/consolidado.json",
+      "search": "dados/de-2020-21-11footy/indice.json",
+      "country": "de",
+      "status": "partial",
+      "source": {
+        "author": "11footy",
+        "license": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "release": "https://github.com/fm-devlab/11footy-dataset/releases/tag/11footy-2026-11-10",
+        "competitionId": 7,
+        "seasonId": 59,
+        "stage": "regular",
+        "excludedMatches": [],
+        "changes": "Agregação por jogador e clube, IDs locais por entidade e ID 11footy, minutos e presenças das escalações, métricas dos eventos sem imputação.",
+        "scope": "Uso não comercial. Fase regular, sem repescagem. Inclui entradas com zero minuto. Ausências mantidas nulas ou omitidas.",
+        "provider": "11footy",
+        "coverage": {
+          "matches": 306,
+          "scheduled": 306,
+          "unavailable": [
+            "rating",
+            "expectedGoals",
+            "tackles",
+            "passes",
+            "duels",
+            "cards",
+            "saves"
+          ]
+        }
+      }
     }
   ],
-  "bundle": "bc3ea90bd9f45a42d712007ede4ead07070e333e09a4308e9c9ca01f9b028429",
-  "rankingBundle": "d6e829cfbbfe72d7fc93ab097a9f4091e278f68728d7f4e39caf800c4aa0d15b"
+  "bundle": "e60fd442ec464eef2c6bb30cb78ba072a596811c3afa045c2813e08870f2696c",
+  "rankingBundle": "16310bb3990c571c87ab240094d19c2151b0b7ef8252ff7b0adda102d1beb16a"
 }
