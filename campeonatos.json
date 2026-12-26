@@ -1509,8 +1509,42 @@
           ]
         }
       }
+    },
+    {
+      "competition": "Bundesliga",
+      "season": "2021/22",
+      "path": "dados/de-2021-22-11footy/consolidado.json",
+      "search": "dados/de-2021-22-11footy/indice.json",
+      "country": "de",
+      "status": "partial",
+      "source": {
+        "author": "11footy",
+        "license": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "release": "https://github.com/fm-devlab/11footy-dataset/releases/tag/11footy-2026-11-10",
+        "competitionId": 7,
+        "seasonId": 60,
+        "stage": "regular",
+        "excludedMatches": [],
+        "changes": "Agregação de 306 partidas por jogador e clube. IDs locais baseados no ID da 11footy e tipo de entidade. Mantidos os IDs 8961 e 31213, excluídas as linhas redundantes 42113 e 42083 sem eventos. Jogos, titularidades e minutos das escalações com três ajustes confirmados em match_events: Klostermann 88 para 84, Mittelstädt 69 para 65 e Thielmann 7 para 8. Métricas individuais dos eventos, sem imputação. Grafia de Julian Eitschberger mantida pelo mesmo ID 59639 e camisa 42 da edição seguinte. As adaptações são distribuídas para uso não comercial com atribuição.",
+        "scope": "Uso não comercial. Temporada regular sem repescagem. Minutos das escalações com três ajustes por substituição, inclusive entradas com zero minuto. Lee contou uma participação de 14 minutos contra o Leverkusen. Duda ficou com 82 minutos no clássico da rodada 13. Métricas ausentes nulas ou omitidas.",
+        "provider": "11footy",
+        "coverage": {
+          "matches": 306,
+          "scheduled": 306,
+          "unavailable": [
+            "rating",
+            "expectedGoals",
+            "tackles",
+            "passes",
+            "duels",
+            "cards",
+            "saves"
+          ]
+        }
+      }
     }
   ],
-  "bundle": "c4022a807da283dbf8c6a5d44c72649eaaca4f4a2e3997902196750970c1d0bc",
-  "rankingBundle": "325a8d12356de401be8b1fec91182a30698f03fdeaac6eaa42fe4859d63aa74b"
+  "bundle": "d51167ff51f8ea6a527b6956f2c3af0b99c4e8ff4e0a3ca4fc988945acfa654c",
+  "rankingBundle": "aee333e855bc3d7ce95965c91c0a74cb2f35a3e69fcb6c41f723efd26f046619"
 }
