@@ -1576,8 +1576,55 @@
           ]
         }
       }
+    },
+    {
+      "competition": "MLS (cobertura parcial)",
+      "season": "2022",
+      "path": "dados/mls-2022-asa/consolidado.json",
+      "originals": [
+        {
+          "name": "01-xgoals.json",
+          "path": "dados/mls-2022-asa/originais/01-xgoals.json"
+        },
+        {
+          "name": "02-xpass.json",
+          "path": "dados/mls-2022-asa/originais/02-xpass.json"
+        },
+        {
+          "name": "03-players.json",
+          "path": "dados/mls-2022-asa/originais/03-players.json"
+        },
+        {
+          "name": "04-teams.json",
+          "path": "dados/mls-2022-asa/originais/04-teams.json"
+        },
+        {
+          "name": "05-games.json",
+          "path": "dados/mls-2022-asa/originais/05-games.json"
+        }
+      ],
+      "search": "dados/mls-2022-asa/indice.json",
+      "country": "us",
+      "status": "partial",
+      "source": {
+        "name": "American Soccer Analysis",
+        "url": "https://www.americansocceranalysis.com/",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseEvidence": "https://app.americansocceranalysis.com/api/v1/openapi.json",
+        "stage": "Regular Season",
+        "seasonEnd": "2022-10-09",
+        "retrieved": "2026-12-26",
+        "coverage": "partial-metrics",
+        "games": 476,
+        "teams": 28,
+        "records": 784,
+        "distinctPlayers": 769,
+        "notes": "Scout90 adaptou nomes de campos, posições e IDs e manteve os IDs ASA em sourceId. Temporada regular, sem playoffs. Minutos incluem acréscimos, assistências primárias e aparições segundo count_games de passes. Diferenças de placar não atribuídas a atletas. Sem duelos, notas ou métricas defensivas.",
+        "seasonStart": "2022-02-26"
+      }
     }
   ],
-  "bundle": "3160131243d289d3d7862ff4e81bd03ec2257947138717fcb69675f2483807f2",
-  "rankingBundle": "d8a604babc465a827fc7b09b96edd6d858595f11be63958d7025f58df8ca349e"
+  "bundle": "6bd6fec364e3666382b79f9d7ba225e73ae18baade89d491d97bffda9b4b5af4",
+  "rankingBundle": "8827871054d43a0f713ef473e6ee5dd0e8655d380dc97470680965fc7e7b1567"
 }
