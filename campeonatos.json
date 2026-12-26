@@ -1318,8 +1318,42 @@
         "notes": "Scout90 adaptou nomes de campos, posições e IDs e manteve os IDs ASA em sourceId. Temporada regular, sem playoffs. Minutos incluem acréscimos, assistências primárias e aparições segundo count_games de passes. Diferenças de placar não atribuídas a atletas. Sem duelos, notas ou métricas defensivas.",
         "seasonStart": "2024-02-21"
       }
+    },
+    {
+      "competition": "Premier League",
+      "season": "2023/24",
+      "path": "dados/eng-2023-24-11footy/consolidado.json",
+      "search": "dados/eng-2023-24-11footy/indice.json",
+      "country": "gb-eng",
+      "status": "partial",
+      "source": {
+        "author": "11footy",
+        "license": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "release": "https://github.com/fm-devlab/11footy-dataset/releases/tag/11footy-2026-11-10",
+        "competitionId": 1,
+        "seasonId": 267,
+        "stage": "regular",
+        "excludedMatches": [],
+        "changes": "Agregação por jogador e clube em 380 partidas. Minutos e titularidade de match_players, jogos de appeared em player_match_statistics, demais indicadores de player_match_statistics apenas para quem atuou. Sem totais cumulativos, sem imputação. IDs locais separados do Sofascore.",
+        "scope": "Uso não comercial. Toda a fase regular. Contabilizada apenas a partida remarcada entre Bournemouth e Luton. Minutos conforme escalações e totais do jogador no clube. Entradas de zero minuto mantidas como participações. Sem imputação de métricas ausentes.",
+        "provider": "11footy",
+        "coverage": {
+          "matches": 380,
+          "scheduled": 380,
+          "unavailable": [
+            "rating",
+            "expectedGoals",
+            "tackles",
+            "passes",
+            "duels",
+            "cards",
+            "saves"
+          ]
+        }
+      }
     }
   ],
-  "bundle": "66ad967f2cea1412fa6c1ea40c084232bb9541308e66d9b0417caebf5f880e9d",
-  "rankingBundle": "2c49f1b3748960b61bb52ecea1e57d6882a063951beb0fd6314379331bd23447"
+  "bundle": "b6325db6df789de82d982f4db2917c639e9064709fbfb8256deb54c96cba3f97",
+  "rankingBundle": "1978161bedf21af267f92aa48a31fcc9c14c321d6a951f0b73a2c9a795938c63"
 }
