@@ -1,0 +1,17 @@
+# Ligue 1 2021/22 · Fase regular
+
+© [11footy](https://github.com/fm-devlab/11footy-dataset/releases/tag/11footy-2026-11-10) · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Esta adaptação destina-se ao uso não comercial. Ao compartilhar, mantenha o crédito, a licença e a indicação das mudanças. [Licença da edição](https://raw.githubusercontent.com/fm-devlab/11footy-dataset/11footy-2026-11-10/LICENSE).
+
+De 6 de agosto de 2021 a 21 de maio de 2022, os 20 clubes disputaram 38 rodadas. Contamos uma vez os dois confrontos remarcados contra o Marseille, pelo 1 a 1 do Nice em 27 de outubro e pelo 2 a 1 do Lyon em 1º de fevereiro. A repescagem entre Saint-Étienne e Auxerre ficou fora. Conferimos todos os 380 placares e os 1.067 gols, incluindo gols contra. Os totais marcados e sofridos de cada clube conferem com a [tabela da temporada](https://www.rsssf.org/tablesf/fran2022.html). O Scout90 mostra 590 atletas em 604 combinações de jogador e clube. Em caso de transferência, as partidas ficam associadas ao clube da escalação.
+
+## Conferência de minutos
+
+Na rodada 30, a escalação do Montpellier trazia seis entradas contra o Brest. A tabela de substituições registra cinco. Mantivemos Enzo Tchato no lugar de Valère Germain aos 83 minutos e removemos a entrada de Sacha Delaye sem ficha de eventos. Germain passou de 1.969 para 1.968 minutos e Delaye de 245 para 239 na temporada. A súmula de substituições da 11footy vincula diretamente o ID 44560 ao 3856. O ID 44180 não consta nessas trocas e não tem estatísticas nessa partida. Preservamos a ficha com camisa e eventos. O Montpellier passa de 997 a 990 minutos e Tchato soma sete. Outras fichas divergem sobre a identidade de quem entrou. [Relato de Tchato no site do clube](https://mhscfoot.com/articles/2025-2026/equipe-pro/enzo-tchato-le-100-pailladin/) · [Substituição registrada por L’Équipe](https://www.lequipe.fr/Football/match-direct/ligue-1/2021-2022/montpellier-brest-live/515773)
+
+Nas demais partidas, usamos os minutos das escalações. Mantivemos 311 entradas com zero minuto que a tabela de eventos conta como um. Os 85 minutos de Fransérgio contra o Nice seguem a troca com Dilane Bakwa e o total sazonal do Bordeaux. A ficha de eventos informa 90. Contamos as entradas com zero minuto como participação. Há 12 registros por clube sem minutos positivos e 199 com mais participações que a contagem de jogos com minutos positivos da fonte. As duas diferenças de minutos com os totais sazonais são as de Germain e Delaye, detalhadas acima.
+
+## Origem e cobertura
+
+Agregação de 380 jogos por atleta e clube. IDs locais separados por tipo e código de origem. Partidas, titularidades e minutos pelas escalações, demais métricas pelas estatísticas individuais dos jogos. Na rodada 30, mantida a troca de Germain por Tchato aos 83 minutos, excluída uma entrada sem evento de Delaye. Dados ausentes preservados sem imputação. Competição 9 e temporada 209 no provedor. [Dados da liga](https://github.com/fm-devlab/11footy-dataset/releases/download/11footy-2026-11-10/france.ligue-1.csv.zip) · [Cadastro de jogadores](https://github.com/fm-devlab/11footy-dataset/releases/download/11footy-2026-11-10/players.csv.zip)
+
+A edição inclui jogos, titularidades, minutos, gols, assistências, gols contra, chutes, chutes no alvo, passes-chave e faltas cometidas e sofridas. Faltam os passes-chave de Enzo Tchato e Dilane Bakwa. Os dois valores permanecem nulos. Nota, xG, cartões, defesas, duelos e outras métricas sem cobertura ficam indisponíveis.

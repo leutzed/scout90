@@ -1543,8 +1543,41 @@
           ]
         }
       }
+    },
+    {
+      "competition": "Ligue 1",
+      "season": "2021/22",
+      "path": "dados/fr-2021-22-11footy/consolidado.json",
+      "search": "dados/fr-2021-22-11footy/indice.json",
+      "country": "fr",
+      "status": "partial",
+      "source": {
+        "author": "11footy",
+        "license": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "release": "https://github.com/fm-devlab/11footy-dataset/releases/tag/11footy-2026-11-10",
+        "competitionId": 9,
+        "seasonId": 209,
+        "stage": "regular",
+        "excludedMatches": [],
+        "changes": "Agregação de 380 jogos por atleta e clube. IDs locais separados por tipo e código de origem. Partidas, titularidades e minutos pelas escalações, demais métricas pelas estatísticas individuais dos jogos. Na rodada 30, mantida a troca de Germain por Tchato aos 83 minutos, excluída uma entrada sem evento de Delaye. Dados ausentes preservados sem imputação.",
+        "scope": "Uso não comercial. Fase regular completa sem repescagem. Minutos das escalações, incluindo entradas com zero minuto. Nice e Lyon contra Marseille contados apenas pelos resultados dos jogos remarcados.",
+        "coverage": {
+          "matches": 380,
+          "scheduled": 380,
+          "unavailable": [
+            "rating",
+            "expectedGoals",
+            "tackles",
+            "passes",
+            "duels",
+            "cards",
+            "saves"
+          ]
+        }
+      }
     }
   ],
-  "bundle": "d51167ff51f8ea6a527b6956f2c3af0b99c4e8ff4e0a3ca4fc988945acfa654c",
-  "rankingBundle": "aee333e855bc3d7ce95965c91c0a74cb2f35a3e69fcb6c41f723efd26f046619"
+  "bundle": "3160131243d289d3d7862ff4e81bd03ec2257947138717fcb69675f2483807f2",
+  "rankingBundle": "d8a604babc465a827fc7b09b96edd6d858595f11be63958d7025f58df8ca349e"
 }
