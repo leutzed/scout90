@@ -1352,8 +1352,42 @@
           ]
         }
       }
+    },
+    {
+      "competition": "Bundesliga",
+      "season": "2022/23",
+      "path": "dados/de-2022-23-11footy/consolidado.json",
+      "search": "dados/de-2022-23-11footy/indice.json",
+      "country": "de",
+      "status": "partial",
+      "source": {
+        "author": "11footy",
+        "license": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "release": "https://github.com/fm-devlab/11footy-dataset/releases/tag/11footy-2026-11-10",
+        "competitionId": 7,
+        "seasonId": 61,
+        "stage": "regular",
+        "excludedMatches": [],
+        "changes": "Agregação por jogador e clube em 306 partidas. Minutos e titularidade de match_players, jogos de appeared em player_match_statistics, demais indicadores de player_match_statistics apenas para quem atuou. Sem totais cumulativos, sem imputação. IDs locais separados do Sofascore. Correção de grafia de Julian Eitschberger e exclusão de uma ficha repetida sem eventos em Wolfsburg x Hertha (ID 42078).",
+        "scope": "Uso não comercial. Fase regular inteira, sem repescagem. Os minutos de escalação prevalecem sobre os eventos para entradas de duração zero. Estatísticas ausentes permanecem nulas ou omitidas. Hertha, rodada 34: uma entrada de Julian Eitschberger, camisa 42. Grafia corrigida e ficha redundante sem eventos excluída.",
+        "provider": "11footy",
+        "coverage": {
+          "matches": 306,
+          "scheduled": 306,
+          "unavailable": [
+            "rating",
+            "expectedGoals",
+            "tackles",
+            "passes",
+            "duels",
+            "cards",
+            "saves"
+          ]
+        }
+      }
     }
   ],
-  "bundle": "b6325db6df789de82d982f4db2917c639e9064709fbfb8256deb54c96cba3f97",
-  "rankingBundle": "1978161bedf21af267f92aa48a31fcc9c14c321d6a951f0b73a2c9a795938c63"
+  "bundle": "69c40a32c7873ab3e3768677db5efdfcf24c3693ac6768b16cb9678d5a8ced26",
+  "rankingBundle": "358f644df50d8b61bc549c1afbc7241a0434c25345cb407dd2efc29891f66ef6"
 }
