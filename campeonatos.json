@@ -1428,8 +1428,55 @@
           ]
         }
       }
+    },
+    {
+      "competition": "MLS (cobertura parcial)",
+      "season": "2023",
+      "path": "dados/mls-2023-asa/consolidado.json",
+      "originals": [
+        {
+          "name": "01-xgoals.json",
+          "path": "dados/mls-2023-asa/originais/01-xgoals.json"
+        },
+        {
+          "name": "02-xpass.json",
+          "path": "dados/mls-2023-asa/originais/02-xpass.json"
+        },
+        {
+          "name": "03-players.json",
+          "path": "dados/mls-2023-asa/originais/03-players.json"
+        },
+        {
+          "name": "04-teams.json",
+          "path": "dados/mls-2023-asa/originais/04-teams.json"
+        },
+        {
+          "name": "05-games.json",
+          "path": "dados/mls-2023-asa/originais/05-games.json"
+        }
+      ],
+      "search": "dados/mls-2023-asa/indice.json",
+      "country": "us",
+      "status": "partial",
+      "source": {
+        "name": "American Soccer Analysis",
+        "url": "https://www.americansocceranalysis.com/",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "licenseEvidence": "https://app.americansocceranalysis.com/api/v1/openapi.json",
+        "stage": "Regular Season",
+        "seasonEnd": "2023-10-21",
+        "retrieved": "2026-12-26",
+        "coverage": "partial-metrics",
+        "games": 493,
+        "teams": 29,
+        "records": 856,
+        "distinctPlayers": 827,
+        "notes": "Scout90 adaptou nomes de campos, posições e IDs e manteve os IDs ASA em sourceId. Temporada regular, sem playoffs. Minutos incluem acréscimos, assistências primárias e aparições segundo count_games de passes. Diferenças de placar não atribuídas a atletas. Sem duelos, notas ou métricas defensivas.",
+        "seasonStart": "2023-02-25"
+      }
     }
   ],
-  "bundle": "adbd6936d99052badb7dab895ca716373e47d880cf07f7942e1e27f81daaf2f7",
-  "rankingBundle": "17819e06db41ee12eace454531d307bb8f74f641dc0a4f5dff9270d131111d38"
+  "bundle": "08df77402207ef336f1db21ecd9d7d572f3f9920a5c02055144dd7006e5c0a66",
+  "rankingBundle": "4dce990f42f0b270de9b0ecdd7052ba235602a5dc821fface1e09b7456e226ce"
 }
