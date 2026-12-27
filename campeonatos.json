@@ -2184,8 +2184,54 @@
           ]
         }
       }
+    },
+    {
+      "competition": "Brasileirão Série A",
+      "season": "2020",
+      "path": "dados/br-a-2020-cbf/consolidado.json",
+      "search": "dados/br-a-2020-cbf/indice.json",
+      "country": "br",
+      "status": "partial",
+      "source": {
+        "author": "BrazilianFootball/Data",
+        "attribution": "Igor Patrício Michels · BrazilianFootball/Data · Súmulas da CBF",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "release": "https://github.com/BrazilianFootball/Data/tree/f843c814c550808ae50cdb01c39680f90a01513a/results",
+        "doi": "https://doi.org/10.5281/zenodo.15207727",
+        "competitionId": 325,
+        "seasonId": "Serie_A_2020",
+        "stage": "regular",
+        "excludedMatches": [],
+        "changes": "Agregação por atleta e clube, nomes abreviados, IDs locais e gols contra separados. Minutos com acréscimos. Revisão das escalações nos jogos 097 e 302 e da autoria de um gol no jogo 251. Veja o README.",
+        "scope": "38 rodadas. Minutos incluem acréscimos e podem ultrapassar 90 por jogo. Sem notas, assistências, finalizações, duelos ou passes. IDs CBF independentes de outros provedores.",
+        "coverage": {
+          "matches": 380,
+          "scheduled": 380,
+          "available": [
+            "minutesPlayed",
+            "appearances",
+            "matchesStarted",
+            "goals",
+            "ownGoals"
+          ],
+          "unavailable": [
+            "rating",
+            "assists",
+            "totalShots",
+            "shotsOnTarget",
+            "keyPasses",
+            "expectedGoals",
+            "passes",
+            "tackles",
+            "duels",
+            "saves",
+            "cards"
+          ]
+        }
+      }
     }
   ],
-  "bundle": "d48d52d079f598409234df358af63c55798dfc60882f9097da7188cd9cbe8a6d",
-  "rankingBundle": "edc71e7e2be76aa96c366682773044878c71d77765889498ceb56a576ab55823"
+  "bundle": "1b3a6ee6f26c5f33a95b3210c5c1beb7af1b4e6e291809f86f28f40e7e8570e2",
+  "rankingBundle": "ea80a8529f4fc4e5c38f6db57fcd35fde1aea920a1c4657b7e62648079882a49"
 }
