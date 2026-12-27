@@ -1691,8 +1691,41 @@
           ]
         }
       }
+    },
+    {
+      "competition": "Ligue 1",
+      "season": "2020/21",
+      "path": "dados/fr-2020-21-11footy/consolidado.json",
+      "search": "dados/fr-2020-21-11footy/indice.json",
+      "country": "fr",
+      "status": "partial",
+      "source": {
+        "author": "11footy",
+        "license": "CC BY-NC 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "release": "https://github.com/fm-devlab/11footy-dataset/releases/tag/11footy-2026-11-10",
+        "competitionId": 9,
+        "seasonId": 208,
+        "stage": "regular",
+        "excludedMatches": [],
+        "changes": "Agregação por jogador e clube com IDs próprios por entidade e ID 11footy. Quatro entradas sem troca confirmada excluídas, quatro saídas conciliadas com os substitutos e uma expulsão com o evento. Estatísticas dos jogos sem imputação.",
+        "scope": "Uso não comercial. 380 jogos da fase regular sem repescagem. Entradas com zero minuto contam como participação. Métricas ausentes nulas ou omitidas.",
+        "coverage": {
+          "matches": 380,
+          "scheduled": 380,
+          "unavailable": [
+            "rating",
+            "expectedGoals",
+            "tackles",
+            "passes",
+            "duels",
+            "cards",
+            "saves"
+          ]
+        }
+      }
     }
   ],
-  "bundle": "e60fd442ec464eef2c6bb30cb78ba072a596811c3afa045c2813e08870f2696c",
-  "rankingBundle": "16310bb3990c571c87ab240094d19c2151b0b7ef8252ff7b0adda102d1beb16a"
+  "bundle": "d42477e47e74eb8ea5b53b5d7dd05ae84116ee9374a66e97807d1359ee121d77",
+  "rankingBundle": "14bb6b6f06ec750d567db711abc862cd1dea0e619d806caac960a3198b7a62de"
 }
