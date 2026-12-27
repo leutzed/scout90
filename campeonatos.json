@@ -1724,8 +1724,54 @@
           ]
         }
       }
+    },
+    {
+      "competition": "Brasileirão Série A",
+      "season": "2025",
+      "path": "dados/br-a-2025-cbf/consolidado.json",
+      "search": "dados/br-a-2025-cbf/indice.json",
+      "country": "br",
+      "status": "partial",
+      "source": {
+        "author": "BrazilianFootball/Data",
+        "attribution": "Igor Patrício Michels · BrazilianFootball/Data · Súmulas da CBF",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "release": "https://github.com/BrazilianFootball/Data/tree/f843c814c550808ae50cdb01c39680f90a01513a/results",
+        "doi": "https://doi.org/10.5281/zenodo.15207727",
+        "competitionId": 325,
+        "seasonId": "Serie_A_2025",
+        "stage": "regular",
+        "excludedMatches": [],
+        "changes": "Agregação de escalações e eventos por registro CBF e clube. Duração com acréscimos por trecho. Gols contra separados. Correção do código 87 do Juventude pelo registro da súmula. Nomes de exibição abreviados e IDs locais.",
+        "scope": "38 rodadas. Minutos incluem acréscimos e podem ultrapassar 90 por jogo. Sem notas, assistências, finalizações, duelos ou passes. IDs CBF independentes de outros provedores.",
+        "coverage": {
+          "matches": 380,
+          "scheduled": 380,
+          "available": [
+            "minutesPlayed",
+            "appearances",
+            "matchesStarted",
+            "goals",
+            "ownGoals"
+          ],
+          "unavailable": [
+            "rating",
+            "assists",
+            "totalShots",
+            "shotsOnTarget",
+            "keyPasses",
+            "expectedGoals",
+            "passes",
+            "tackles",
+            "duels",
+            "saves",
+            "cards"
+          ]
+        }
+      }
     }
   ],
-  "bundle": "d42477e47e74eb8ea5b53b5d7dd05ae84116ee9374a66e97807d1359ee121d77",
-  "rankingBundle": "14bb6b6f06ec750d567db711abc862cd1dea0e619d806caac960a3198b7a62de"
+  "bundle": "f4a6b1f17dec6eb5e74e126c0e1df37d10f2e33178e43eb02737ed48d23469c7",
+  "rankingBundle": "d9cd867d6e9c487276e5b98167d64af7ae6513943cd15ec491f619df80181572"
 }
