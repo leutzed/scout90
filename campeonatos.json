@@ -1908,8 +1908,54 @@
           ]
         }
       }
+    },
+    {
+      "competition": "Brasileirão Série A",
+      "season": "2023",
+      "path": "dados/br-a-2023-cbf/consolidado.json",
+      "search": "dados/br-a-2023-cbf/indice.json",
+      "country": "br",
+      "status": "partial",
+      "source": {
+        "author": "BrazilianFootball/Data",
+        "attribution": "Igor Patrício Michels · BrazilianFootball/Data · Súmulas da CBF",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "release": "https://github.com/BrazilianFootball/Data/tree/f843c814c550808ae50cdb01c39680f90a01513a/results",
+        "doi": "https://doi.org/10.5281/zenodo.15207727",
+        "competitionId": 325,
+        "seasonId": "Serie_A_2023",
+        "stage": "regular",
+        "excludedMatches": [],
+        "changes": "Agregação por atleta e clube, nomes abreviados, IDs locais e gols contra separados. Minutos com acréscimos. Conciliação de uma entrada duplicada no jogo 056 e de duas camisas sem registro nos jogos 167 e 248 e da autoria de um gol contra no jogo 217. Veja o README.",
+        "scope": "38 rodadas. Minutos incluem acréscimos e podem ultrapassar 90 por jogo. Sem notas, assistências, finalizações, duelos ou passes. IDs CBF independentes de outros provedores.",
+        "coverage": {
+          "matches": 380,
+          "scheduled": 380,
+          "available": [
+            "minutesPlayed",
+            "appearances",
+            "matchesStarted",
+            "goals",
+            "ownGoals"
+          ],
+          "unavailable": [
+            "rating",
+            "assists",
+            "totalShots",
+            "shotsOnTarget",
+            "keyPasses",
+            "expectedGoals",
+            "passes",
+            "tackles",
+            "duels",
+            "saves",
+            "cards"
+          ]
+        }
+      }
     }
   ],
-  "bundle": "fce2620eaeb5eb5d82539f95540595e5f57476c1c6274aff4a6292d8d52bf2c0",
-  "rankingBundle": "33d6e4207de9bb7f8630778c2e6edbd8953e9e95b7b5591d1e62e5c28f7e4219"
+  "bundle": "66382ab22699f5da10fffd4a39bee6ff49478de5cdfb20624c805b364b2ee726",
+  "rankingBundle": "b0e521c601acb6f02b3128ebf7bc48514ccd70d84f70c0dcbeedc9d3751eaaed"
 }
