@@ -1816,8 +1816,54 @@
           ]
         }
       }
+    },
+    {
+      "competition": "Brasileirão Série A",
+      "season": "2024",
+      "path": "dados/br-a-2024-cbf/consolidado.json",
+      "search": "dados/br-a-2024-cbf/indice.json",
+      "country": "br",
+      "status": "partial",
+      "source": {
+        "author": "BrazilianFootball/Data",
+        "attribution": "Igor Patrício Michels · BrazilianFootball/Data · Súmulas da CBF",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "release": "https://github.com/BrazilianFootball/Data/tree/f843c814c550808ae50cdb01c39680f90a01513a/results",
+        "doi": "https://doi.org/10.5281/zenodo.15207727",
+        "competitionId": 325,
+        "seasonId": "Serie_A_2024",
+        "stage": "regular",
+        "excludedMatches": [],
+        "changes": "Agrupamento por registro da CBF e clube. IDs locais e nomes abreviados. Gols contra separados e minutos com acréscimos. Revisão da escalação inicial no jogo 004, de uma troca no 141 e de um registro no 205. Consulte os critérios no README.",
+        "scope": "38 rodadas. Minutos incluem acréscimos e podem ultrapassar 90 por jogo. Sem notas, assistências, finalizações, duelos ou passes. IDs CBF independentes de outros provedores.",
+        "coverage": {
+          "matches": 380,
+          "scheduled": 380,
+          "available": [
+            "minutesPlayed",
+            "appearances",
+            "matchesStarted",
+            "goals",
+            "ownGoals"
+          ],
+          "unavailable": [
+            "rating",
+            "assists",
+            "totalShots",
+            "shotsOnTarget",
+            "keyPasses",
+            "expectedGoals",
+            "passes",
+            "tackles",
+            "duels",
+            "saves",
+            "cards"
+          ]
+        }
+      }
     }
   ],
-  "bundle": "44c2d3263e29aedf1bac6b76e3d1d781ac4a60983ad4cd03c34fad8b4e34061b",
-  "rankingBundle": "636a696cd4fc640ee5d5059315331eea94cca1e0eaed75b170a04e2cda3669ea"
+  "bundle": "1535a476c007f96145f881f484458a8e2e403c76027d2d3d4ae2a17cd285c657",
+  "rankingBundle": "3f9f97c4c4a321cf1b091b4b19a1f3f974f252cd27bdb3f2496f98a8f1563de9"
 }
