@@ -2000,8 +2000,54 @@
           ]
         }
       }
+    },
+    {
+      "competition": "Brasileirão Série A",
+      "season": "2022",
+      "path": "dados/br-a-2022-cbf/consolidado.json",
+      "search": "dados/br-a-2022-cbf/indice.json",
+      "country": "br",
+      "status": "partial",
+      "source": {
+        "author": "BrazilianFootball/Data",
+        "attribution": "Igor Patrício Michels · BrazilianFootball/Data · Súmulas da CBF",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "release": "https://github.com/BrazilianFootball/Data/tree/f843c814c550808ae50cdb01c39680f90a01513a/results",
+        "doi": "https://doi.org/10.5281/zenodo.15207727",
+        "competitionId": 325,
+        "seasonId": "Serie_A_2022",
+        "stage": "regular",
+        "excludedMatches": [],
+        "changes": "Agregação por atleta e clube, nomes abreviados, IDs locais e gols contra separados. Minutos com acréscimos. Veja o README.",
+        "scope": "38 rodadas. Minutos incluem acréscimos e podem ultrapassar 90 por jogo. Sem notas, assistências, finalizações, duelos ou passes. IDs CBF independentes de outros provedores.",
+        "coverage": {
+          "matches": 380,
+          "scheduled": 380,
+          "available": [
+            "minutesPlayed",
+            "appearances",
+            "matchesStarted",
+            "goals",
+            "ownGoals"
+          ],
+          "unavailable": [
+            "rating",
+            "assists",
+            "totalShots",
+            "shotsOnTarget",
+            "keyPasses",
+            "expectedGoals",
+            "passes",
+            "tackles",
+            "duels",
+            "saves",
+            "cards"
+          ]
+        }
+      }
     }
   ],
-  "bundle": "8289aed3f65d5bf50f913ed0ae4836fc42cc88a8bc594cfbb5e713dce69862a9",
-  "rankingBundle": "cac01c0e3b935106624810218e19353843213253abffcdeca03ea507a89b2500"
+  "bundle": "78440e2a664e1ba4864a76ccaaae71577f5a4514885541b2c71c09e8510000f1",
+  "rankingBundle": "77205d44d51816f851fd87acfeade8757f52d852e390100db0a27be5afbce82b"
 }
