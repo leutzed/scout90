@@ -1770,8 +1770,54 @@
           ]
         }
       }
+    },
+    {
+      "competition": "Brasileirão Série B",
+      "season": "2025",
+      "path": "dados/br-b-2025-cbf/consolidado.json",
+      "search": "dados/br-b-2025-cbf/indice.json",
+      "country": "br",
+      "status": "partial",
+      "source": {
+        "author": "BrazilianFootball/Data",
+        "attribution": "Igor Patrício Michels · BrazilianFootball/Data · Súmulas da CBF",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "release": "https://github.com/BrazilianFootball/Data/tree/f843c814c550808ae50cdb01c39680f90a01513a/results",
+        "doi": "https://doi.org/10.5281/zenodo.15207727",
+        "competitionId": 390,
+        "seasonId": "Serie_B_2025",
+        "stage": "regular",
+        "excludedMatches": [],
+        "changes": "Agregação por registro CBF e clube. Identificadores locais, nomes abreviados, gols contra separados, minutos com acréscimos. Reconciliação de 11 códigos de camisa e uma substituição omitida na escalação por intervalos. Critérios detalhados no README.",
+        "scope": "38 rodadas. Minutos incluem acréscimos e podem ultrapassar 90 por jogo. Sem notas, assistências, finalizações, duelos ou passes. IDs CBF independentes de outros provedores.",
+        "coverage": {
+          "matches": 380,
+          "scheduled": 380,
+          "available": [
+            "minutesPlayed",
+            "appearances",
+            "matchesStarted",
+            "goals",
+            "ownGoals"
+          ],
+          "unavailable": [
+            "rating",
+            "assists",
+            "totalShots",
+            "shotsOnTarget",
+            "keyPasses",
+            "expectedGoals",
+            "passes",
+            "tackles",
+            "duels",
+            "saves",
+            "cards"
+          ]
+        }
+      }
     }
   ],
-  "bundle": "f4a6b1f17dec6eb5e74e126c0e1df37d10f2e33178e43eb02737ed48d23469c7",
-  "rankingBundle": "d9cd867d6e9c487276e5b98167d64af7ae6513943cd15ec491f619df80181572"
+  "bundle": "b38e632fe142a86b93bb7859fab58091cdcb1d1cb2100f7412c49647f7b999ac",
+  "rankingBundle": "46d23b6f7d85711ee129545d20eb55436703860edc744ea50aa69079b2c18f62"
 }
