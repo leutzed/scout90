@@ -2276,8 +2276,54 @@
           ]
         }
       }
+    },
+    {
+      "competition": "Brasileirão Série A",
+      "season": "2018",
+      "path": "dados/br-a-2018-cbf/consolidado.json",
+      "search": "dados/br-a-2018-cbf/indice.json",
+      "country": "br",
+      "status": "partial",
+      "source": {
+        "author": "BrazilianFootball/Data",
+        "attribution": "Igor Patrício Michels · BrazilianFootball/Data · Súmulas da CBF",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "release": "https://github.com/BrazilianFootball/Data/tree/f843c814c550808ae50cdb01c39680f90a01513a/results",
+        "doi": "https://doi.org/10.5281/zenodo.15207727",
+        "competitionId": 325,
+        "seasonId": "Serie_A_2018",
+        "stage": "regular",
+        "excludedMatches": [],
+        "changes": "Agregação por atleta e clube, nomes abreviados, IDs locais e gols contra separados. Minutos com acréscimos. ID local para o Paraná. Correção de escalação no jogo 094. Veja o README.",
+        "scope": "38 rodadas. Minutos incluem acréscimos e podem ultrapassar 90 por jogo. Sem notas, assistências, finalizações, duelos ou passes. IDs CBF independentes de outros provedores.",
+        "coverage": {
+          "matches": 380,
+          "scheduled": 380,
+          "available": [
+            "minutesPlayed",
+            "appearances",
+            "matchesStarted",
+            "goals",
+            "ownGoals"
+          ],
+          "unavailable": [
+            "rating",
+            "assists",
+            "totalShots",
+            "shotsOnTarget",
+            "keyPasses",
+            "expectedGoals",
+            "passes",
+            "tackles",
+            "duels",
+            "saves",
+            "cards"
+          ]
+        }
+      }
     }
   ],
-  "bundle": "c345b05cbd351ee211f9032637a416db229dd22821da8c6a31fe7982aedf575b",
-  "rankingBundle": "e164ae1039fc0c811a3baf0623d1f44c36ace393fe2c7aa3541659938a1cc3ad"
+  "bundle": "7419d912f7bdc8a90f8c9199dea33f89c7f203c8a56b5d83b9b98d75eb939bb8",
+  "rankingBundle": "e68fdc431645b18d41d3ad241b1fb56c52758d2670715e1d377f096772d658f6"
 }
