@@ -34,6 +34,57 @@ function postCardBars(metrics) {
   }));
 }
 
+// ---- Estatísticas escolhidas ----
+
+const postCardMaxItems = 9;
+const postCardGroups = {
+  "Participação":["appearances","starts","startsPct","minutesPerGame","equivalentGames"],
+  "Gols e finalização":["goals","nonPen","contributions","nonPenaltyContributions","xg","npxg","goalsOverXg","shots","shotsOn","shotAccuracy","offTarget","goalPct",
+    "minutesPerGoal","minutesPerContribution","insideGoals","outsideGoals","headerGoals","leftGoals","rightGoals","freeKickGoals","penaltyGoals","penaltyAttempts",
+    "penaltyPct","bigMiss","woodwork","offsides"],
+  "Criação e passe":["assists","key","chances","preAssist","passes","accurate","wrongPasses","passPct","finalThird","ownHalf","oppHalf","longBalls","longPct",
+    "cross","crossPct","dribbles","dribblePct","possessionLost","dispossessed","fouled","wonPenalty"],
+  "Defesa e duelos":["tackles","tacklePct","intercept","clearances","blocks","outfielderBlocks","duels","duelsPct","ground","groundPct","aerial","aerialPct","dribbledPast",
+    "errorsGoal","errorsShot"],
+  "Disciplina":["yellows","reds","totalCards","fouls","penaltyConceded","ownGoals"],
+  "Goleiro":["clean","cleanRate","saves","saveRate","inside","outside","inBoxSavePct","outBoxSavePct","goalsConceded","concededPerGame","claims","punches","runs",
+    "successRuns","runsPct","faced","savedPen","savesPct"]
+};
+const postCardKeys = new Set(Object.values(postCardGroups).flat());
+
+// Só métricas "por 90" têm as duas leituras. As demais já são um total, uma taxa ou uma média.
+const postCardHasUnits = key=>fields[key][1] === "rate";
+const postCardUnit = item=>postCardHasUnits(item.key) && item.unit !== "rate" ? "count" : "rate";
+
+function postCardItems(value) {
+  const seen = new Set();
+  return (Array.isArray(value) ? value : []).filter(item=>postCardKeys.has(item?.key) && !seen.has(item.key) && seen.add(item.key))
+    .slice(0,postCardMaxItems).map(item=>({key:item.key,unit:postCardUnit(item)}));
+}
+
+// Ponto de partida da seleção: as métricas da posição ou, em bases sem elas, os totais básicos da súmula.
+function postCardStarter(row,metrics) {
+  const items = postCardItems(metrics.filter(item=>Number.isFinite(item.position)).map(item=>({key:item.key,unit:"rate"})));
+  return items.length ? items : postCardItems(["starts","goals","yellows","reds"].map(key=>({key,unit:"count"}))).filter(item=>postCardHasData(row,item.key));
+}
+
+function postCardHasData(row,key) {
+  return Number.isFinite(measurement(row,key,"count"));
+}
+
+// Totais dependem dos minutos jogados, então aparecem sem percentil. Taxas e "por 90" são comparadas com o grupo.
+function postCardCustomBars(row,items,cohortRows) {
+  return items.filter(item=>postCardHasData(row,item.key)).flatMap(item=>{
+    const unit = postCardUnit(item);
+    if (unit === "count" || fields[item.key][1] === "count") {
+      return [{label:metricLabel(item.key,"count"),value:formatted(measurement(row,item.key,"count"),item.key,"count"),pct:null,width:null,tone:"mid"}];
+    }
+    const metric = detailMetric(row,item.key,cohortRows);
+    if (metric.position !== null) return postCardBars([metric]);
+    return metric.value === null ? [] : [{label:metric.label,value:formatted(metric.value,item.key,"rate"),pct:null,width:null,tone:"mid"}];
+  });
+}
+
 // Bases sem métricas de desempenho, como o histórico CBF, mostram os minutos por temporada no lugar dos percentis.
 function postCardSeasons(items,licensedOnly) {
   const list = items.filter(item=>Number.isFinite(item.minutes) && (item.licensed || !licensedOnly)).slice(0,8);
@@ -44,7 +95,7 @@ function postCardSeasons(items,licensedOnly) {
   }));
 }
 
-function postCardModel(row,metrics = detailMetrics,history = []) {
+function postCardModel(row,metrics = detailMetrics,history = [],items = null) {
   const data = athlete(row);
   const entry = triageEntryFor(row);
   const position = rankingPositionOf(row);
@@ -52,7 +103,8 @@ function postCardModel(row,metrics = detailMetrics,history = []) {
   const cohort = detailCohort(row,position);
   const source = triageLicensed(entry) ? sourceInfo(entry) : null;
   const minutes = row.minutesPlayed ?? 0;
-  const bars = postCardBars(metrics);
+  const bars = items ? postCardCustomBars(row,items,cohort.rows) : postCardBars(metrics);
+  const ranked = bars.some(item=>item.pct !== null);
   const byPosition = !/^jogadores/.test(cohort.label);
   return {
     name:triageName(row.player.name),club:row.team.name,
@@ -61,11 +113,11 @@ function postCardModel(row,metrics = detailMetrics,history = []) {
     facts:[position,age != null ? age + " anos" : "",data.heightCm ? decimal.format(data.heightCm / 100) + " m" : "",
       {right:"Destro",left:"Canhoto",both:"Ambidestro"}[data.preferredFoot] ?? ""].filter(Boolean),
     stats:postCardStats(row,position,playerAvailability(row)),
-    title:!bars.length ? "Minutos por temporada" : byPosition ? "Desempenho na posição" : "Desempenho na competição",
-    bars:bars.length ? bars : postCardSeasons(history,Boolean(source)),
+    title:items ? "Estatísticas" : !bars.length ? "Minutos por temporada" : byPosition ? "Desempenho na posição" : "Desempenho na competição",
+    bars:items || bars.length ? bars : postCardSeasons(history,Boolean(source)),
     // Só fotos do Commons, com autoria e licença, entram sozinhas. As demais dependem de o usuário enviar a imagem.
     photo:data.photoCredit && data.photoCredit.url === data.photoUrl ? data.photoCredit : null,
-    note:!bars.length ? "Temporadas com este registro no Scout90." :
+    note:!ranked ? (items ? "Números do jogador nesta edição." : "Temporadas com este registro no Scout90.") :
       "Percentil entre " + number.format(cohort.rows.length) + " " + cohort.label +
       " com 450+ minutos. P80: à frente de 80% do grupo." + (minutes < 900 ? " Amostra curta: menos de 900 minutos." : ""),
     source:source ? "Dados: " + [entry.source.attribution || source.name,source.license].filter(Boolean).join(" · ") : "",
@@ -210,11 +262,15 @@ function postCardBarList(ctx,{bars,title},x,y,width,height) {
   bars.forEach((item,index)=>{
     const line = top + step * index + step * .5;
     const percentileWidth = ranked ? 84 : 0, valueWidth = 130;
-    if (ranked) postCardText(ctx,"P" + item.pct,x + width,line,{font:"700 28px " + postCardDisplay,color:postCardColors[item.tone],align:"right"});
+    if (item.pct != null) postCardText(ctx,"P" + item.pct,x + width,line,{font:"700 28px " + postCardDisplay,color:postCardColors[item.tone],align:"right"});
     postCardText(ctx,item.value,x + width - percentileWidth,line,{font:"600 26px " + postCardBody,align:"right"});
     const labelWidth = width - percentileWidth - valueWidth - 12;
     postCardText(ctx,item.label,x,line,{font:postCardFit(ctx,item.label,labelWidth,26,20),width:labelWidth});
     const barY = line + 13;
+    if (item.width === null) {
+      postCardBox(ctx,x,barY + 3,width,2,1,postCardColors.line);
+      return;
+    }
     postCardBox(ctx,x,barY,width,8,4,postCardColors.track);
     if (item.width > 0) postCardBox(ctx,x,barY,Math.max(8,width * item.width / 100),8,4,postCardColors[item.tone]);
   });
@@ -260,7 +316,8 @@ function drawPostCard(canvas,model,format,{photo = null,flagImage = null,credit 
 
 // ---- Interface ----
 
-const postCardState = {model:null,format:"vertical",photo:null,credit:"",own:false,request:0};
+const postCardStoreKey = "scout90.post-card.v1";
+const postCardState = {row:null,mode:"position",items:[],model:null,format:"vertical",photo:null,credit:"",own:false,request:0};
 
 function postCardImage(src,cors = false) {
   return new Promise((resolve,reject)=>{
@@ -270,6 +327,53 @@ function postCardImage(src,cors = false) {
     image.onerror = ()=>reject(Error("Imagem indisponível"));
     image.src = src;
   });
+}
+
+// Goleiros e jogadores de linha guardam seleções separadas, reaproveitadas de um jogador para o outro.
+const postCardRole = row=>rankingPositionOf(row) === "Goleiro" ? "keeper" : "field";
+
+function savePostCardChoice() {
+  const saved = readLocal(postCardStoreKey,{}) ?? {};
+  persist(postCardStoreKey,{...saved,mode:postCardState.mode,[postCardRole(postCardState.row)]:postCardState.items});
+}
+
+function rebuildPostCard() {
+  const {row,mode,items} = postCardState;
+  postCardState.model = postCardModel(row,detailMetrics,playerHistoryItems(row),mode === "custom" ? items : null);
+}
+
+function renderPostCardOptions(focus = null) {
+  const {row,mode,items} = postCardState;
+  const custom = mode === "custom";
+  for (const button of $("post-card-mode").querySelectorAll("button")) button.setAttribute("aria-pressed",String(button.dataset.mode === mode));
+  $("post-card-custom").hidden = !custom;
+  $("post-card-body").classList.toggle("custom",custom);
+  if (!custom) return;
+  $("post-card-items").innerHTML = items.map(({key,unit},index)=>{
+    const name = h(metricLabel(key,"count"));
+    const units = !postCardHasUnits(key) ? "" : '<button type="button" class="btn" data-action="unit" aria-label="' + name + ": mostrar " +
+      (unit === "count" ? "por 90" : "total") + '">' + (unit === "count" ? "Total" : "Por 90") + '</button>';
+    return '<li data-key="' + key + '"><span>' + name + (postCardHasData(row,key) ? "" : '<small class="warn">Sem dado para este jogador</small>') + '</span>' + units +
+      '<button type="button" class="btn" data-action="up" aria-label="Subir ' + name + '"' + (index ? "" : " disabled") + '>↑</button>' +
+      '<button type="button" class="btn" data-action="remove" aria-label="Tirar ' + name + '">×</button></li>';
+  }).join("");
+  const chosen = new Set(items.map(item=>item.key));
+  $("post-card-add").innerHTML = '<option value="">Escolha uma estatística</option>' + Object.entries(postCardGroups).map(([group,keys])=>{
+    const options = keys.filter(key=>!chosen.has(key) && postCardHasData(row,key));
+    return options.length ? '<optgroup label="' + h(group) + '">' + options.map(key=>'<option value="' + key + '">' + h(metricLabel(key,"count")) + '</option>').join("") + '</optgroup>' : "";
+  }).join("");
+  const full = items.length >= postCardMaxItems;
+  $("post-card-add").disabled = full;
+  $("post-card-limit").textContent = items.length + " de " + postCardMaxItems + (full ? ". Tire uma para trocar." : "");
+  if (focus) ($("post-card-items").querySelector(focus) ?? $("post-card-add")).focus();
+}
+
+function changePostCardItems(items,focus) {
+  postCardState.items = items;
+  savePostCardChoice();
+  rebuildPostCard();
+  renderPostCardOptions(focus);
+  return renderPostCard();
 }
 
 async function renderPostCard() {
@@ -295,8 +399,14 @@ async function renderPostCard() {
 }
 
 async function openPostCard(row) {
-  const model = postCardModel(row,detailMetrics,playerHistoryItems(row));
-  Object.assign(postCardState,{model,photo:null,credit:"",own:false});
+  const saved = readLocal(postCardStoreKey,{}) ?? {};
+  const items = postCardItems(saved[postCardRole(row)]);
+  // Se nada da seleção salva existe nesta base, a janela abre com um ponto de partida que tem dado.
+  Object.assign(postCardState,{row,mode:saved.mode === "custom" ? "custom" : "position",items:items.some(item=>postCardHasData(row,item.key)) ? items : postCardStarter(row,detailMetrics),
+    photo:null,credit:"",own:false});
+  rebuildPostCard();
+  const model = postCardState.model;
+  renderPostCardOptions();
   $("post-card-file").value = "";
   $("post-card-download").disabled = $("post-card-copy").disabled = true;
   $("post-card-warning").hidden = model.licensed && !model.nonCommercial;
@@ -308,15 +418,14 @@ async function openPostCard(row) {
   if (!detailMetrics.some(item=>Number.isFinite(item.position))) {
     // As outras temporadas podem ainda estar carregando quando a janela abre.
     try { await refreshGlobalIndexes(); } catch { /* fica com as temporadas já carregadas */ }
-    if (postCardState.model !== model) return;
-    const updated = postCardModel(row,detailMetrics,playerHistoryItems(row));
-    Object.assign(model,{bars:updated.bars});
+    if (postCardState.row !== row) return;
+    rebuildPostCard();
     await renderPostCard();
   }
   if (!model.photo) return;
   try {
     const photo = await postCardImage(model.photo.url,true);
-    if (postCardState.model !== model || postCardState.own) return;
+    if (postCardState.row !== row || postCardState.own) return;
     Object.assign(postCardState,{photo,credit:"Foto: " + [model.photo.author,model.photo.license,"Wikimedia Commons"].filter(Boolean).join(", ")});
     await renderPostCard();
   } catch { /* fica com as iniciais */ }
@@ -334,14 +443,37 @@ if (typeof document !== "undefined" && document.getElementById("post-card-dialog
     postCardState.format = button.dataset.format;
     renderPostCard();
   });
+  $("post-card-mode").addEventListener("click",event=>{
+    const button = event.target.closest("button[data-mode]");
+    if (!button) return;
+    postCardState.mode = button.dataset.mode;
+    changePostCardItems(postCardState.items);
+  });
+  $("post-card-add").addEventListener("change",event=>{
+    const key = event.target.value;
+    if (key) changePostCardItems(postCardItems([...postCardState.items,{key,unit:"count"}]),"#post-card-add");
+  });
+  $("post-card-items").addEventListener("click",event=>{
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+    const key = button.closest("li").dataset.key, action = button.dataset.action;
+    const items = postCardState.items.map(item=>({...item}));
+    const index = items.findIndex(item=>item.key === key);
+    if (action === "unit") items[index].unit = items[index].unit === "count" ? "rate" : "count";
+    if (action === "up") items.splice(index - 1,0,...items.splice(index,1));
+    if (action === "remove") items.splice(index,1);
+    const target = action === "remove" ? items[Math.min(index,items.length - 1)]?.key : key;
+    changePostCardItems(items,'li[data-key="' + target + '"] [data-action="' + (action === "up" && index === 1 ? "remove" : action) + '"]');
+  });
+  $("post-card-reset").addEventListener("click",()=>changePostCardItems(postCardStarter(postCardState.row,detailMetrics)));
   $("post-card-file").addEventListener("change",async event=>{
     const file = event.target.files[0];
     if (!file) return;
-    const model = postCardState.model;
+    const row = postCardState.row;
     const url = URL.createObjectURL(file);
     try {
       const photo = await postCardImage(url);
-      if (postCardState.model !== model) return;
+      if (postCardState.row !== row) return;
       Object.assign(postCardState,{photo,credit:"",own:true});
       await renderPostCard();
     } catch {

@@ -92,6 +92,8 @@ Os percentis comparam o jogador só com a mesma posição, na mesma competição
 
 Na página do jogador, clique em **Ficha para post** para gerar uma imagem PNG com nome, clube, idade, posição, altura, pé, números da temporada e as mesmas barras de percentil da página. Em bases sem essas métricas, como o histórico CBF, as barras mostram os minutos por temporada. Há um modelo vertical (1080 × 1350) e um horizontal (1600 × 900). Use **Baixar PNG** ou **Copiar imagem**.
 
+Em **Personalizada**, escolha até nove estatísticas com dado para o jogador, como amarelos, vermelhos e faltas, e a ordem delas. As que têm as duas leituras alternam entre **Total** e **Por 90**. Totais saem sem percentil, porque dependem dos minutos jogados. A seleção fica no navegador e vale para os próximos jogadores, com uma lista para goleiros e outra para jogadores de linha.
+
 A foto do Wikimedia Commons entra sozinha, com autoria e licença no rodapé. Fotos sem licença declarada não entram: escolha um arquivo em **Usar minha foto** ou deixe as iniciais. A imagem é montada no navegador e a foto não é enviada a lugar nenhum. Nota média, salários, valor de mercado, contrato e anotações ficam de fora. Em edição sem fonte licenciada, a janela avisa para não usar a imagem em material para clubes.
 
 ## Recortes salvos
