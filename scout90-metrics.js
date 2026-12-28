@@ -60,6 +60,7 @@ const profiles = {
   goalkeeper:{label:"Goleiros", cols:["saves","inside","clean","claims","passPct"], note:"As bolas no alvo enfrentadas são a soma de defesas e gols sofridos dentro e fora da área."}
 };
 Object.assign(fields,{
+  age:["Idade","count"],
   nationality:["Nacionalidade","text"],birthDate:["Nascimento","date"],
   preferredFoot:["Pé preferido","text"],heightCm:["Altura (cm)","count"]
 });
@@ -199,6 +200,18 @@ Object.assign(profiles,{
       "minutesPerGoal","minutesPerContribution","minutesPerShot","shotsPerGoal","shotsOnPerGoal","offsides","insideGoals",
       "outsideGoals","penaltyAttempts","penaltyGoals","penaltyPct",...aerialMetrics,...chanceCreation,...widePlay,...playingTime]}
 });
+// Colunas essenciais (8 a 10) e ordenação padrão de cada aba do ranking. "Todas" mostra o conjunto completo.
+const rankingCores = {
+  overview:{sort:"contributions",core:["appearances","nonPen","assists","contributions","key","dribbles","tackles","intercept","aerialPct","passPct"]},
+  goalkeeper:{sort:"saveRate",core:["appearances","saveRate","inBoxSavePct","saves","cleanRate","claims","runsPct","passPct","longPct"]},
+  centerback:{sort:"aerial",core:["appearances","aerial","aerialPct","tackles","intercept","clearances","blocks","duelsPct","passPct","longPct"]},
+  fullback:{sort:"key",core:["appearances","cross","crossPct","key","chances","assists","dribbles","tackles","intercept","duelsPct"]},
+  holding:{sort:"tackles",core:["appearances","tackles","tacklePct","intercept","ground","duelsPct","passPct","longBalls","finalThird","possessionLost"]},
+  boxToBox:{sort:"duels",core:["appearances","duels","duelsPct","tackles","intercept","passPct","finalThird","key","contributions","dribbles"]},
+  playmaker:{sort:"key",core:["appearances","key","chances","assists","finalThird","dribbles","nonPen","shots","passPct","possessionLost"]},
+  forward:{sort:"nonPen",core:["appearances","nonPen","npxg","shots","shotAccuracy","goalPct","assists","key","aerial","dribbles"]}
+};
+for (const [key,value] of Object.entries(rankingCores)) Object.assign(profiles[key],value);
 const commonFinanceColumns = ["profileMarketValue","profileContract","value","contract","salary","annual","observedCost"];
 const financeActionsByProfile = {
   goalkeeper:["saveCost"],fullback:["contributionCost"],
@@ -239,6 +252,7 @@ function raw(row, key, bio) {
   if (Object.hasOwn(moneyballMetrics,key)) return moneyballMetrics[key][1](row);
   switch (key) {
     case "min": return row.minutesPlayed;
+    case "age": return seasonAge(row);
     case "nationality": return (bio ?? athlete(row)).nationality ? countryName((bio ?? athlete(row)).nationality) : null;
     case "birthDate": return (bio ?? athlete(row)).birthDate ?? null;
     case "preferredFoot": return footNames[(bio ?? athlete(row)).preferredFoot] ?? null;
@@ -307,10 +321,26 @@ function availableFinanceColumns() {
   return financeCache.columns;
 }
 
-function activeColumns(configuring = false) {
-  if (unit === "percent" && !configuring) return activeColumns(true).filter(key=>fields[key]?.[1] === "percent");
+// Essenciais com dado nesta base. Bases com cobertura parcial completam a lista com outras colunas do perfil que têm dado.
+const coreColumnCache = new WeakMap();
+function coreColumns(key) {
+  if (!coreColumnCache.has(base.results)) coreColumnCache.set(base.results,new Map());
+  const cache = coreColumnCache.get(base.results);
+  if (!cache.has(key)) {
+    const filled = column=>base.results.some(row=>raw(row,column) != null);
+    const core = profiles[key].core.filter(filled);
+    const extra = core.length >= 6 ? [] : profiles[key].cols.filter(column=>!core.includes(column) &&
+      !financeColumns.includes(column) && fields[column]?.[1] !== "text" && filled(column)).slice(0,10-core.length);
+    cache.set(key,core.length || extra.length ? [...core,...extra] : profiles[key].core);
+  }
+  return cache.get(key);
+}
+
+function activeColumns(configuring = false, full = false) {
+  if (unit === "percent" && !configuring) return activeColumns(true,true).filter(key=>fields[key]?.[1] === "percent");
   const finance = availableFinanceColumns();
   if (custom.has(profile)) return custom.get(profile).filter(key=>!financeColumns.includes(key) || finance.includes(key));
+  if (!full && columnMode === "core" && profiles[profile].core) return coreColumns(profile);
   const roleFinance = [...commonFinanceColumns,...(financeActionsByProfile[profile] || [])];
   const metrics = profiles[profile].cols;
   return [...new Set([...metrics.slice(0,5),...roleFinance.filter(key=>finance.includes(key)),

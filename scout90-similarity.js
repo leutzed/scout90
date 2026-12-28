@@ -278,7 +278,7 @@ function startSimilarity(row) {
   if (!row || hiddenPlayers.has(row.player.id)) return;
   similarityReference = globalRecordKey(row._edition ?? base,row);
   $("similar-search").value = "";
-  $("similar-position").checked = false;
+  $("similar-position").checked = true;
   const group = similarityPosition(row);
   const lens = profiles[profile].lens || profile;
   $("similar-profile").value = group === "G" ? "goalkeeper" :
