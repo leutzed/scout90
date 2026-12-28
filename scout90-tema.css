@@ -46,7 +46,7 @@ main:focus{outline:0}
 .btn{min-height:38px;border-radius:8px;padding:0 13px;font-size:13px}
 .btn.primary{color:var(--dark)}
 .btn.primary:disabled{background:#2a3a4f;border-color:#2a3a4f;color:var(--faint)}
-.icon-btn{min-width:32px;min-height:32px;border-radius:8px}
+.icon-btn{min-width:32px;min-height:32px;border-radius:8px;text-align:center}
 
 /* Cabeçalho das telas */
 .page-head{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
