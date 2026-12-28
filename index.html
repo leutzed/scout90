@@ -255,6 +255,7 @@
 <button type="button" class="btn" id="explore-picked" hidden>Ver mapa de calor</button>
 <button type="button" class="btn" id="export-picked-report" hidden disabled>Exportar relatório</button>
 <button type="button" class="btn" id="visual-picked-report" hidden>Resumo visual</button>
+<button type="button" class="btn" id="triage-picked-report" hidden>Relatório de triagem</button>
 <label class="heat-control" id="report-reference-option" hidden><input type="checkbox" id="report-reference" checked> Incluir jogador fixado no relatório</label>
 <span class="bulk-tip">Shift + clique para marcar um intervalo.</span>
 </div>
@@ -502,6 +503,12 @@
 <p class="hint">Prévia compartilhável. Salve como PDF em A4 e desative os cabeçalhos e rodapés do navegador.</p>
 <iframe id="visual-report-frame" title="Prévia do resumo visual do Scout90" sandbox="allow-same-origin allow-modals"></iframe>
 </dialog>
+<dialog id="triage-report-dialog" aria-labelledby="triage-report-title">
+<div class="section-head"><h2 id="triage-report-title">Relatório de triagem em duas páginas</h2><div class="actions"><button type="button" class="btn primary" id="print-triage-report">Imprimir / salvar como PDF</button><button type="button" class="btn" id="download-triage-report">Baixar HTML</button><button type="button" class="btn" data-close="triage-report-dialog">Fechar</button></div></div>
+<label class="triage-question">Pergunta do clube <input type="text" id="triage-question" maxlength="220" placeholder="Ex.: Centroavante de área, até 28 anos, Série B 2026, para jogo de cruzamentos."></label>
+<p class="hint">Percentis contra a mesma posição na mesma competição e temporada. Sem nota proprietária, salários ou anotações. Salve como PDF em A4 e desative os cabeçalhos e rodapés do navegador.</p>
+<iframe id="triage-report-frame" title="Prévia do relatório de triagem do Scout90" sandbox="allow-same-origin allow-modals"></iframe>
+</dialog>
 <dialog id="ranking-cuts-dialog" aria-labelledby="ranking-cuts-title">
 <div class="section-head"><h2 id="ranking-cuts-title">Recortes salvos</h2><button type="button" class="btn" data-close="ranking-cuts-dialog">Fechar</button></div>
 <p class="hint">Só neste navegador. Salva a base, os filtros, as colunas, a ordem e os jogadores marcados.</p>
@@ -537,6 +544,7 @@
 <script defer src="./scout90-coverage.js?v=1"></script>
 <script defer src="./scout90-history-chart.js?v=1"></script>
 <script defer src="./scout90-visual-report.js?v=ranking-todas-1"></script>
+<script defer src="./scout90-triage-report.js?v=1"></script>
 <script defer src="./scout90-start.js"></script>
 </body>
 </html>

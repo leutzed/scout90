@@ -64,6 +64,12 @@ O arquivo HTML abre no navegador sem internet. Para gerar PDF, abra o arquivo e 
 
 O relatório HTML respeita a ordem e as métricas da tabela que o gerou, incluindo colunas personalizadas e o modo **Por 90**, **Totais** ou **Só %**. Na comparação entre ligas, segue as métricas do comparador global. Colunas financeiras continuam fora do relatório compartilhável.
 
+## Relatório de triagem em duas páginas
+
+Marque de 1 a 6 jogadores no ranking e clique em **Relatório de triagem**. Escreva a pergunta do clube no campo do topo. A página 1 traz a pergunta, os critérios do recorte (com a parcela do grupo de referência que atende a cada um), o funil e a shortlist com idade, clube, minutos, ponto forte e alerta. A página 2 traz barras de percentil, minutos por temporada e o que validar em vídeo.
+
+Os percentis comparam o jogador só com a mesma posição, na mesma competição e temporada, com pelo menos 450 minutos (ou o mínimo do filtro, se maior). Em métricas em que menor é melhor, o percentil já aparece invertido: P90 é melhor que 90% do grupo. O rodapé lista fonte, licença e data do corte declaradas no catálogo. O relatório não inclui a nota média, salários, valores cadastrados nem anotações privadas.
+
 ## Recortes salvos
 
 Na aba Jogadores, abra **Recortes salvos** e dê um nome ao recorte. Ele guarda competição, temporada, função, unidade, filtros, colunas, ordem e os registros marcados por jogador e clube. Em Filtros por coluna, use ≥/≤ para incluir a fronteira ou >/< para excluir.

@@ -1,0 +1,89 @@
+const {test}=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
+const root=path.resolve(__dirname,"..");
+const read=name=>fs.readFileSync(path.join(root,name),"utf8");
+const similarity=read("scout90-similarity.js");
+const context=vm.createContext({localStorage:{getItem:()=>null},document:{getElementById:()=>({addEventListener(){}})}});
+for (const name of ["scout90-state.js","scout90-metrics.js","scout90-similar-radar.js"]) vm.runInContext(read(name),context);
+vm.runInContext(similarity.slice(similarity.indexOf("function searchBound"),similarity.indexOf("function similarityRanking")),context);
+vm.runInContext(read("scout90-visual-report.js"),context);
+vm.runInContext(read("scout90-triage-report.js"),context);
+const api=vm.runInContext("({triageReportModel,triageReportBuild,triageAge,triagePositionGroup,triageCriterion,triageSourceLine,triageRank})",context);
+const entry={competition:"Brasileirão Série B",season:"2026",country:"br"};
+const make=(id,name,position,minutes,extra={})=>({row:{player:{id,name},team:{id:1,name:"Clube "+id},minutesPlayed:minutes,
+  goals:Math.round(id/2),penaltyGoals:0,assists:id%4,keyPasses:id,tackles:20-id,interceptions:5,totalShots:id*3,shotsOnTarget:id,
+  aerialDuelsWon:id*4,aerialDuelsWonPercentage:40+id,rating:7.1,matchesStarted:10,...extra},
+  entry,bio:{position,positionsDetailed:position==="F"?["ST"]:["CB"],birthDate:"1998-07-10"}});
+const population=[...Array.from({length:12},(_,i)=>make(i+1,"Atacante "+(i+1),"F",1000+i*100)),
+  ...Array.from({length:8},(_,i)=>make(100+i,"Zagueiro "+i,"D",1500,{goals:9}))];
+const model=extra=>api.triageReportModel({records:[population[11],population[3]],population,priority:["nonPen","aerial"],
+  columns:["goals","nonPen","assists","key","shots","aerial","aerialPct","tackles","rating","salary"],
+  question:"Centroavante de área, até 28 anos",origin:"Avançados · Por 90",scope:"Série B · 2026",
+  funnel:{total:20,reference:12,passed:4,missing:3,outside:0},sources:[api.triageSourceLine(entry)],...extra});
+
+test("two A4 pages with question, criteria, funnel, shortlist, bars, timeline and video checklist",()=>{
+  const html=api.triageReportBuild(model());
+  assert.match(html,/@page\{size:A4 portrait/);
+  assert.match(html,/\.page\+\.page\{break-before:page\}/);
+  assert.equal((html.match(/<main class="page">/g)||[]).length,2);
+  assert.match(html,/Centroavante de área, até 28 anos/);
+  assert.match(html,/Passaram nos critérios/);
+  assert.match(html,/3 registros ficaram fora por falta de dado/);
+  assert.match(html,/Forte:/);
+  assert.match(html,/Alerta:/);
+  assert.match(html,/Minutos por temporada/);
+  assert.match(html,/O que validar em vídeo/);
+  assert.match(html,/movimentos sem bola/);
+  assert.match(html,/Sem ajuste de nível entre ligas/);
+  assert.match(html,/fonte e licença não declaradas no catálogo/);
+  assert.doesNotMatch(html,/src=|href=/);
+});
+
+test("percentiles compare only the same position and never show rating or finance",()=>{
+  const m=model();
+  assert.match(m.cohortLabel,/^atacantes com pelo menos 450 min/);
+  const goals=m.players[0].metrics.find(x=>x.key==="goals");
+  assert(goals.pct>=80); // os zagueiros com 9 gols ficariam acima se entrassem no grupo
+  const html=api.triageReportBuild(m);
+  assert.doesNotMatch(html,/Nota média|Salário mensal|Salário anualizado/);
+  assert(m.keys.length<=10);
+  assert(!m.keys.some(k=>k.key==="rating"||k.key==="salary"||k.key==="min"));
+  const tackles=m.players[0].metrics.find(x=>x.key==="tackles");
+  assert(Number.isFinite(tackles.pct));
+});
+
+test("age uses the season reference date and missing CBF link is stated, not invented",()=>{
+  assert.equal(api.triageAge("1998-07-10","2026"),28);
+  assert.equal(api.triageAge("1998-07-10","2025/26"),27);
+  assert.equal(api.triageAge(null,"2026"),null);
+  const m=model();
+  assert.equal(m.players[0].age,28);
+  assert.match(m.players[0].historyNote,/histórico CBF/);
+});
+
+test("short samples and missing values are alerts, not zeros; text is escaped",()=>{
+  const thin=make(50,"<b>Novo</b>","F",300,{keyPasses:null});
+  const m=api.triageReportModel({records:[thin],population:[...population,thin],columns:["goals","key"],question:"<script>x</script>"});
+  assert.match(m.players[0].reading.alert,/amostra curta \(300 min\)/);
+  assert.match(m.players[0].reading.alert,/1 métrica sem dado/);
+  const html=api.triageReportBuild(m);
+  assert.match(html,/&lt;script&gt;/);
+  assert.match(html,/&lt;b&gt;Novo/);
+  assert.doesNotMatch(html,/<script>/);
+  assert.throws(()=>api.triageReportBuild({...m,players:[]}),/1 a 6/);
+});
+
+test("absolute criteria are translated into the share of the reference group",()=>{
+  const rows=population.slice(0,12).map(r=>r.row);
+  const step={key:"goals",label:"Gols ≥ 5",evaluate:row=>row.goals>=5?"pass":"fail"};
+  const c=api.triageCriterion(step,rows);
+  assert.match(c.detail,/% do grupo de referência atende/);
+  assert.equal(api.triageCriterion({label:"Minutos ≥ 900",evaluate:()=>"pass"},rows).detail,undefined);
+});
+
+test("declared sources carry license and cut date",()=>{
+  const s=api.triageSourceLine({competition:"Brasileirão Série A",season:"2025",source:{attribution:"BrazilianFootball/Data",license:"CC BY 4.0",retrieved:"2026-12-20"}});
+  assert.equal(s.text,"BrazilianFootball/Data · CC BY 4.0");
+  assert.equal(s.cut,"2026-12-20");
+});

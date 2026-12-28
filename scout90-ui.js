@@ -356,6 +356,7 @@ function renderPicked() {
   $("export-picked-report").hidden = !canReport;
   $("export-picked-report").disabled = !canReport;
   $("visual-picked-report").hidden = !canReport;
+  $("triage-picked-report").hidden = !canReport;
   $("clear-picked").hidden = !total;
 }
 
