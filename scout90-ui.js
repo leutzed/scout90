@@ -21,6 +21,7 @@ function rebuild() {
     [clubs.size,"clubes"],
     [base.results.filter(row => row.minutesPlayed >= 900).length,"registros com ≥ 900 min"]
   ].map(([value,label]) => "<div><strong>" + number.format(value) + "</strong><span>" + h(label) + "</span></div>").join("");
+  renderLeagueBadge();
   render();
 }
 
@@ -40,6 +41,7 @@ function renderControls() {
   const coverage = unit !== "percent" && profiles[profile].cols.includes("xg") ? xgCoverage() : "";
   const rateNote = unit === "percent" ? "O traço indica dado ausente ou nenhuma tentativa. Desarmes precisam de acertos e tentativas explícitos." : "";
   $("profile-note").textContent = [profiles[profile].note,coverage,rateNote].filter(Boolean).join(" ");
+  renderColumnMode();
 }
 
 const rankingFilters = new Map();
@@ -213,29 +215,35 @@ function sortHead(key,pinnedIndex) {
 }
 
 let rankingHeatCache;
+// Sem filtro de posição, cada jogador é colorido contra a própria posição (quando o grupo tem tamanho suficiente).
+function heatByPosition() {
+  return profile !== "goalkeeper" && !$("position").value;
+}
+
 function heatScales(columns, mode = unit) {
   if (!$("heat-toggle").checked) return new Map();
-  const signature = mode+"|"+columns.join(",");
+  const grouped = heatByPosition();
+  const signature = mode+"|"+grouped+"|"+columns.join(",");
   if (base.combined && rankingHeatCache?.profiles===activeProfiles && rankingHeatCache.signature===signature &&
       benchmark.length===rankingHeatCache.rows.length && benchmark.every((row,i)=>row===rankingHeatCache.rows[i])) {
     return rankingHeatCache.scales;
   }
-  const scales = new Map();
-  for (const key of columns) {
-    if (!metricDirection(key)) continue;
-    const values = benchmark.map(row => measurement(row,key,mode)).filter(Number.isFinite).sort((a,b) => a-b);
-    if (values.length < 2 || values[0] === values.at(-1)) continue;
-    let low = values[Math.floor((values.length - 1) * .05)];
-    let high = values[Math.ceil((values.length - 1) * .95)];
-    if (low === high) [low,high] = [values[0],values.at(-1)];
-    scales.set(key,{low,high});
-  }
+  const keys = columns.filter(key=>metricDirection(key));
+  const groups = new Map();
+  const groupOf = row=>{
+    if (!groups.has(row)) groups.set(row,heatGroupOf(row));
+    return groups.get(row);
+  };
+  const ranges = groupedHeatRanges(benchmark,keys,(row,key)=>measurement(row,key,mode),grouped ? groupOf : ()=>null);
+  const scales = ranges.all;
+  scales.byGroup = ranges.byGroup;
+  scales.groupOf = grouped ? groupOf : null;
   rankingHeatCache = base.combined ? {profiles:activeProfiles,signature,rows:benchmark,scales} : null;
   return scales;
 }
 
 function statAttributes(row,key,scales,classes,mode = unit) {
-  const scale = scales.get(key);
+  const scale = (scales.groupOf && scales.byGroup?.get(scales.groupOf(row))?.get(key)) || scales.get(key);
   const value = measurement(row,key,mode);
   if (!scale || !Number.isFinite(value)) return ' class="' + classes.trim() + '"';
   const hue = scoutingHeatHue(key,Math.min(1,Math.max(0,(value-scale.low)/(scale.high-scale.low))));
@@ -253,7 +261,7 @@ function rankingSnapshotValue(row,key) {
 }
 
 function rankingColumns() {
-  return ["min", ...activeColumns()];
+  return [...new Set(["min", ...(hasAges() ? ["age"] : []), ...activeColumns()])];
 }
 
 let rankingPage = 0;
@@ -261,8 +269,9 @@ const rankingPageSize = 100;
 $("ranking-prev").addEventListener("click",()=>renderRanking({page:rankingPage-1}));
 $("ranking-next").addEventListener("click",()=>renderRanking({page:rankingPage+1}));
 function renderRanking({keepHeader = false,page = rankingPage} = {}) {
+  renderColumnMode();
   const columns = rankingColumns();
-  if (!columns.includes(order.key)) order = {key:"min",asc:false};
+  if (!columns.includes(order.key)) order = fallbackOrder(columns);
   const previous = lastResults, previousPage = rankingPage;
   lastResults = filtered(columns);
   const total = lastResults.length;
@@ -277,6 +286,8 @@ function renderRanking({keepHeader = false,page = rankingPage} = {}) {
   $("ranking-range").textContent = number.format(first+1)+"–"+number.format(end)+" de "+number.format(total);
   if (changed || page!==previousPage) $("ranking-scroll").scrollTop = 0;
   const scales = heatScales(columns);
+  const scaleContext = document.querySelector(".scale-context");
+  if (scaleContext) scaleContext.textContent = scales.groupOf ? " · na mesma posição" : " · no grupo de comparação";
   const shownColumns = orderRankingPins(columns,rankColumnPins);
   const pinned = rankColumnPins.filter(key=>columns.includes(key));
   const reference = rankingReferenceRecord(rankReference,activeBaseId,rows,lastResults);
@@ -473,6 +484,8 @@ function render() {
   if (view === "similar") renderSimilarity();
   if (view === "explore") renderExplore();
   if (view === "global-search") renderGlobalSearch();
+  if (view === "sources") renderSourcesCatalog();
+  syncRoute();
 }
 
 function setView(next) {
@@ -489,7 +502,7 @@ function setView(next) {
 
 function selectProfile(key) {
   profile = key;
-  order = {key:key === "overview" ? "min" : profiles[key].cols[0] || "min",asc:false};
+  order = defaultOrder(key);
   renderControls();
   render();
 }
@@ -509,8 +522,11 @@ function fillDetail(row) {
   $("detail-contract").value = money.contract ?? "";
   $("detail-period-cost").value = periodCost(row) ?? "";
   detailActions();
+  renderDetailSummary(row);
+  renderDetailPerformance(row);
   $("detail-history-status").textContent = "";
-  $("player-dialog").showModal();
+  if (!$("player-dialog").open) $("player-dialog").showModal();
+  syncRoute();
 }
 
 function detailActions() {

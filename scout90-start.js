@@ -1,4 +1,4 @@
 "use strict";
 
 renderControls();
-initializeLibrary();
+initializeLibrary().finally(()=>applyRoute(initialHash));

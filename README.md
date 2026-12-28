@@ -4,6 +4,16 @@
 
 Cada campeonato e temporada tem um JSON consolidado. A base inicial do Brasileirão Série A 2026 tem 734 jogadores. As oito partes originais estão em `brasileirao-serie-a-2026-originais.zip`.
 
+## Primeira tela, links e fontes
+
+O painel abre direto no ranking. As notas de cada edição ficam em **Fontes e cobertura**, no menu lateral, com uma tabela de fonte, licença, data do corte e cobertura. Abaixo do seletor de competição, um selo curto mostra a fonte da liga ativa quando o catálogo a informa.
+
+Cada aba do ranking abre com 8 a 10 **colunas essenciais** e ordenada pela métrica principal do perfil. Use **Todas** para ver o conjunto completo. Em bases com cobertura parcial, as essenciais sem dado dão lugar a outras colunas do perfil que têm dado. A coluna **Idade** usa a idade na temporada. Sem filtro de posição, as cores comparam cada jogador com a própria posição quando o grupo tem ao menos 12 registros.
+
+A ficha do jogador mostra idade, posição, minutos e barras de percentil entre jogadores da mesma posição na mesma liga, com 450 minutos ou mais. A ficha privada (posição manual, salário, contrato e anotações) fica recolhida e continua só no navegador. **Semelhantes** abre com o mesmo grupo de posição ligado.
+
+A URL guarda a tela, a liga, a aba, a posição e os minutos mínimos, e a ficha aberta tem link próprio, como `#/jogador/840219?liga=brasileirao-serie-a-2026&clube=5981`. Use **Copiar link do jogador** para compartilhar.
+
 ## Ranking com todas as ligas
 
 Na tela principal, selecione **Competição → Todas as ligas**. A visão geral começa com todas as temporadas, goleiros e jogadores de linha, e zero minutos mínimos. Cada linha identifica clube, competição e temporada. Um atleta pode ter mais de um registro. Selecione uma temporada para restringir o conjunto ou uma liga para voltar ao ranking individual.
