@@ -111,3 +111,19 @@ test("without position data the cohort is every player and the label says so",()
   assert.equal(m.players[0].metrics.find(x=>x.key==="goals").pct,100);
   assert.equal(m.players[0].age,null);
 });
+
+test("the internal preview accepts unlicensed editions but is marked to stay away from clubs",()=>{
+  const internalEntry={competition:"Brasileirão Série B",season:"2026",country:"br"};
+  const unlicensed=population.map(item=>({...item,entry:internalEntry,key:"k"+item.row.player.id}));
+  const records=[unlicensed[11],unlicensed[3]];
+  assert.throws(()=>api.triageReportModel({records,population:unlicensed}),/fonte licenciada/);
+  const m=api.triageReportModel({records,population:unlicensed,internal:true,priority:["nonPen"],columns:["goals","nonPen"]});
+  assert.equal(m.internal,true);
+  assert.equal(m.players[0].key,"k12");
+  assert.match(m.sources[0].text,/uso interno/);
+  const html=api.triageReportBuild(m);
+  assert.match(html,/PRÉVIA INTERNA · NÃO ENVIAR/);
+  assert.match(html,/Não envie a clubes/);
+  const club=api.triageReportBuild(model());
+  assert.doesNotMatch(club,/PRÉVIA INTERNA/);
+});

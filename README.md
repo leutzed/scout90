@@ -4,15 +4,21 @@
 
 Cada campeonato e temporada tem um JSON consolidado. A base inicial do Brasileirão Série A 2026 tem 734 jogadores. As oito partes originais estão em `brasileirao-serie-a-2026-originais.zip`.
 
-## Primeira tela, links e fontes
+## Triagem, jogador e relatório
 
-O painel abre direto no ranking. As notas de cada edição ficam em **Fontes e cobertura**, no menu lateral, com uma tabela de fonte, licença, data do corte e cobertura. Abaixo do seletor de competição, um selo curto mostra a fonte da liga ativa quando o catálogo a informa.
+O painel abre na **Triagem**. Escolha um perfil pronto (centroavante de área, ponta de 1x1, meia criador, volante de cobertura, lateral construtor ou zagueiro de saída) ou monte o seu. Cada critério é um percentil mínimo dentro da posição, na mesma liga e temporada, entre jogadores com 450 minutos ou mais. Minutos mínimos e idade máxima completam o recorte. O funil mostra quantos passaram em cada etapa e quantos ficaram fora por falta de dado. Abaixo da tabela de quem passou, **Quase passaram** lista quem ficou a até 10 pontos de percentil de um único critério.
 
-Cada aba do ranking abre com 8 a 10 **colunas essenciais** e ordenada pela métrica principal do perfil. Use **Todas** para ver o conjunto completo. Em bases com cobertura parcial, as essenciais sem dado dão lugar a outras colunas do perfil que têm dado. A coluna **Idade** usa a idade na temporada. Sem filtro de posição, as cores comparam cada jogador com a própria posição quando o grupo tem ao menos 12 registros.
+Quando a base não traz a métrica de um critério, a triagem usa uma próxima (gols no lugar de gols sem pênalti, xG no lugar de xG sem pênalti) e avisa na linha do critério. Sem alternativa, o critério fica de fora e o aviso diz isso. Em bases sem posição, como o histórico CBF, os percentis comparam todos os jogadores de linha.
 
-A ficha do jogador mostra idade, posição, minutos e barras de percentil entre jogadores da mesma posição na mesma liga, com 450 minutos ou mais. A ficha privada (posição manual, salário, contrato e anotações) fica recolhida e continua só no navegador. **Semelhantes** abre com o mesmo grupo de posição ligado.
+A **página do jogador** tem link próprio, como `#/jogador/840219?liga=brasileirao-serie-a-2026&clube=5981`. Ela mostra idade, posição, minutos, jogos, gols, assistências e disponibilidade estimada (minutos sobre os jogos do clube na edição vezes 90), barras de percentil na posição, uma leitura rápida com ponto forte, alerta e o que validar em vídeo, alertas de amostra, as temporadas do mesmo registro em todas as bases e quatro semelhantes da mesma posição na mesma edição. A ficha privada (posição manual, salário, contrato e anotações) fica recolhida e continua só no navegador.
 
-A URL guarda a tela, a liga, a aba, a posição e os minutos mínimos, e a ficha aberta tem link próprio, como `#/jogador/840219?liga=brasileirao-serie-a-2026&clube=5981`. Use **Copiar link do jogador** para compartilhar.
+O **Relatório** monta a triagem de duas páginas a partir da shortlist da Triagem ou dos jogadores adicionados pela página de cada um, até seis. Dá para reordenar os nomes e editar o ponto forte e o alerta de cada um. O PDF para clubes usa só edições com fonte e licença declaradas no catálogo. As edições sem licença declarada geram apenas uma prévia interna, com a marca "Prévia interna · não enviar".
+
+O ranking completo, Todas as ligas, Explorar, Comparador e Semelhantes ficam em **Ferramentas avançadas**. As notas de cada edição estão em **Fontes e cobertura**, e **Sobre e metodologia** explica percentis, ausência de ajuste entre ligas e dados ausentes. A URL guarda a tela, a liga e o perfil da triagem.
+
+No ranking completo, cada aba do ranking abre com 8 a 10 **colunas essenciais** e ordenada pela métrica principal do perfil. Use **Todas** para ver o conjunto completo. Em bases com cobertura parcial, as essenciais sem dado dão lugar a outras colunas do perfil que têm dado. A coluna **Idade** usa a idade na temporada. Sem filtro de posição, as cores comparam cada jogador com a própria posição quando o grupo tem ao menos 12 registros.
+
+As fontes Inter e Space Grotesk (SIL Open Font License) ficam em `fontes/`, sem dependência externa.
 
 ## Ranking com todas as ligas
 

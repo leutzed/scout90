@@ -4,8 +4,8 @@
 // As funções puras ficam no início para os testes (tests/triage.test.cjs).
 
 const routeViews = {
-  ranking:"jogadores", shortlist:"observacao", "global-search":"todas-as-ligas", explore:"explorar",
-  compare:"comparador", similar:"semelhantes", sources:"fontes"
+  screening:"triagem", report:"relatorio", ranking:"jogadores", shortlist:"observacao", "global-search":"todas-as-ligas",
+  explore:"explorar", compare:"comparador", similar:"semelhantes", sources:"fontes", about:"sobre"
 };
 const routeViewByName = Object.fromEntries(Object.entries(routeViews).map(([view,name])=>[name,view]));
 
@@ -23,7 +23,7 @@ function parseRoute(hash) {
   });
   const params = Object.fromEntries(new URLSearchParams(query));
   if (parts[0] === "jogador" && /^\d+$/.test(parts[1] ?? "")) {
-    return {view:"ranking",player:Number(parts[1]),params};
+    return {view:"player",player:Number(parts[1]),params};
   }
   const view = routeViewByName[parts[0]];
   return view ? {view,player:null,params} : null;
@@ -33,7 +33,7 @@ function buildRoute({view,player,params = {}}) {
   const query = new URLSearchParams(Object.entries(params).filter(([,value])=>value !== "" && value != null));
   const tail = query.toString() ? "?" + query.toString() : "";
   if (player != null) return "#/jogador/" + encodeURIComponent(player) + tail;
-  return "#/" + (routeViews[view] ?? routeViews.ranking) + tail;
+  return "#/" + (routeViews[view] ?? routeViews.screening) + tail;
 }
 
 // Percentil por posto médio, de 0 a 100, igual ao do Comparador.
@@ -172,7 +172,7 @@ function renderLeagueBadge() {
   }
   const source = sourceInfo(base);
   if (!source) {
-    badge.innerHTML = activeBaseId ? link : "";
+    badge.innerHTML = activeBaseId ? '<span class="badge-internal">Uso interno · fica fora do material para clubes</span> ' + link : "";
     return;
   }
   const parts = ["Fonte: " + source.name, source.license, source.cut ? "corte de " + source.cut : "", source.coverage,
@@ -218,6 +218,7 @@ function renderDetailPerformance(row) {
     .filter(key=>key !== "appearances");
   const cohort = detailCohort(row,position);
   const league = row._edition ? globalEntryLabel(row._edition) : [base.competition,base.season].filter(Boolean).join(" ");
+  detailMetrics = [];
   const bars = keys.map(key=>{
     const value = measurement(row,key,"rate");
     const values = cohort.rows.map(item=>measurement(item,key,"rate")).filter(Number.isFinite);
@@ -225,6 +226,7 @@ function renderDetailPerformance(row) {
     const direction = metricDirection(key);
     const favorable = inCohort === null ? null : direction < 0 ? 100 - inCohort : inCohort;
     const tone = favorable === null || !direction ? "" : favorable >= 67 ? " good" : favorable <= 33 ? " weak" : "";
+    detailMetrics.push({key,label:metricLabel(key,"rate"),value:Number.isFinite(value) ? value : null,pct:direction ? favorable : null,direction});
     return '<li><span class="detail-bar-label">' + h(metricLabel(key,"rate")) + '</span>' +
       '<span class="detail-bar' + tone + '" aria-hidden="true"><i style="width:' + (favorable ?? 0) + '%"></i></span>' +
       '<span class="detail-bar-value">' + h(formatted(value,key,"rate")) +
@@ -239,21 +241,21 @@ function renderDetailPerformance(row) {
 
 function renderDetailSummary(row) {
   const data = athlete(row);
-  const age = seasonAge(row);
   const sourcePosition = data.position ? String(data.position).toUpperCase() : "";
-  const position = rankingPositionOf(row);
+  const count = value=>Number.isFinite(value) ? number.format(value) : "—";
+  const availability = typeof playerAvailability === "function" ? playerAvailability(row) : null;
   const facts = [
-    ["Idade", age == null ? "—" : age + " anos"],
-    ["Posição", [position, sourcePosition && sourcePosition !== position ? "(" + sourcePosition + ")" : ""].filter(Boolean).join(" ") || "—"],
-    ["Minutos", Number.isFinite(row.minutesPlayed) ? number.format(row.minutesPlayed) : "—"],
-    ["Jogos", Number.isFinite(row.appearances) ? number.format(row.appearances) +
-      (Number.isFinite(row.matchesStarted) ? " · " + number.format(row.matchesStarted) + " como titular" : "") : "—"]
+    ["Minutos",count(row.minutesPlayed),""],
+    ["Jogos",count(row.appearances),Number.isFinite(row.matchesStarted) ? number.format(row.matchesStarted) + " como titular" : ""],
+    ["Gols",count(row.goals),Number.isFinite(row.penaltyGoals) && row.penaltyGoals ? number.format(row.penaltyGoals) + " de pênalti" : ""],
+    ["Assistências",count(row.assists),""],
+    ["Disponibilidade",availability == null ? "—" : availability + "%",availability == null ? "" : "dos minutos do clube (estimado)"]
   ];
-  $("detail-summary").innerHTML = facts.map(([label,value])=>'<div><span>' + h(label) + '</span><strong>' + h(value) + '</strong></div>').join("");
+  $("detail-summary").innerHTML = facts.map(([label,value,note])=>'<div><span>' + h(label) + '</span><strong>' + h(value) + '</strong>' +
+    (note ? '<small>' + h(note) + '</small>' : '') + '</div>').join("");
   const manual = $("detail-position").options[0];
   if (manual) manual.textContent = sourcePosition ? "Usar posição da fonte (" + sourcePosition + ")" : "Sem posição na fonte";
 }
-
 // ---- Estado na URL ----
 
 // O link de entrada é guardado antes de a biblioteca carregar, para não ser sobrescrito pela base padrão.
@@ -281,7 +283,7 @@ function baseIdFromSlug(slug) {
 
 function currentRoute() {
   const params = {liga:baseRouteSlug()};
-  if ($("player-dialog").open && activePlayer) {
+  if (view === "player" && activePlayer) {
     return buildRoute({player:activePlayer.player.id,params:{...params,clube:activePlayer.team.id,
       ...(activePlayer._edition ? {edicao:routeSlug(activePlayer._edition.competition + " " + activePlayer._edition.season)} : {})}});
   }
@@ -291,7 +293,10 @@ function currentRoute() {
       min:$("minutes").value === (base.combined ? "0" : "900") ? "" : $("minutes").value,
       clube:$("team").value});
   }
-  if (view === "sources" || view === "shortlist") delete params.liga;
+  if (view === "screening" && typeof screeningState !== "undefined" && screeningState.preset in screeningPresets) {
+    params.perfil = screeningState.preset;
+  }
+  if (view === "sources" || view === "shortlist" || view === "about") delete params.liga;
   return buildRoute({view,params});
 }
 
@@ -324,7 +329,10 @@ async function applyRoute(hash = location.hash) {
       if (view !== "ranking") setView("ranking");
       if (profile !== profileKey) selectProfile(profileKey);
       else render();
-    } else if (view !== route.view) setView(route.view);
+    } else if (route.view === "screening") {
+      if (route.params.perfil in screeningPresets && screeningState.preset !== route.params.perfil) applyScreeningPreset(route.params.perfil);
+      if (view !== "screening") setView("screening");
+    } else if (route.view !== "player" && view !== route.view) setView(route.view);
     if (route.player != null) {
       const edition = route.params.edicao;
       const candidates = base.results.filter(row=>row.player.id === route.player &&
@@ -352,7 +360,6 @@ async function copyPlayerLink() {
 }
 
 $("detail-link").addEventListener("click",copyPlayerLink);
-$("player-dialog").addEventListener("close",()=>syncRoute());
 window.addEventListener("hashchange",()=>{
   if (location.hash !== currentRoute()) applyRoute();
 });

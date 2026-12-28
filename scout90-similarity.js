@@ -283,7 +283,6 @@ function startSimilarity(row) {
   const lens = profiles[profile].lens || profile;
   $("similar-profile").value = group === "G" ? "goalkeeper" :
     Object.hasOwn(similarityProfiles,lens) && lens !== "goalkeeper" ? lens : "overview";
-  $("player-dialog").close();
   setView("similar");
   $("similar-title").focus();
 }

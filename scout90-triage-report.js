@@ -146,7 +146,7 @@ function triageDate(value) {
 }
 
 function triageReportBuild(model,{preview=false}={}) {
-  const {question,origin,scope,cohortLabel,criteria=[],funnel,players,keys,sources=[],uncovered=[],notes=[],now=new Date()}=model;
+  const {question,origin,scope,cohortLabel,criteria=[],funnel,players,keys,sources=[],uncovered=[],notes=[],now=new Date(),internal=false}=model;
   if (!players?.length || players.length > triageMaxPlayers) throw Error("O relatório de triagem aceita de 1 a 6 jogadores.");
   const fmt = value=>Number.isFinite(value) ? number.format(value) : "—";
   const today = new Intl.DateTimeFormat("pt-BR",{dateStyle:"short"}).format(now);
@@ -191,6 +191,7 @@ function triageReportBuild(model,{preview=false}={}) {
     "Traço não é zero: o dado não existe ou não tem amostra.",
     uncovered.length ? "Sem dado nesta base: " + uncovered.join(", ") + "." : "",
     ...notes,
+    internal ? "Prévia interna: usa edição sem fonte licenciada declarada. Não envie a clubes." : "",
     "Não inclui nota proprietária, salários, valores cadastrados nem anotações privadas.",
     "Use para triagem e observação em vídeo, não como recomendação de contratação."
   ].filter(Boolean);
@@ -224,8 +225,11 @@ function triageReportBuild(model,{preview=false}={}) {
     '@page{size:A4 portrait;margin:10mm}@media print{body{background:#fff;font-size:9pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}'+
     '.page{max-width:none;margin:0;padding:0}.page+.page{break-before:page}button{display:none}h1{font-size:18pt}h2{font-size:10pt;margin:3mm 0 1.5mm}.tl li,.video li{font-size:8.5pt}footer{margin-top:3mm}.bars th,.bars td{padding:.6mm .8mm}.meter{margin:.4mm 0}header{padding-bottom:2mm}'+
     'section,.shortlist li,.tl,tr{break-inside:avoid}}'+
+    (internal ? '.page::before{content:"PRÉVIA INTERNA · NÃO ENVIAR";position:absolute;top:42%;left:50%;transform:translate(-50%,-50%) rotate(-28deg);'+
+      'font:700 46px/1 system-ui,sans-serif;color:#c0602a;opacity:.16;white-space:nowrap;pointer-events:none}.internal{color:#9a4a1c;font-weight:700}' : '')+
     '</style></head><body>'+
-    '<main class="page"><header><p class="eyebrow">SCOUT90 · TRIAGEM DE JOGADORES · PÁGINA 1 DE 2</p><h1>'+
+    '<main class="page"><header><p class="eyebrow">SCOUT90 · TRIAGEM DE JOGADORES · PÁGINA 1 DE 2</p>'+
+      (internal ? '<p class="internal">Prévia interna · não enviar a clubes</p>' : '')+'<h1>'+
       h(ask || "Pergunta do clube não informada")+'</h1><p class="muted">'+
       h(triageText([origin,scope,today].filter(Boolean).join(" · "),160))+'</p>'+control+'</header>'+
     '<section><h2>Critérios</h2><ol class="criteria">'+(criteria.length ? criteria.map(c=>'<li>'+h(triageText(c.label,110))+
@@ -243,11 +247,14 @@ function triageReportBuild(model,{preview=false}={}) {
 // Monta o modelo a partir de registros {row,entry,bio}. Não usa estado da página,
 // por isso também serve para gerar exemplos e testes fora do navegador.
 function triageReportModel({records,population,question="",origin="Ranking",scope="",mode="rate",
-  priority=[],columns=[],criteria=[],funnel=null,position="",positionTest=null,minutes=0,histories=new Map(),sources=[],notes=[],now=new Date()}) {
+  priority=[],columns=[],criteria=[],funnel=null,position="",positionTest=null,minutes=0,histories=new Map(),sources=[],notes=[],now=new Date(),
+  internal=false}) {
   const cohortMinutes = Math.max(triageCohortMinutes,Number(minutes) || 0);
-  const excluded = records.filter(record=>!triageLicensed(record.entry)).length;
-  records = records.filter(record=>triageLicensed(record.entry));
-  population = population.filter(item=>triageLicensed(item.entry));
+  // A prévia interna aceita edições sem licença, mas sai marcada para não ir a clubes.
+  const allowed = record=>internal || triageLicensed(record.entry);
+  const excluded = records.filter(record=>!allowed(record)).length;
+  records = records.filter(allowed);
+  population = population.filter(allowed);
   if (!records.length) throw Error("O relatório de triagem usa só bases com fonte licenciada declarada no catálogo.");
   const bioOf = record=>record.bio ?? {};
   const groupOf = record=>triagePositionGroup(bioOf(record),record.row);
@@ -277,16 +284,19 @@ function triageReportModel({records,population,question="",origin="Ranking",scop
     const historyNote = history.length > 1 ? "" : String(entry.country ?? "").toLowerCase() === "br" && !cbf ?
       "Só esta temporada aparece com este registro. O histórico CBF (2017–2025) usa outro identificador e ainda não está ligado a esta base." :
       "Só esta temporada aparece com este registro nas bases carregadas.";
-    return {name:record.row.player.name,club:record.row.team.name,league:entry.competition,season:entry.season,
+    return {key:record.key ?? null,name:record.row.player.name,club:record.row.team.name,league:entry.competition,season:entry.season,
       minutes:record.row.minutesPlayed,age:triageAge(bio.birthDate,entry.season),group,metrics,reading,
       videoRole:triageVideoRole(bio,group,positionName),history,historyNote};
   });
   const seen = new Set();
-  const listed = [...sources.filter(Boolean),...records.map(record=>triageSourceLine(editionOf(record)))]
+  const internalLine = entry=>({label:[entry.competition,entry.season].filter(Boolean).join(" "),
+    text:"edição de uso interno, sem fonte licenciada declarada",cut:null});
+  const listed = [...sources.filter(Boolean),...records.map(record=>triageSourceLine(editionOf(record)) ??
+      (internal ? internalLine(editionOf(record)) : null))]
     .filter(line=>line && !seen.has(line.label) && seen.add(line.label));
   const extra = excluded ? [excluded + (excluded === 1 ? " registro ficou" : " registros ficaram") +
     " fora por vir de base sem fonte licenciada declarada."] : [];
-  return {question,origin,scope,cohortLabel,criteria,funnel,players,
+  return {internal,question,origin,scope,cohortLabel,criteria,funnel,players,
     keys:keys.map(key=>({key,label:metricLabel(key,mode),direction:metricDirection(key)})),
     sources:listed,uncovered:uncovered.map(key=>metricLabel(key,mode)),notes:[...extra,...notes],now};
 }

@@ -577,18 +577,17 @@ $("detail-history").addEventListener("click",async()=>{
   const row = activePlayer;
   const entry = library.get(row?._edition?.id ?? activeBaseId);
   if (!row || !entry) return;
-  const button = $("detail-history"), dialog = $("player-dialog"), status = $("detail-history-status");
+  const button = $("detail-history"), status = $("detail-history-status");
   button.disabled = true;
   status.textContent = "Carregando o histórico…";
   try {
     await refreshGlobalIndexes();
-    if (!dialog.open || activePlayer !== row || (row._edition?.id ?? activeBaseId) !== entry.id) return;
+    if (view !== "player" || activePlayer !== row || (row._edition?.id ?? activeBaseId) !== entry.id) return;
     const key = globalRecordKey(entry,row);
     if (globalLoading || !globalByKey.has(key)) {
       status.textContent = "Não foi possível localizar este recorte no índice. Tente novamente.";
       return;
     }
-    dialog.close();
     await showGlobalDetail(key,true);
   } catch { status.textContent = "Não foi possível carregar o histórico agora."; }
   finally { button.disabled = false; }
