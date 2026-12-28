@@ -127,3 +127,39 @@ test("the internal preview accepts unlicensed editions but is marked to stay awa
   const club=api.triageReportBuild(model());
   assert.doesNotMatch(club,/PRÉVIA INTERNA/);
 });
+
+test("CBF sheets: keepers-only bases compare outfield players, alerts read penalties and bench, goals to rewatch",()=>{
+  const cbf={competition:"Brasileirão Série B",season:"2026",country:"br",source:{author:"BrazilianFootball/Data",license:"CC BY 4.0"}};
+  const row=(id,name,extra={})=>({row:{player:{id:3e15+id,name},team:{id:9,name:"Clube "+id},minutesPlayed:1500+id*20,
+    appearances:30,matchesStarted:28,goals:id%9,penaltyGoals:0,...extra},entry:cbf,bio:{}});
+  const pop=[...Array.from({length:14},(_,i)=>row(i+1,"Jogador "+(i+1))),
+    ...Array.from({length:3},(_,i)=>({...row(50+i,"Goleiro "+i,{goals:0}),bio:{position:"G"}}))];
+  const star=row(30,"MIKAEL (CBF 599514)",{goals:18,penaltyGoals:4,appearances:36,matchesStarted:28,goalEvents:[
+    {date:"2026-05-17",opponent:"Sport Recife",minute:"39'",decisive:true},
+    {date:"2026-03-21",opponent:"Vila Nova FC",minute:"19'",decisive:true},
+    {date:"2026-06-01",opponent:"Avaí",minute:"90+2'",decisive:true,penalty:true},
+    {date:"2026-08-02",opponent:"Goiás",minute:"70'",decisive:false}]});
+  const m=api.triageReportModel({records:[star],population:[...pop,star],priority:["nonPen"],columns:["nonPen","goals","starts"],
+    minutes:1500,question:"Atacante que faz gol sem depender de pênalti."});
+  assert.match(m.cohortLabel,/^jogadores de linha com pelo menos 1\.500 min/);
+  assert.match(m.cohortLabel,/só identifica goleiros/);
+  assert.equal(m.positional,false);
+  const p=m.players[0];
+  assert.equal(p.name,"Mikael");
+  assert.match(p.reading.alert,/4 dos 18 gols de pênalti/);
+  assert.match(p.reading.alert,/8 jogos saindo do banco/);
+  assert.match(p.reading.strength,/3 gols deram vantagem ou empate/);
+  assert.equal(p.goalLine,"Gols para rever: x Vila Nova FC (21/03, 19'), x Sport Recife (17/05, 39'), x Goiás (02/08, 70').");
+  const html=api.triageReportBuild(m);
+  assert.match(html,/Daniel Leutze · leutzed\.github\.io\/scout90/);
+  assert.match(html,/Percentis no grupo de referência/);
+  assert.doesNotMatch(html,/Percentis por posição/);
+  assert.match(html,/Foco geral:/);
+  assert.match(html,/idade não consta na fonte/);
+  assert.doesNotMatch(html,/Avaí/); // pênalti não entra entre os gols para rever
+});
+
+test("video checklist states the general focus once and keeps per-player lines specific",()=>{
+  const html=api.triageReportBuild(model());
+  assert.equal((html.match(/movimentos sem bola/g)||[]).length,1);
+});

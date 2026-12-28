@@ -24,12 +24,24 @@ const triagePositionLabels = {
   Ponta:["pontas","wings"],Avançado:["avançados","forward"]
 };
 const triageWideRoles = new Set(["LW","RW","LM","RM"]);
+// Quem assina o material que vai a clubes. Aparece no cabeçalho das duas páginas.
+const triageAuthor = "Daniel Leutze · leutzed.github.io/scout90";
+const triagePenaltyShare = 0.2;
+const triageBenchGames = 6;
 const triageFullbackRoles = new Set(["DL","DR","LB","RB","LWB","RWB"]);
 
 // O relatório vai para clubes, então só usa edições com fonte e licença declaradas no catálogo.
 // As demais continuam no site, mas ficam fora do pitch (decisão de 28/12/2026).
 function triageLicensed(entry) {
   return typeof entry?.source?.license === "string" && entry.source.license.trim() !== "";
+}
+
+// Nomes de súmula às vezes vêm em caixa alta (CLEBER): no relatório saem com iniciais maiúsculas.
+function triageName(name) {
+  // O registro entre parênteses separa homônimos no site; no relatório o clube já identifica o jogador.
+  const text = String(name ?? "").replace(/\s+/g," ").replace(/\s*\(CBF \d+\)$/,"").trim();
+  if (text.length < 3 || text !== text.toUpperCase() || text === text.toLowerCase()) return text;
+  return text.toLowerCase().replace(/(^|[\s(-])(\p{L})/gu,(m,sep,ch)=>sep+ch.toUpperCase()).replace(/\(Cbf /,"(CBF ");
 }
 
 function triageText(value,limit=140) {
@@ -109,7 +121,22 @@ function triageMetrics(row,cohort,keys,mode,bio) {
   });
 }
 
-function triageReading({metrics,minutes,outside}) {
+// Gols por jogo e minuto, quando a edição traz o detalhe (súmulas da CBF). Os que deram vantagem
+// ou empate vêm primeiro, porque são os lances que o analista mais quer rever.
+function triageGoalEvents(row) {
+  const list = Array.isArray(row?.goalEvents) ? row.goalEvents.filter(e=>e && typeof e === "object") : [];
+  return list.map(e=>({date:String(e.date ?? ""),opponent:String(e.opponent ?? ""),minute:String(e.minute ?? ""),
+    decisive:e.decisive === true,penalty:e.penalty === true}));
+}
+
+function triageGoalLine(events,limit = 3) {
+  const picked = [...events.filter(e=>e.decisive && !e.penalty),...events.filter(e=>!e.decisive && !e.penalty)].slice(0,limit)
+    .sort((a,b)=>a.date.localeCompare(b.date));
+  if (!picked.length) return "";
+  return "Gols para rever: " + picked.map(e=>"x " + e.opponent + " (" + [triageDate(e.date)?.slice(0,5),e.minute].filter(Boolean).join(", ") + ")").join(", ") + ".";
+}
+
+function triageReading({metrics,minutes,outside,row = {}}) {
   const ranked = metrics.filter(m=>m.direction !== 0 && Number.isFinite(m.pct));
   const best = [...ranked].sort((a,b)=>b.pct-a.pct)[0];
   const worst = [...ranked].sort((a,b)=>a.pct-b.pct)[0];
@@ -119,16 +146,30 @@ function triageReading({metrics,minutes,outside}) {
   if (worst && worst.pct <= 30) alerts.push(worst.label + " (P" + worst.pct + ")");
   const missing = metrics.filter(m=>m.text === "—").length;
   if (missing) alerts.push(missing + (missing === 1 ? " métrica sem dado" : " métricas sem dado"));
+  const goals = row.goals, penalties = row.penaltyGoals;
+  if (Number.isFinite(goals) && Number.isFinite(penalties) && goals >= 3 && penalties / goals >= triagePenaltyShare)
+    alerts.push(penalties + " dos " + goals + " gols de pênalti");
+  if (Number.isFinite(row.appearances) && Number.isFinite(row.matchesStarted) && row.appearances - row.matchesStarted >= triageBenchGames)
+    alerts.push((row.appearances - row.matchesStarted) + " jogos saindo do banco");
   if (outside) alerts.push("fora do recorte atual");
-  return {strength,alert:alerts.length ? alerts.join("; ") : "nenhum percentil do perfil abaixo de P30",best,worst};
+  const events = triageGoalEvents(row);
+  const decisive = events.filter(e=>e.decisive).length;
+  const extra = events.length ? "; " + decisive + (decisive === 1 ? " gol deu" : " gols deram") + " vantagem ou empate" : "";
+  return {strength:strength + extra,alert:alerts.length ? alerts.join("; ") : "nenhum de amostra, pênalti ou percentil baixo",best,worst};
 }
 
-function triageVideoLines(player) {
-  const base = typeof visualReportVideoFocus === "function" ? visualReportVideoFocus(player.videoRole) :
+function triageVideoBase(role) {
+  return typeof visualReportVideoFocus === "function" ? visualReportVideoFocus(role) :
     "Conferir função real, decisões sob pressão e repetição do comportamento em partidas diferentes.";
-  const lines = [base];
+}
+
+// Só o que é próprio de cada jogador. O foco geral da posição aparece uma vez, acima da lista.
+function triageVideoLines(player) {
+  const lines = [];
+  if (player.goalLine) lines.push(player.goalLine);
   if (player.reading.best?.pct >= 70) lines.push("Ver se " + player.reading.best.label + " se repete contra adversários diferentes.");
   if (player.reading.worst?.pct <= 30) lines.push("Entender o contexto de " + player.reading.worst.label + ": função, sistema ou limitação.");
+  if (!lines.length) lines.push("Sem destaque nos números; seguir o foco geral acima.");
   return lines;
 }
 
@@ -146,13 +187,14 @@ function triageDate(value) {
 }
 
 function triageReportBuild(model,{preview=false}={}) {
-  const {question,origin,scope,cohortLabel,criteria=[],funnel,players,keys,sources=[],uncovered=[],notes=[],now=new Date(),internal=false}=model;
+  const {question,origin,scope,cohortLabel,criteria=[],funnel,players,keys,sources=[],uncovered=[],notes=[],now=new Date(),internal=false,
+    positional=true}=model;
   if (!players?.length || players.length > triageMaxPlayers) throw Error("O relatório de triagem aceita de 1 a 6 jogadores.");
   const fmt = value=>Number.isFinite(value) ? number.format(value) : "—";
   const today = new Intl.DateTimeFormat("pt-BR",{dateStyle:"short"}).format(now);
   const ask = triageText(question,220);
   const shortlist = players.map((p,i)=>{
-    const facts = [Number.isFinite(p.age) ? p.age + " anos" : "idade não informada",p.club,
+    const facts = [Number.isFinite(p.age) ? p.age + " anos" : "idade não consta na fonte",p.club,
       Number.isFinite(p.minutes) ? fmt(p.minutes) + " min" : "minutos não informados"].filter(Boolean).join(", ");
     return '<li><span class="n">'+(i+1)+'</span><div><strong>'+h(triageText(p.name,60))+'</strong>, '+h(facts)+'.'+
       '<small>'+h(triageText([p.league,p.season].filter(Boolean).join(" · "),70))+'</small>'+
@@ -183,6 +225,7 @@ function triageReportBuild(model,{preview=false}={}) {
     return '<div class="tl"><strong>'+(i+1)+' '+h(triageText(p.name,40))+'</strong>'+rowsHtml+
       (p.historyNote ? '<small>'+h(p.historyNote)+'</small>' : "")+'</div>';
   }).join("");
+  const videoBase = [...new Set(players.map(p=>triageVideoBase(p.videoRole)))];
   const video = players.map((p,i)=>'<li><strong>'+(i+1)+' '+h(triageText(p.name,40))+':</strong> '+
     triageVideoLines(p).map(line=>h(line)).join(" ")+'</li>').join("");
   const sourceItems = sources.map(s=>'<li>'+h(s.label)+': '+h(s.text)+' · corte: '+h(triageDate(s.cut) || "não declarado")+'</li>').join("");
@@ -228,7 +271,7 @@ function triageReportBuild(model,{preview=false}={}) {
     (internal ? '.page::before{content:"PRÉVIA INTERNA · NÃO ENVIAR";position:absolute;top:42%;left:50%;transform:translate(-50%,-50%) rotate(-28deg);'+
       'font:700 46px/1 system-ui,sans-serif;color:#c0602a;opacity:.16;white-space:nowrap;pointer-events:none}.internal{color:#9a4a1c;font-weight:700}' : '')+
     '</style></head><body>'+
-    '<main class="page"><header><p class="eyebrow">SCOUT90 · TRIAGEM DE JOGADORES · PÁGINA 1 DE 2</p>'+
+    '<main class="page"><header><p class="eyebrow">SCOUT90 · TRIAGEM DE JOGADORES · PÁGINA 1 DE 2 · '+h(triageAuthor)+'</p>'+
       (internal ? '<p class="internal">Prévia interna · não enviar a clubes</p>' : '')+'<h1>'+
       h(ask || "Pergunta do clube não informada")+'</h1><p class="muted">'+
       h(triageText([origin,scope,today].filter(Boolean).join(" · "),160))+'</p>'+control+'</header>'+
@@ -236,11 +279,11 @@ function triageReportBuild(model,{preview=false}={}) {
       (c.detail ? '<small>'+h(triageText(c.detail,110))+'</small>' : "")+'</li>').join("") : '<li>Sem filtros além do recorte da base.</li>')+'</ol></section>'+
     (funnel ? '<section><h2>Funil</h2><ol class="funnel">'+funnelLine+'</ol><p class="muted" style="margin-top:4px">'+h(funnelNote)+'</p></section>' : "")+
     '<section><h2>Shortlist</h2><ol class="shortlist">'+shortlist+'</ol></section>'+shortFooter+'</main>'+
-    '<main class="page"><header><p class="eyebrow">SCOUT90 · TRIAGEM DE JOGADORES · PÁGINA 2 DE 2</p><h1>Comparativo</h1>'+
-      '<p class="muted">'+h("Percentil favorável dentro da posição: P90 é melhor que 90% de " + cohortLabel + ".")+'</p></header>'+
-    '<section><h2>Percentis por posição</h2>'+bars+'</section>'+
+    '<main class="page"><header><p class="eyebrow">SCOUT90 · TRIAGEM DE JOGADORES · PÁGINA 2 DE 2 · '+h(triageAuthor)+'</p><h1>Comparativo</h1>'+
+      '<p class="muted">'+h("Percentil favorável" + (positional ? " dentro da posição" : "") + ": P90 é melhor que 90% de " + cohortLabel + ".")+'</p></header>'+
+    '<section><h2>'+(positional ? "Percentis por posição" : "Percentis no grupo de referência")+'</h2>'+bars+'</section>'+
     '<section><h2>Minutos por temporada</h2><div class="timeline">'+timeline+'</div></section>'+
-    '<section><h2>O que validar em vídeo</h2><ul class="video">'+video+'</ul></section>'+
+    '<section><h2>O que validar em vídeo</h2><p class="muted">'+h("Foco geral: " + videoBase.join(" "))+'</p><ul class="video">'+video+'</ul></section>'+
     '<footer><strong>Fontes e limites</strong><ul>'+sourceItems+limits.map(x=>'<li>'+h(x)+'</li>').join("")+'</ul></footer></main></body></html>';
 }
 
@@ -267,10 +310,13 @@ function triageReportModel({records,population,question="",origin="Ranking",scop
   const groups = records.map(groupOf);
   const dominant = [...new Set(groups)].sort((a,b)=>groups.filter(x=>x===b).length-groups.filter(x=>x===a).length)[0];
   const positionName = Object.hasOwn(triagePositionLabels,position) ? position : "";
+  // Súmulas da CBF só marcam o goleiro: sem posição, os demais formam o grupo dos jogadores de linha.
+  const keepersOnly = !positionName && !dominant && population.some(item=>groupOf(item) === "G");
   const groupLabel = positionName && triagePositionLabels[positionName] ? triagePositionLabels[positionName][0] :
-    new Set(groups).size > 1 ? "jogadores da mesma posição" : (triageGroups[dominant]?.label ?? "todos os jogadores");
+    new Set(groups).size > 1 ? "jogadores da mesma posição" : keepersOnly ? "jogadores de linha" : (triageGroups[dominant]?.label ?? "todos os jogadores");
   const cohortLabel = groupLabel + " com pelo menos " + number.format(cohortMinutes) + " min na mesma competição e temporada" +
-    (!positionName && !dominant ? " (a base não informa posição)" : "");
+    (!positionName && !dominant ? (keepersOnly ? " (a base só identifica goleiros)" : " (a base não informa posição)") : "");
+  const positional = Boolean(positionName || dominant);
   const allCohort = records.flatMap(cohortFor);
   const {keys,uncovered} = triageMetricKeys(priority,columns,allCohort.map(item=>item.row),mode);
   const players = records.map(record=>{
@@ -279,12 +325,13 @@ function triageReportModel({records,population,question="",origin="Ranking",scop
     const group = groupOf(record);
     const metrics = triageMetrics(record.row,cohortFor(record).map(item=>item.row),keys,mode,bio);
     const history = histories.get(record) ?? [];
-    const reading = triageReading({metrics,minutes:record.row.minutesPlayed,outside:record.outside});
+    const reading = triageReading({metrics,minutes:record.row.minutesPlayed,outside:record.outside,row:record.row});
     const cbf = Number(record.row.player.id) >= 3e15;
     const historyNote = history.length > 1 ? "" : String(entry.country ?? "").toLowerCase() === "br" && !cbf ?
       "Só esta temporada aparece com este registro. O histórico CBF (2017–2025) usa outro identificador e ainda não está ligado a esta base." :
       "Só esta temporada aparece com este registro nas bases carregadas.";
-    return {key:record.key ?? null,name:record.row.player.name,club:record.row.team.name,league:entry.competition,season:entry.season,
+    return {key:record.key ?? null,name:triageName(record.row.player.name),club:record.row.team.name,
+      goalLine:triageGoalLine(triageGoalEvents(record.row)),league:entry.competition,season:entry.season,
       minutes:record.row.minutesPlayed,age:triageAge(bio.birthDate,entry.season),group,metrics,reading,
       videoRole:triageVideoRole(bio,group,positionName),history,historyNote};
   });
@@ -296,7 +343,7 @@ function triageReportModel({records,population,question="",origin="Ranking",scop
     .filter(line=>line && !seen.has(line.label) && seen.add(line.label));
   const extra = excluded ? [excluded + (excluded === 1 ? " registro ficou" : " registros ficaram") +
     " fora por vir de base sem fonte licenciada declarada."] : [];
-  return {internal,question,origin,scope,cohortLabel,criteria,funnel,players,
+  return {internal,positional,question,origin,scope,cohortLabel,criteria,funnel,players,
     keys:keys.map(key=>({key,label:metricLabel(key,mode),direction:metricDirection(key)})),
     sources:listed,uncovered:uncovered.map(key=>metricLabel(key,mode)),notes:[...extra,...notes],now};
 }

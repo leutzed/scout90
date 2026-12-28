@@ -155,7 +155,10 @@ function main([cmd,...args]) {
         .find(e=>e.competition===doc.competition && e.season===doc.season);
       if (!entry) {
         const file = "dados/"+sha(JSON.stringify([doc.competition,doc.season])).slice(0,24)+"/consolidado.json";
-        entry = {competition:doc.competition,season:doc.season,path:file,search:searchIndexPath(file),...(doc.country?{country:doc.country}:{})};
+        // Edição nova: leva status e fonte do consolidado para o catálogo. Sem a fonte, o relatório
+        // de triagem trataria a edição como sem licença e a deixaria fora do material aos clubes.
+        entry = {competition:doc.competition,season:doc.season,path:file,search:searchIndexPath(file),...(doc.country?{country:doc.country}:{}),
+          ...(doc.status?{status:doc.status}:{}),...(doc.source&&typeof doc.source==="object"?{source:doc.source}:{})};
       }
       validate(doc,entry);
       console.log(store.importOne(doc,entry,{cutoff,source,mode}));

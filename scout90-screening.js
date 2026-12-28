@@ -12,6 +12,8 @@ const screeningMinimumGroup = 15;
 const screeningPresets = {
   "centroavante-area":{label:"Centroavante de área",position:"Avançado",minutes:900,
     criteria:[{key:"nonPen",min:70},{key:"aerial",min:50}],question:"Centroavante de área, para jogo de cruzamentos."},
+  "goleador-sem-penalti":{label:"Goleador sem pênalti",position:"Avançado",minutes:1500,
+    criteria:[{key:"nonPen",min:95}],question:"Atacante que faz gol sem depender de pênalti."},
   "ponta-1x1":{label:"Ponta de 1x1",position:"Ponta",minutes:900,
     criteria:[{key:"dribbles",min:70},{key:"key",min:50}],question:"Ponta que ganha no um contra um e cria chances."},
   "meia-criador":{label:"Meia criador",position:"Armador",minutes:900,
