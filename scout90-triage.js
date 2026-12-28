@@ -212,6 +212,16 @@ function detailCohort(row,position) {
     label:keeper ? "goleiros" : "jogadores de linha"};
 }
 
+// Valor por 90 e percentil de uma métrica no grupo. `position` já vem invertido quando menor é melhor.
+function detailMetric(row,key,cohortRows) {
+  const value = measurement(row,key,"rate");
+  const values = cohortRows.map(item=>measurement(item,key,"rate")).filter(Number.isFinite);
+  const inCohort = Number.isFinite(value) ? cohortPercentile(values.includes(value) ? values : [...values,value],value) : null;
+  const direction = metricDirection(key);
+  const position = inCohort === null ? null : direction < 0 ? 100 - inCohort : inCohort;
+  return {key,label:metricLabel(key,"rate"),value:Number.isFinite(value) ? value : null,pct:direction ? position : null,position,direction,inCohort};
+}
+
 function renderDetailPerformance(row) {
   const position = rankingPositionOf(row);
   const keys = (position === "Ponta" ? wingerMetrics : profiles[positionProfiles[position] ?? "overview"].core)
@@ -220,13 +230,10 @@ function renderDetailPerformance(row) {
   const league = row._edition ? globalEntryLabel(row._edition) : [base.competition,base.season].filter(Boolean).join(" ");
   detailMetrics = [];
   const bars = keys.map(key=>{
-    const value = measurement(row,key,"rate");
-    const values = cohort.rows.map(item=>measurement(item,key,"rate")).filter(Number.isFinite);
-    const inCohort = Number.isFinite(value) ? cohortPercentile(values.includes(value) ? values : [...values,value],value) : null;
-    const direction = metricDirection(key);
-    const favorable = inCohort === null ? null : direction < 0 ? 100 - inCohort : inCohort;
+    const metric = detailMetric(row,key,cohort.rows);
+    const {value,direction,position:favorable,inCohort} = metric;
     const tone = favorable === null || !direction ? "" : favorable >= 67 ? " good" : favorable <= 33 ? " weak" : "";
-    detailMetrics.push({key,label:metricLabel(key,"rate"),value:Number.isFinite(value) ? value : null,pct:direction ? favorable : null,position:favorable,direction});
+    detailMetrics.push(metric);
     return '<li><span class="detail-bar-label">' + h(metricLabel(key,"rate")) + '</span>' +
       '<span class="detail-bar' + tone + '" aria-hidden="true"><i style="width:' + (favorable ?? 0) + '%"></i></span>' +
       '<span class="detail-bar-value">' + h(formatted(value,key,"rate")) +
