@@ -616,10 +616,8 @@ $("export-global-report").addEventListener("click",()=>{
     bio:{...globalBiography(record),...normalizePlayerProfile(row.player,row.player.id),
       ...normalizePlayerProfile(row.player.profile,row.player.id),...storedProfiles.get(row.player.id)}
   }));
-  if (scoutReport.download(items,{origin:"Comparação entre ligas",requested:globalReportRequested,
-    columns:globalComparisonMetrics(),mode:"rate",viewLabel:"Todas as ligas"})) {
-    notice("Relatório exportado. Abra o HTML para imprimir ou salvar em PDF.");
-  }
+  void exportScoutReport(items,{origin:"Comparação entre ligas",requested:globalReportRequested,
+    columns:globalComparisonMetrics(),mode:"rate"});
 });
 $("global-compare-button").addEventListener("click",()=>{
   if (!$("global-compare-button").disabled) showGlobalComparison([...globalPicked].map(key=>globalByKey.get(key)));
