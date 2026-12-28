@@ -6,7 +6,7 @@
 <title>Scout90 | Triagem de jogadores</title>
 <link rel="stylesheet" href="./scout90.css?v=triagem-1">
 <link rel="stylesheet" href="./scout90-studio.css?v=triagem-1">
-<link rel="stylesheet" href="./scout90-tema.css?v=2">
+<link rel="stylesheet" href="./scout90-tema.css?v=3">
 </head>
 <body>
 <div class="layout">
@@ -485,7 +485,7 @@
 <section class="panel player-header" aria-label="Cabeçalho do jogador">
 <span id="detail-portrait" class="player-avatar"></span>
 <div class="player-id"><h1 tabindex="-1"><span id="detail-flag"></span><span id="detail-name"></span></h1><p id="detail-team"></p><div class="chips" id="detail-chips"></div></div>
-<div class="actions player-actions"><button type="button" id="detail-link" class="btn">Copiar link</button><button type="button" id="detail-save" class="btn"></button><button type="button" id="detail-report" class="btn primary" aria-pressed="false">Adicionar ao relatório</button></div>
+<div class="actions player-actions"><button type="button" id="detail-link" class="btn">Copiar link</button><button type="button" id="detail-post-card" class="btn" aria-haspopup="dialog">Ficha para post</button><button type="button" id="detail-save" class="btn"></button><button type="button" id="detail-report" class="btn primary" aria-pressed="false">Adicionar ao relatório</button></div>
 <div class="detail-summary" id="detail-summary"></div>
 </section>
 <div class="player-grid">
@@ -602,6 +602,14 @@
 <p class="hint">Prévia compartilhável. Salve como PDF em A4 e desative os cabeçalhos e rodapés do navegador.</p>
 <iframe id="visual-report-frame" title="Prévia do resumo visual do Scout90" sandbox="allow-same-origin allow-modals"></iframe>
 </dialog>
+<dialog id="post-card-dialog" aria-labelledby="post-card-title">
+<div class="section-head"><h2 id="post-card-title">Ficha para post</h2><div class="actions"><button type="button" class="btn primary" id="post-card-download" disabled>Baixar PNG</button><button type="button" class="btn" id="post-card-copy" disabled>Copiar imagem</button><button type="button" class="btn" data-close="post-card-dialog">Fechar</button></div></div>
+<div class="post-card-controls"><div class="switch" id="post-card-format" role="group" aria-label="Formato da imagem"><button type="button" data-format="vertical" aria-pressed="true">Vertical</button><button type="button" data-format="horizontal" aria-pressed="false">Horizontal</button></div>
+<label class="post-card-photo">Usar minha foto<input type="file" id="post-card-file" accept="image/png,image/jpeg,image/webp"></label><button type="button" class="btn" id="post-card-photo-clear" hidden>Tirar foto</button></div>
+<p class="post-card-warning warn" id="post-card-warning" hidden></p><p class="hint" id="post-card-status" role="status"></p>
+<canvas id="post-card-canvas" role="img" aria-label="Prévia da ficha para post"></canvas>
+<p class="hint">A foto enviada fica só neste navegador. Use uma imagem que você possa publicar.</p>
+</dialog>
 <dialog id="triage-report-dialog" aria-labelledby="triage-report-title">
 <div class="section-head"><h2 id="triage-report-title">Relatório de triagem em duas páginas</h2><div class="actions"><button type="button" class="btn primary" id="print-triage-report">Imprimir / salvar como PDF</button><button type="button" class="btn" id="download-triage-report">Baixar HTML</button><button type="button" class="btn" data-close="triage-report-dialog">Fechar</button></div></div>
 <label class="triage-question">Pergunta do clube <input type="text" id="triage-question" maxlength="220" placeholder="Ex.: Centroavante de área, até 28 anos, Série B 2026, para jogo de cruzamentos."></label>
@@ -632,7 +640,7 @@
 <script defer src="./scout90-ui.js?v=percentil-1"></script>
 <script defer src="./scout90-similar-radar.js?v=1"></script>
 <script defer src="./scout90-similarity.js?v=posicao-1"></script>
-<script defer src="./scout90-triage.js?v=1"></script>
+<script defer src="./scout90-triage.js?v=2"></script>
 <script defer src="./scout90-explore.js?v=ranking-todas-1"></script>
 <script defer src="./scout90-search-data.js?v=2"></script>
 <script defer src="./scout90-library.js?v=ranking-todas-1"></script>
@@ -647,6 +655,7 @@
 <script defer src="./scout90-triage-report.js?v=2"></script>
 <script defer src="./scout90-screening.js?v=1"></script>
 <script defer src="./scout90-player.js?v=1"></script>
+<script defer src="./scout90-post-card.js?v=1"></script>
 <script defer src="./scout90-start.js"></script>
 </body>
 </html>
