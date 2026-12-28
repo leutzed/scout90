@@ -3,7 +3,7 @@ const assert=require("node:assert/strict");
 const fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
 const read=f=>fs.readFileSync(path.resolve(__dirname,"..",f),"utf8");
 const ctx=vm.createContext({athlete:()=>({}),localStorage:{getItem:()=>null},document:{getElementById:()=>({addEventListener(){}})}});
-for(const f of ["scout90-state.js","scout90-metrics.js","scout90-report.js","scout90-visual-report.js"])
+for(const f of ["scout90-state.js","scout90-metrics.js","scout90-report.js","scout90-visual-report.js","scout90-triage-report.js"])
   vm.runInContext(read(f),ctx);
 vm.runInContext(read("scout90-pins.js").split("const rankingPinResize")[0],ctx);
 const api=vm.runInContext("({reportRecordsWithRankingReference,playerKey,scoutReport,visualReportBuild,visualReportPlayer})",ctx);
@@ -25,7 +25,7 @@ test("complete report includes the exact fixed spell alongside a record from ano
   assert.match(html,/CRB · Brasileirão Série B · 2026/);
   assert.match(html,/1\.170/);
   assert.match(html,/6,31/);
-  assert.match(html,/>188<\/td>/);
+  assert.match(html,/188 cm/);
   assert.doesNotMatch(html,/Salário mensal/);
 });
 test("same spell is not duplicated and an opted-out reference is not added",()=>{

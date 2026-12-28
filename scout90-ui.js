@@ -769,10 +769,7 @@ $("restore-hidden").addEventListener("click",() => {
 });
 
 function exportLocalScoutReport(players,origin,columns,withTotals=false) {
-  if (scoutReport.download(players.map(row=>({row,entry:row._edition ?? base})),
-    {origin,columns,mode:unit,viewLabel:profiles[profile].label,withTotals})) {
-    notice("Relatório exportado. Abra o HTML para imprimir ou salvar em PDF.");
-  }
+  void exportScoutReport(players.map(row=>({row,entry:row._edition ?? base})),{origin,columns,mode:unit,withTotals});
 }
 
 function pickedRankingReportRecords() {
@@ -782,12 +779,16 @@ function pickedRankingReportRecords() {
 }
 $("report-reference").addEventListener("change",renderPicked);
 $("export-picked-report").addEventListener("click",()=>{
-  if (scoutReport.download(pickedRankingReportRecords(),{origin:"Ranking",columns:rankingColumns(),mode:unit,viewLabel:profiles[profile].label})) {
-    notice("Relatório exportado. Abra o HTML para imprimir ou salvar em PDF.");
-  }
+  const columns = rankingColumns();
+  const steps = rankingFilterSteps(columns);
+  // O anexo traz todas as métricas do perfil, mesmo com a tabela em Essenciais.
+  void exportScoutReport(pickedRankingReportRecords(),{origin:"Ranking",columns:activeColumns(false,true),mode:unit,
+    criteria:steps.filter(step=>!step.private).map(step=>step.label),
+    notes:steps.some(step=>step.private) ? ["Filtros financeiros ficaram fora do relatório."] : []});
 });
 $("export-compare-report").addEventListener("click",()=>{
-  exportLocalScoutReport(selection.map(key=>rows.get(key)).filter(Boolean),"Comparador",compareColumns(),true);
+  exportLocalScoutReport(selection.map(key=>rows.get(key)).filter(Boolean),"Comparador",
+    [...new Set(["min","appearances",...activeColumns(false,true)])],true);
 });
 $("visual-picked-report").addEventListener("click",()=>{
   openRankingVisualReport([], "Jogadores",rankingColumns(),pickedRankingReportRecords());

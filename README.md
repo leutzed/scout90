@@ -74,11 +74,13 @@ A importação pela interface publica índice, consolidado, partes originais e c
 
 ## Exportar relatório de scouting
 
-Marque os jogadores no ranking e clique em **Exportar relatório**, ou use o botão no **Comparador** (inclusive na comparação entre ligas). Cada recorte mantém clube, competição e temporada. O relatório traz resumo por jogador, métricas lado a lado, alertas de amostra e cobertura. Ele não inclui salários, valores cadastrados nem anotações privadas.
+Marque os jogadores no ranking e clique em **Exportar relatório**, ou use o botão no **Comparador** (inclusive na comparação entre ligas). O relatório separa os jogadores por posição. Cada ficha traz idade, altura, pé, posição e até 10 métricas da função, com o valor bruto e o percentil lado a lado, mais ponto forte, alerta e o que ver em vídeo. A tabela completa vem no fim, como anexo, com todas as métricas do perfil aberto (ou as colunas personalizadas) e no modo escolhido (**Por 90**, **Totais** ou **Só %**). As fichas usam sempre valores por 90. Linhas sem dado saem da tabela e são listadas em **Como interpretar**.
 
-O arquivo HTML abre no navegador sem internet. Para gerar PDF, abra o arquivo e clique em **Imprimir / salvar em PDF**. O relatório é gerado no seu navegador e não faz upload da seleção.
+O percentil compara o jogador com os da mesma posição, na mesma competição e temporada, com pelo menos 450 minutos. Em métricas em que menor é melhor, ele já aparece invertido. Se a base não informa posição, ou tem menos de cinco jogadores nela, a comparação é com todos os jogadores de linha, e a ficha avisa.
 
-O relatório HTML respeita a ordem e as métricas da tabela que o gerou, incluindo colunas personalizadas e o modo **Por 90**, **Totais** ou **Só %**. Na comparação entre ligas, segue as métricas do comparador global. Colunas financeiras continuam fora do relatório compartilhável.
+O arquivo HTML abre no navegador sem internet. Clique no campo do topo para escrever o que o clube busca e depois em **Imprimir / salvar em PDF**. O texto digitado sai no PDF, mas não fica salvo no HTML. O relatório é gerado no seu navegador e não faz upload da seleção.
+
+O rodapé lista fonte e licença de cada edição. Se houver edição sem fonte licenciada declarada, o relatório sai marcado como **uso interno**. Nota média, salários, valores cadastrados e anotações privadas nunca entram.
 
 ## Relatório de triagem em duas páginas
 
