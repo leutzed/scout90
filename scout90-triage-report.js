@@ -26,6 +26,12 @@ const triagePositionLabels = {
 const triageWideRoles = new Set(["LW","RW","LM","RM"]);
 const triageFullbackRoles = new Set(["DL","DR","LB","RB","LWB","RWB"]);
 
+// O relatório vai para clubes, então só usa edições com fonte e licença declaradas no catálogo.
+// As demais continuam no site, mas ficam fora do pitch (decisão de 28/12/2026).
+function triageLicensed(entry) {
+  return typeof entry?.source?.license === "string" && entry.source.license.trim() !== "";
+}
+
 function triageText(value,limit=140) {
   const text = String(value ?? "").replace(/\s+/g," ").trim();
   return text.length <= limit ? text : text.slice(0,limit-1) + "…";
@@ -129,9 +135,10 @@ function triageVideoLines(player) {
 function triageSourceLine(entry = {}) {
   const label = [entry.competition,entry.season].filter(Boolean).join(" ");
   const src = entry.source;
-  if (!src) return {label,text:"fonte e licença não declaradas no catálogo do Scout90",cut:null};
+  if (!triageLicensed(entry)) return null;
   const who = src.attribution || src.author || src.name || "fonte declarada";
-  return {label,text:who + (src.license ? " · " + src.license : ""),cut:src.retrieved || src.seasonEnd || null};
+  const terms = /\bNC\b/.test(src.license) ? " · uso não comercial" : "";
+  return {label,text:who + " · " + src.license + terms,cut:src.retrieved || src.seasonEnd || null};
 }
 
 function triageDate(value) {
@@ -184,7 +191,8 @@ function triageReportBuild(model,{preview=false}={}) {
     "Traço não é zero: o dado não existe ou não tem amostra.",
     uncovered.length ? "Sem dado nesta base: " + uncovered.join(", ") + "." : "",
     ...notes,
-    "Não inclui nota proprietária, salários, valores cadastrados nem anotações privadas."
+    "Não inclui nota proprietária, salários, valores cadastrados nem anotações privadas.",
+    "Use para triagem e observação em vídeo, não como recomendação de contratação."
   ].filter(Boolean);
   const control = preview ? "" : '<button type="button" onclick="window.print()">Imprimir / salvar como PDF</button>';
   const shortFooter = '<footer class="mini">'+h([
@@ -213,8 +221,8 @@ function triageReportBuild(model,{preview=false}={}) {
     'footer{border-top:1px solid #cbd7e1;margin-top:10px;padding-top:5px;font-size:.84em;color:#4a5f74}footer ul{padding-left:16px}footer.mini{margin-top:12px}'+
     'button{font:inherit;padding:5px 9px;border:1px solid #145e64;border-radius:5px;background:#fff;color:#145e64;margin-top:6px}'+
     '@media screen and (max-width:520px){.page{margin:0;padding:12px}.funnel{flex-wrap:wrap}.timeline{grid-template-columns:1fr}}'+
-    '@page{size:A4 portrait;margin:11mm}@media print{body{background:#fff;font-size:9pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}'+
-    '.page{max-width:none;margin:0;padding:0}.page+.page{break-before:page}button{display:none}h1{font-size:18pt}h2{font-size:10pt}'+
+    '@page{size:A4 portrait;margin:10mm}@media print{body{background:#fff;font-size:9pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}'+
+    '.page{max-width:none;margin:0;padding:0}.page+.page{break-before:page}button{display:none}h1{font-size:18pt}h2{font-size:10pt;margin:3mm 0 1.5mm}.tl li,.video li{font-size:8.5pt}footer{margin-top:3mm}.bars th,.bars td{padding:.6mm .8mm}.meter{margin:.4mm 0}header{padding-bottom:2mm}'+
     'section,.shortlist li,.tl,tr{break-inside:avoid}}'+
     '</style></head><body>'+
     '<main class="page"><header><p class="eyebrow">SCOUT90 · TRIAGEM DE JOGADORES · PÁGINA 1 DE 2</p><h1>'+
@@ -229,8 +237,7 @@ function triageReportBuild(model,{preview=false}={}) {
     '<section><h2>Percentis por posição</h2>'+bars+'</section>'+
     '<section><h2>Minutos por temporada</h2><div class="timeline">'+timeline+'</div></section>'+
     '<section><h2>O que validar em vídeo</h2><ul class="video">'+video+'</ul></section>'+
-    '<footer><strong>Fontes e limites</strong><ul>'+sourceItems+limits.map(x=>'<li>'+h(x)+'</li>').join("")+'</ul>'+
-      '<p>Use para triagem e observação em vídeo, não como recomendação de contratação.</p></footer></main></body></html>';
+    '<footer><strong>Fontes e limites</strong><ul>'+sourceItems+limits.map(x=>'<li>'+h(x)+'</li>').join("")+'</ul></footer></main></body></html>';
 }
 
 // Monta o modelo a partir de registros {row,entry,bio}. Não usa estado da página,
@@ -238,6 +245,10 @@ function triageReportBuild(model,{preview=false}={}) {
 function triageReportModel({records,population,question="",origin="Ranking",scope="",mode="rate",
   priority=[],columns=[],criteria=[],funnel=null,position="",positionTest=null,minutes=0,histories=new Map(),sources=[],notes=[],now=new Date()}) {
   const cohortMinutes = Math.max(triageCohortMinutes,Number(minutes) || 0);
+  const excluded = records.filter(record=>!triageLicensed(record.entry)).length;
+  records = records.filter(record=>triageLicensed(record.entry));
+  population = population.filter(item=>triageLicensed(item.entry));
+  if (!records.length) throw Error("O relatório de triagem usa só bases com fonte licenciada declarada no catálogo.");
   const bioOf = record=>record.bio ?? {};
   const groupOf = record=>triagePositionGroup(bioOf(record),record.row);
   const editionOf = record=>record.entry ?? {};
@@ -250,8 +261,9 @@ function triageReportModel({records,population,question="",origin="Ranking",scop
   const dominant = [...new Set(groups)].sort((a,b)=>groups.filter(x=>x===b).length-groups.filter(x=>x===a).length)[0];
   const positionName = Object.hasOwn(triagePositionLabels,position) ? position : "";
   const groupLabel = positionName && triagePositionLabels[positionName] ? triagePositionLabels[positionName][0] :
-    new Set(groups).size > 1 ? "jogadores da mesma posição" : (triageGroups[dominant]?.label ?? "jogadores da mesma posição");
-  const cohortLabel = groupLabel + " com pelo menos " + number.format(cohortMinutes) + " min na mesma competição e temporada";
+    new Set(groups).size > 1 ? "jogadores da mesma posição" : (triageGroups[dominant]?.label ?? "todos os jogadores");
+  const cohortLabel = groupLabel + " com pelo menos " + number.format(cohortMinutes) + " min na mesma competição e temporada" +
+    (!positionName && !dominant ? " (a base não informa posição)" : "");
   const allCohort = records.flatMap(cohortFor);
   const {keys,uncovered} = triageMetricKeys(priority,columns,allCohort.map(item=>item.row),mode);
   const players = records.map(record=>{
@@ -269,9 +281,14 @@ function triageReportModel({records,population,question="",origin="Ranking",scop
       minutes:record.row.minutesPlayed,age:triageAge(bio.birthDate,entry.season),group,metrics,reading,
       videoRole:triageVideoRole(bio,group,positionName),history,historyNote};
   });
+  const seen = new Set();
+  const listed = [...sources.filter(Boolean),...records.map(record=>triageSourceLine(editionOf(record)))]
+    .filter(line=>line && !seen.has(line.label) && seen.add(line.label));
+  const extra = excluded ? [excluded + (excluded === 1 ? " registro ficou" : " registros ficaram") +
+    " fora por vir de base sem fonte licenciada declarada."] : [];
   return {question,origin,scope,cohortLabel,criteria,funnel,players,
     keys:keys.map(key=>({key,label:metricLabel(key,mode),direction:metricDirection(key)})),
-    sources,uncovered:uncovered.map(key=>metricLabel(key,mode)),notes,now};
+    sources:listed,uncovered:uncovered.map(key=>metricLabel(key,mode)),notes:[...extra,...notes],now};
 }
 
 // Critério absoluto do ranking traduzido para a posição: quantos do grupo de referência atendem.
@@ -290,7 +307,7 @@ let triageRenderTimer;
 
 function triageHistory(record) {
   const id = record.row.player.id;
-  const items = (typeof globalByPlayer !== "undefined" && globalByPlayer.get(id)) || [];
+  const items = ((typeof globalByPlayer !== "undefined" && globalByPlayer.get(id)) || []).filter(item=>triageLicensed(item.entry));
   const mapped = items.map(item=>({entry:item.entry,club:item.row.team?.name,minutes:item.row.minutesPlayed,
     starts:Number.isFinite(item.row.matchesStarted) ? item.row.matchesStarted : null}));
   if (!mapped.length) mapped.push({entry:record.entry,club:record.row.team.name,minutes:record.row.minutesPlayed,
@@ -311,7 +328,12 @@ function triageEntryFor(row) {
 }
 
 async function openRankingTriageReport(records) {
-  const list = records.filter(record=>record?.row?.player);
+  const picked = records.filter(record=>record?.row?.player);
+  const list = picked.filter(record=>triageLicensed(record.entry ?? triageEntryFor(record.row)));
+  if (picked.length && !list.length) {
+    notice("O relatório de triagem usa só bases com fonte licenciada, como o histórico CBF. Esta edição fica fora do pitch.");
+    return;
+  }
   if (!list.length || list.length > triageMaxPlayers) {
     notice("O relatório de triagem aceita de 1 a 6 jogadores. Para listas maiores, use Exportar relatório.");
     return;
@@ -342,12 +364,11 @@ async function openRankingTriageReport(records) {
     try { await Promise.race([refreshGlobalIndexes(),new Promise(done=>setTimeout(done,5000))]); } catch { /* segue sem histórico */ }
   }
   const histories = new Map(withEntry.map(record=>[record,triageHistory(record)]));
-  const seen = new Set();
-  const sources = withEntry.map(r=>triageSourceLine(r.entry)).filter(s=>!seen.has(s.label) && seen.add(s.label));
   const notes = steps.some(step=>step.private) ? ["Filtros financeiros ficaram fora do relatório."] : [];
+  if (picked.length > list.length) notes.push((picked.length - list.length) + " jogador(es) marcado(s) vêm de base sem fonte licenciada e ficaram fora.");
   const modeLabel = {rate:"Por 90",count:"Totais",percent:"Só %"}[unit];
   pendingTriageReport = triageReportModel({records:withEntry,population,mode:unit,priority,columns,
-    position,positionTest,minutes,histories,sources,notes,
+    position,positionTest,minutes,histories,notes,
     origin:[profiles[profile].label,modeLabel].join(" · "),
     scope:[$("competition-select").selectedOptions[0]?.textContent,$("dataset").selectedOptions[0]?.textContent].filter(Boolean).join(" · "),
     criteria:visible.map(step=>triageCriterion(step,referenceRows)),funnel,question:$("triage-question").value});

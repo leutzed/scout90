@@ -9,8 +9,8 @@ for (const name of ["scout90-state.js","scout90-metrics.js","scout90-similar-rad
 vm.runInContext(similarity.slice(similarity.indexOf("function searchBound"),similarity.indexOf("function similarityRanking")),context);
 vm.runInContext(read("scout90-visual-report.js"),context);
 vm.runInContext(read("scout90-triage-report.js"),context);
-const api=vm.runInContext("({triageReportModel,triageReportBuild,triageAge,triagePositionGroup,triageCriterion,triageSourceLine,triageRank})",context);
-const entry={competition:"Brasileirão Série B",season:"2026",country:"br"};
+const api=vm.runInContext("({triageLicensed,triageReportModel,triageReportBuild,triageAge,triagePositionGroup,triageCriterion,triageSourceLine,triageRank})",context);
+const entry={competition:"Brasileirão Série B",season:"2026",country:"br",source:{author:"BrazilianFootball/Data",license:"CC BY 4.0",retrieved:"2026-12-20"}};
 const make=(id,name,position,minutes,extra={})=>({row:{player:{id,name},team:{id:1,name:"Clube "+id},minutesPlayed:minutes,
   goals:Math.round(id/2),penaltyGoals:0,assists:id%4,keyPasses:id,tackles:20-id,interceptions:5,totalShots:id*3,shotsOnTarget:id,
   aerialDuelsWon:id*4,aerialDuelsWonPercentage:40+id,rating:7.1,matchesStarted:10,...extra},
@@ -36,7 +36,7 @@ test("two A4 pages with question, criteria, funnel, shortlist, bars, timeline an
   assert.match(html,/O que validar em vídeo/);
   assert.match(html,/movimentos sem bola/);
   assert.match(html,/Sem ajuste de nível entre ligas/);
-  assert.match(html,/fonte e licença não declaradas no catálogo/);
+  assert.match(html,/Brasileirão Série B 2026: BrazilianFootball\/Data · CC BY 4.0 · corte: 20\/12\/2026/);
   assert.doesNotMatch(html,/src=|href=/);
 });
 
@@ -53,13 +53,13 @@ test("percentiles compare only the same position and never show rating or financ
   assert(Number.isFinite(tackles.pct));
 });
 
-test("age uses the season reference date and missing CBF link is stated, not invented",()=>{
+test("age uses the season reference date and a missing history is stated, not invented",()=>{
   assert.equal(api.triageAge("1998-07-10","2026"),28);
   assert.equal(api.triageAge("1998-07-10","2025/26"),27);
   assert.equal(api.triageAge(null,"2026"),null);
   const m=model();
   assert.equal(m.players[0].age,28);
-  assert.match(m.players[0].historyNote,/histórico CBF/);
+  assert.match(m.players[0].historyNote,/Só esta temporada aparece/);
 });
 
 test("short samples and missing values are alerts, not zeros; text is escaped",()=>{
@@ -86,4 +86,28 @@ test("declared sources carry license and cut date",()=>{
   const s=api.triageSourceLine({competition:"Brasileirão Série A",season:"2025",source:{attribution:"BrazilianFootball/Data",license:"CC BY 4.0",retrieved:"2026-12-20"}});
   assert.equal(s.text,"BrazilianFootball/Data · CC BY 4.0");
   assert.equal(s.cut,"2026-12-20");
+});
+
+test("only editions with a declared license reach the report",()=>{
+  const unlicensed={competition:"Brasileirão Série B",season:"2026",country:"br"};
+  const outsider={...make(70,"Sem licença","F",2000),entry:unlicensed};
+  assert.equal(api.triageLicensed(entry),true);
+  assert.equal(api.triageLicensed(unlicensed),false);
+  assert.equal(api.triageLicensed({source:{name:"Sem licença"}}),false);
+  const m=api.triageReportModel({records:[population[11],outsider],population:[...population,outsider],columns:["goals"]});
+  assert.equal(m.players.length,1);
+  assert.match(m.notes.join(" "),/1 registro ficou fora por vir de base sem fonte licenciada/);
+  assert.equal(m.sources.length,1);
+  assert.throws(()=>api.triageReportModel({records:[outsider],population:[outsider],columns:["goals"]}),/fonte licenciada/);
+  const nc=api.triageSourceLine({competition:"Bundesliga",season:"2024/25",source:{author:"11footy",license:"CC BY-NC 4.0"}});
+  assert.match(nc.text,/uso não comercial/);
+});
+
+test("without position data the cohort is every player and the label says so",()=>{
+  const cbf={competition:"Brasileirão Série B",season:"2025",country:"br",source:{author:"BrazilianFootball/Data",license:"CC BY 4.0"}};
+  const rows=Array.from({length:10},(_,i)=>({row:{player:{id:3e15+i,name:"J"+i},team:{id:1,name:"C"},minutesPlayed:1000+i*100,goals:i,matchesStarted:10},entry:cbf,bio:{}}));
+  const m=api.triageReportModel({records:[rows[9]],population:rows,columns:["goals","appearances"]});
+  assert.match(m.cohortLabel,/^todos os jogadores com pelo menos 450 min.*a base não informa posição/);
+  assert.equal(m.players[0].metrics.find(x=>x.key==="goals").pct,100);
+  assert.equal(m.players[0].age,null);
 });

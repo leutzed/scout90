@@ -68,7 +68,7 @@ O relatório HTML respeita a ordem e as métricas da tabela que o gerou, incluin
 
 Marque de 1 a 6 jogadores no ranking e clique em **Relatório de triagem**. Escreva a pergunta do clube no campo do topo. A página 1 traz a pergunta, os critérios do recorte (com a parcela do grupo de referência que atende a cada um), o funil e a shortlist com idade, clube, minutos, ponto forte e alerta. A página 2 traz barras de percentil, minutos por temporada e o que validar em vídeo.
 
-Os percentis comparam o jogador só com a mesma posição, na mesma competição e temporada, com pelo menos 450 minutos (ou o mínimo do filtro, se maior). Em métricas em que menor é melhor, o percentil já aparece invertido: P90 é melhor que 90% do grupo. O rodapé lista fonte, licença e data do corte declaradas no catálogo. O relatório não inclui a nota média, salários, valores cadastrados nem anotações privadas.
+Os percentis comparam o jogador só com a mesma posição, na mesma competição e temporada, com pelo menos 450 minutos (ou o mínimo do filtro, se maior). Em métricas em que menor é melhor, o percentil já aparece invertido: P90 é melhor que 90% do grupo. O relatório vai para clubes, então só aceita edições com fonte e licença declaradas no catálogo, como o histórico CBF, 11footy e American Soccer Analysis. Jogadores de outras edições ficam fora, e o botão avisa quando nenhum marcado tem fonte licenciada. Quando a base não informa posição, como no histórico CBF, o percentil compara com todos os jogadores da edição. O rodapé lista fonte, licença e data do corte declaradas no catálogo. O relatório não inclui a nota média, salários, valores cadastrados nem anotações privadas.
 
 ## Recortes salvos
 
