@@ -154,7 +154,7 @@ function screeningMetricChoices(position) {
   const profileKey = positionProfiles[position] ?? "overview";
   const pool = [...screeningPositionKeys(position),...(profiles[profileKey]?.cols ?? []),...profiles.overview.cols];
   return [...new Set(pool)].filter(key=>fields[key] && metricDirection(key) !== 0 &&
-    ["rate","percent","decimal"].includes(fields[key][1]) && !financeColumns.includes(key));
+    ["rate","percent","decimal"].includes(fields[key][1]) && !financeColumns.includes(key) && key !== "rating");
 }
 
 function screeningGroupLabel(position) {
@@ -396,7 +396,9 @@ function screeningReportContext() {
   const groupLabel = screeningResult.groupLabel;
   return {
     label:screeningState.preset in screeningPresets ? screeningPresets[screeningState.preset].label : "Perfil montado",
-    position:screeningResult.allFallback ? "" : screeningState.position,priority:screeningResult.active.map(item=>item.key),minutes:Math.max(screeningCohortMinutes,screeningState.minutes),
+    position:screeningResult.allFallback ? "" : screeningState.position,priority:screeningResult.active.map(item=>item.key),
+    // O relatório compara com o mesmo grupo da triagem: mesma posição, 450 minutos ou mais.
+    minutes:screeningCohortMinutes,
     criteria:[
       ...screeningResult.active.map(item=>({label:screeningCriterionLabel(item,groupLabel),
         detail:item.status === "fallback" ? "· a base não traz " + fields[item.original][0].toLowerCase() : ""})),
@@ -425,9 +427,9 @@ function buildReportModels() {
   const passedKeys = new Set((screeningResult?.passed ?? []).map(playerKey));
   const records = list.map(row=>({row,key:playerKey(row),entry:triageEntryFor(row),bio:athlete(row),
     outside:Boolean(context) && !passedKeys.has(playerKey(row))}));
-  const positionTest = position ? item=>positionMatches(item.row,position) : null;
+  const positionTest = position ? item=>rankingPositionOf(item.row) === position : null;
   const priority = context?.priority ?? [];
-  const columns = screeningPositionKeys(position || rankingPositionOf(list[0]) || "Avançado");
+  const columns = screeningPositionKeys(position || rankingPositionOf(list[0]) || "Avançado").filter(key=>key !== "appearances");
   const histories = new Map(records.map(record=>[record,typeof triageHistory === "function" ? triageHistory(record) : []]));
   const scope = [base.competition,base.season].filter(Boolean).join(" · ");
   const funnel = context?.funnel ? {...context.funnel,outside:records.filter(record=>record.outside).length} : null;
