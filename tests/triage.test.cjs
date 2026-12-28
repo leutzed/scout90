@@ -12,7 +12,7 @@ test("player links keep the league and the club",()=>{
   const hash = run('buildRoute({player:925124,params:{liga:"brasileirao-serie-b-2026",clube:1999}})');
   assert.equal(hash,"#/jogador/925124?liga=brasileirao-serie-b-2026&clube=1999");
   const route = run('parseRoute('+JSON.stringify(hash)+')');
-  assert.equal(route.view,"ranking");
+  assert.equal(route.view,"player");
   assert.equal(route.player,925124);
   assert.equal(route.params.liga,"brasileirao-serie-b-2026");
   assert.equal(route.params.clube,"1999");
@@ -22,6 +22,9 @@ test("view links drop empty parameters and unknown paths are ignored",()=>{
   assert.equal(run('buildRoute({view:"ranking",params:{liga:"mls-2026",perfil:"",min:null}})'),"#/jogadores?liga=mls-2026");
   assert.equal(run('buildRoute({view:"sources"})'),"#/fontes");
   assert.equal(run('parseRoute("#/fontes").view'),"sources");
+  assert.equal(run('parseRoute("#/triagem?perfil=centroavante-area").view'),"screening");
+  assert.equal(run('parseRoute("#/relatorio").view'),"report");
+  assert.equal(run('buildRoute({view:"qualquer"})'),"#/triagem");
   assert.equal(run('parseRoute("#/qualquer-coisa")'),null);
   assert.equal(run('parseRoute("#/jogador/abc")'),null);
   assert.equal(run('parseRoute("")'),null);

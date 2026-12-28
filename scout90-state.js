@@ -24,7 +24,7 @@ let originalBaseId;
 let libraryBusy = false;
 let info = readLocal(metaKey, {scouts:{},finance:{},shortlist:{}});
 let rows = new Map();
-let view = "ranking";
+let view = "screening";
 let profile = "overview";
 let rankingProfile = "overview";
 let unit = "rate";

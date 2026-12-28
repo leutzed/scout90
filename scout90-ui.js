@@ -485,15 +485,27 @@ function render() {
   if (view === "explore") renderExplore();
   if (view === "global-search") renderGlobalSearch();
   if (view === "sources") renderSourcesCatalog();
+  if (view === "screening") renderScreening();
+  if (view === "report") renderReport();
+  if (view === "player") {
+    if (!activePlayer || !rows.has(playerKey(activePlayer))) { setView(previousView === "player" ? "screening" : previousView); return; }
+    detailActions();
+  }
   syncRoute();
 }
 
+const workspaceViews = ["screening","shortlist","report","ranking","global-search","explore","compare","similar","sources","about","player"];
+
 function setView(next) {
+  if (!workspaceViews.includes(next)) next = "screening";
+  if (next === "player" && view !== "player") previousView = view;
   view = next;
-  document.querySelectorAll("nav [data-view]").forEach(button => {
-    const current = button.dataset.view === view;
-    $(button.dataset.view).hidden = !current;
-    if (current) button.setAttribute("aria-current","page");
+  for (const id of workspaceViews) {
+    const section = $(id);
+    if (section) section.hidden = id !== view;
+  }
+  document.querySelectorAll("[data-view]").forEach(button => {
+    if (button.dataset.view === view) button.setAttribute("aria-current","page");
     else button.removeAttribute("aria-current");
   });
   if (next === "ranking" && profile !== rankingProfile) selectProfile(rankingProfile);
@@ -525,7 +537,7 @@ function fillDetail(row) {
   renderDetailSummary(row);
   renderDetailPerformance(row);
   $("detail-history-status").textContent = "";
-  if (!$("player-dialog").open) $("player-dialog").showModal();
+  openPlayerPage(row);
   syncRoute();
 }
 
@@ -819,7 +831,6 @@ $("player-form").addEventListener("submit", event => {
   info.finance[playerClubKey(activePlayer)] = {salary:parseInput("detail-salary"),
     value:parseInput("detail-value"),contract:$("detail-contract").value,periodCosts};
   if (persist(metaKey,info)) notice("Ficha atualizada.");
-  $("player-dialog").close();
   render();
 });
 
