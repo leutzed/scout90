@@ -88,6 +88,12 @@ Marque de 1 a 6 jogadores no ranking e clique em **Relatório de triagem**. Escr
 
 Os percentis comparam o jogador só com a mesma posição, na mesma competição e temporada, com pelo menos 450 minutos (ou o mínimo do filtro, se maior). Em métricas em que menor é melhor, o percentil já aparece invertido: P90 é melhor que 90% do grupo. O relatório vai para clubes, então só aceita edições com fonte e licença declaradas no catálogo, como o histórico CBF, 11footy e American Soccer Analysis. Jogadores de outras edições ficam fora, e o botão avisa quando nenhum marcado tem fonte licenciada. Quando a base não informa posição, como no histórico CBF, o percentil compara com todos os jogadores da edição. O rodapé lista fonte, licença e data do corte declaradas no catálogo. O relatório não inclui a nota média, salários, valores cadastrados nem anotações privadas.
 
+## Ficha para post
+
+Na página do jogador, clique em **Ficha para post** para gerar uma imagem PNG com nome, clube, idade, posição, altura, pé, números da temporada e as mesmas barras de percentil da página. Em bases sem essas métricas, como o histórico CBF, as barras mostram os minutos por temporada. Há um modelo vertical (1080 × 1350) e um horizontal (1600 × 900). Use **Baixar PNG** ou **Copiar imagem**.
+
+A foto do Wikimedia Commons entra sozinha, com autoria e licença no rodapé. Fotos sem licença declarada não entram: escolha um arquivo em **Usar minha foto** ou deixe as iniciais. A imagem é montada no navegador e a foto não é enviada a lugar nenhum. Nota média, salários, valor de mercado, contrato e anotações ficam de fora. Em edição sem fonte licenciada, a janela avisa para não usar a imagem em material para clubes.
+
 ## Recortes salvos
 
 Na aba Jogadores, abra **Recortes salvos** e dê um nome ao recorte. Ele guarda competição, temporada, função, unidade, filtros, colunas, ordem e os registros marcados por jogador e clube. Em Filtros por coluna, use ≥/≤ para incluir a fronteira ou >/< para excluir.

@@ -226,7 +226,7 @@ function renderDetailPerformance(row) {
     const direction = metricDirection(key);
     const favorable = inCohort === null ? null : direction < 0 ? 100 - inCohort : inCohort;
     const tone = favorable === null || !direction ? "" : favorable >= 67 ? " good" : favorable <= 33 ? " weak" : "";
-    detailMetrics.push({key,label:metricLabel(key,"rate"),value:Number.isFinite(value) ? value : null,pct:direction ? favorable : null,direction});
+    detailMetrics.push({key,label:metricLabel(key,"rate"),value:Number.isFinite(value) ? value : null,pct:direction ? favorable : null,position:favorable,direction});
     return '<li><span class="detail-bar-label">' + h(metricLabel(key,"rate")) + '</span>' +
       '<span class="detail-bar' + tone + '" aria-hidden="true"><i style="width:' + (favorable ?? 0) + '%"></i></span>' +
       '<span class="detail-bar-value">' + h(formatted(value,key,"rate")) +
