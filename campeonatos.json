@@ -2414,8 +2414,54 @@
           ]
         }
       }
+    },
+    {
+      "competition": "Brasileirão Série B",
+      "season": "2017",
+      "path": "dados/br-b-2017-cbf/consolidado.json",
+      "search": "dados/br-b-2017-cbf/indice.json",
+      "country": "br",
+      "status": "partial",
+      "source": {
+        "author": "BrazilianFootball/Data",
+        "attribution": "Igor Patrício Michels · BrazilianFootball/Data · Súmulas da CBF",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "release": "https://github.com/BrazilianFootball/Data/tree/f843c814c550808ae50cdb01c39680f90a01513a/results",
+        "doi": "https://doi.org/10.5281/zenodo.15207727",
+        "competitionId": 390,
+        "seasonId": "Serie_B_2017",
+        "stage": "regular",
+        "excludedMatches": [],
+        "changes": "Agregação por atleta e clube, nomes abreviados, IDs locais e gols contra separados. Minutos com acréscimos. ID local para o Luverdense. Ajustes de cronologia nos jogos 023 e 071. Veja o README.",
+        "scope": "38 rodadas. Minutos incluem acréscimos e podem ultrapassar 90 por jogo. Sem notas, assistências, finalizações, duelos ou passes. IDs CBF independentes de outros provedores.",
+        "coverage": {
+          "matches": 380,
+          "scheduled": 380,
+          "available": [
+            "minutesPlayed",
+            "appearances",
+            "matchesStarted",
+            "goals",
+            "ownGoals"
+          ],
+          "unavailable": [
+            "rating",
+            "assists",
+            "totalShots",
+            "shotsOnTarget",
+            "keyPasses",
+            "expectedGoals",
+            "passes",
+            "tackles",
+            "duels",
+            "saves",
+            "cards"
+          ]
+        }
+      }
     }
   ],
-  "bundle": "7f30a987984c55486e8e6222692d44860f9dfdcd9bd5e062e9531f20bc8c8d97",
-  "rankingBundle": "9f5bd18019d78ffad26cb57127ef22a66b365cad7fff7301616b5b529fd7e587"
+  "bundle": "b381634b8570f1e8e1d953ab44d6e59420975220da272ef808af00c2f6f5db4e",
+  "rankingBundle": "a51a2197d1c4e537a49ba974e1e4296110a3dba30b2e23637d2910869c7fce5a"
 }
