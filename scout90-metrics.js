@@ -266,12 +266,12 @@ Object.assign(profiles,{
   boxToBox:{label:"Box-to-Box",note:"Duelos, circulação de bola e participação em ações de ataque e defesa.",
     cols:["duels","duelsPct",...defensiveMetrics,...duelMetrics,...aerialMetrics,...passMetrics,...chanceCreation,...attackOutput,"goalAttempts",...shotMetrics,...widePlay,...ballLossMetrics,...disciplineMetrics,...playingTime]},
   playmaker:{label:"Armadores",lens:"creation",note:"Passes-chave, grandes chances criadas e contribuição ofensiva.",
-    cols:[...chanceCreation,...attackOutput,...passMetrics,...widePlay,"ivo","goalAttempts",...shotMetrics,"bigMiss","freeKickGoals","setShots",...ballLossMetrics,"fouls",...playingTime]},
+    cols:[...chanceCreation,...attackOutput,...passMetrics,...widePlay,"ivo","goalAttempts",...shotMetrics,"bigMiss","freeKickGoals","setShots",...ballLossMetrics,"attThirdWins","recoveries","fouls",...playingTime]},
   forward:{label:"Avançados",lens:"finishing",note:"Finalizações, gols e participação ofensiva. O xG sem pênalti usa a estimativa da planilha conforme os dados da base.",
     cols:[...attackOutput,"gpi","goalsOverXg","nonPenaltyOverXg","ivo","goalAttempts",...shotMetrics,"nonPenaltyShotPct","xgPerShot","npxgPerShot","xgPerGame",
       "nonPenaltyGoalShare","goalsPerGame","contributionsPerGame","bigMiss","woodwork","minutesPerShotOn","minutesPerGoal","minutesPerContribution","minutesPerShot","shotsPerGoal","shotsOnPerGoal","offsides","insideGoals",
       "outsideGoals","headerGoals","leftGoals","rightGoals","freeKickGoals","setShots","setPct","penaltyAttempts","penaltyGoals","penaltyPct","missedPenalties",
-      ...aerialMetrics,...chanceCreation,...widePlay,"passes","accurate","passPct",...ballLossMetrics,"fouls","totalCards",...playingTime]}
+      ...aerialMetrics,...chanceCreation,...widePlay,"passes","accurate","passPct",...ballLossMetrics,"attThirdWins","recoveries","fouls","totalCards",...playingTime]}
 });
 // Colunas essenciais (8 a 10) e ordenação padrão de cada aba do ranking. "Todas" mostra o conjunto completo.
 const rankingCores = {

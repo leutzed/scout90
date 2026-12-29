@@ -12,9 +12,9 @@ const searchSourceFields = [
   "aerialDuelsWonPercentage","saves","rating",
   "totalDuelsWon","totalDuelsWonPercentage","bigChancesMissed","accurateOppositionHalfPasses","accurateCrossesPercentage",
   "blockedShots","groundDuelsWon","savedShotsFromInsideTheBox","goalsConcededInsideTheBox","goalsConcededOutsideTheBox",
-  "highClaims","punches","accurateLongBalls","cleanSheet"
+  "highClaims","punches","accurateLongBalls","cleanSheet","outfielderBlocks"
 ];
-const searchIndexVersion = 2;
+const searchIndexVersion = 3;
 
 function searchIndexPath(path) {
   return path === "brasileirao-serie-a-2026.json" ? "indice-brasileirao-serie-a-2026.json" :

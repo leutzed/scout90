@@ -2,7 +2,7 @@
 
 [Abrir o painel](https://leutzed.github.io/scout90/)
 
-Cada campeonato e temporada tem um JSON consolidado. A base inicial do Brasileirão Série A 2026 tem 734 jogadores. As oito partes originais estão em `brasileirao-serie-a-2026-originais.zip`.
+Cada campeonato e temporada tem um JSON consolidado. O Brasileirão Série A 2026 tem 749 jogadores na coleta de 29/12/2026, com o campeonato encerrado. O arquivo `brasileirao-serie-a-2026-originais.zip` guarda a coleta anterior, de novembro. Os originais de dezembro ficam fora do repositório.
 
 ## Triagem, jogador e relatório
 
