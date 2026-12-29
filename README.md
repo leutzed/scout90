@@ -63,6 +63,8 @@ O ranking calcula participações em gols, minutos por ação, diferença entre 
 - **GPI:** (gols sem pênalti / xG sem pênalti) × (xG + xA por 90) × (gols + assistências por 90 + xG + xA por 90) + 0,5 × (gols − xG) por 90.
 - **Campos da coleta nova:** `tacklesWon`, `ballRecovery`, `possessionWonAttThird`, `goalsPrevented` (pode ser negativo e só existe para goleiros), `touches`, `shotsFromInsideTheBox`, `shotsFromOutsideTheBox`, `totalCross`, `totalLongBalls`, `totalContest`, `aerialLost` e `duelLost`. Com eles, as tentativas são exatas. Sem eles, continuam estimadas pela taxa. `savesCaught` e `savesParried` não somam as defesas e não são usados.
 
+As 32 edições do Sofascore foram atualizadas em 29/12/2026. Séries menores vêm sem xA, desarmes ganhos e toques. Na LaLiga 2, o xG da fonte soma 11% dos gols, então xG e xA foram anulados na base. Na Série C, o mesmo vale para os campos presentes em um único jogador. Quando o xG soma menos de 85% dos gols, como em várias ligas sul-americanas, o painel avisa que a cobertura parece parcial. A EFL Championship 2025/26 cobre só a temporada regular, sem os playoffs. Valores ausentes ficam nulos, nunca zero.
+
 `blockedShots` conta os chutes do próprio jogador que foram bloqueados. Os bloqueios defensivos estão em `outfielderBlocks`.
 
 O HTML carrega o estilo em `scout90.css` e arquivos JavaScript por responsabilidade: estado, perfis, métricas, gráficos, interface, biblioteca de competições e publicação no GitHub. As bandeiras estão em um arquivo de dados separado.
