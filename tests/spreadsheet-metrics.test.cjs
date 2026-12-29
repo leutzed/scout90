@@ -62,3 +62,21 @@ test("columns without any value in the open base leave the table, not the full l
   assert(run('emptyProfileColumns().includes("tacklePct")'));
   assert(run('activeColumns().includes("defensiveErrors")'));
 });
+test("the new collection fills tackles, recoveries, distance and goals prevented",()=>{
+  const row = {...striker,tackles:27,tacklesWon:17,ballRecovery:108,possessionLost:200,shotsFromInsideTheBox:30,shotsFromOutsideTheBox:10,
+    goalsFromOutsideTheBox:1,expectedAssists:4,penaltiesTaken:2,goalsPrevented:-2.18};
+  near(value(row,"tacklePct"),1700/27);
+  assert.equal(value(row,"recoveries"),108);
+  assert.equal(value(row,"possessionBalance"),-92);
+  assert.equal(value(row,"outBoxGoalPct"),10);
+  assert.equal(value(row,"goalsPrevented"),-2.18);
+  assert.equal(value(striker,"goalsPrevented"),null);
+  near(value(row,"gpi"),(8/6.42)*.6*(.7+.6)+.5*.1);
+  assert.equal(value({...striker,tackles:27},"tacklePct"),null);
+});
+test("collected attempts replace the estimate, which stays as fallback",()=>{
+  assert.equal(value({...striker,aerialLost:20},"airAttempts"),50);
+  assert.equal(value({...striker,accurateCrosses:0,accurateCrossesPercentage:0,totalCross:4},"crossesAttempted"),4);
+  assert.equal(value({...striker,accurateCrosses:0,accurateCrossesPercentage:0},"crossesAttempted"),null);
+  assert.equal(value({...striker,successfulDribbles:5,successfulDribblesPercentage:50},"dribblesAttempted"),10);
+});

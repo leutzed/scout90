@@ -2,7 +2,7 @@
 
 [Abrir o painel](https://leutzed.github.io/scout90/)
 
-Cada campeonato e temporada tem um JSON consolidado. A base inicial do Brasileirão Série A 2026 tem 734 jogadores. As oito partes originais estão em `brasileirao-serie-a-2026-originais.zip`.
+Cada campeonato e temporada tem um JSON consolidado. O Brasileirão Série A 2026 tem 749 jogadores na coleta de 29/12/2026, com o campeonato encerrado. O arquivo `brasileirao-serie-a-2026-originais.zip` guarda a coleta anterior, de novembro. Os originais de dezembro ficam fora do repositório.
 
 ## Triagem, jogador e relatório
 
@@ -59,6 +59,9 @@ O ranking calcula participações em gols, minutos por ação, diferença entre 
 - **Bolas interceptadas:** interceptações + bloqueios de linha + alívios. Desarmes decisivos não existem na fonte.
 - **Minutos para criar uma chance perigosa:** minutos / (chutes no alvo + grandes chances criadas + passes-chave).
 - **xA:** vem de `expectedAssists` ou, na MLS, da tabela original da American Soccer Analysis. Outras bases dependem de nova coleta.
+
+- **GPI:** (gols sem pênalti / xG sem pênalti) × (xG + xA por 90) × (gols + assistências por 90 + xG + xA por 90) + 0,5 × (gols − xG) por 90.
+- **Campos da coleta nova:** `tacklesWon`, `ballRecovery`, `possessionWonAttThird`, `goalsPrevented` (pode ser negativo e só existe para goleiros), `touches`, `shotsFromInsideTheBox`, `shotsFromOutsideTheBox`, `totalCross`, `totalLongBalls`, `totalContest`, `aerialLost` e `duelLost`. Com eles, as tentativas são exatas. Sem eles, continuam estimadas pela taxa. `savesCaught` e `savesParried` não somam as defesas e não são usados.
 
 `blockedShots` conta os chutes do próprio jogador que foram bloqueados. Os bloqueios defensivos estão em `outfielderBlocks`.
 
