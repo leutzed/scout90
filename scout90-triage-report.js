@@ -23,12 +23,12 @@ const triagePositionLabels = {
   Volante:["volantes","holding"],"Box-to-Box":["meias box-to-box","boxToBox"],Armador:["armadores","playmaker"],
   Ponta:["pontas","wings"],Avançado:["avançados","forward"]
 };
-const triageWideRoles = new Set(["LW","RW","LM","RM"]);
+const triageWideRoles = new Set(positionCodes.Ponta);
 // Quem assina o material que vai a clubes. Aparece no cabeçalho das duas páginas.
 const triageAuthor = "Daniel Leutze · leutzed.github.io/scout90";
 const triagePenaltyShare = 0.2;
 const triageBenchGames = 6;
-const triageFullbackRoles = new Set(["DL","DR","LB","RB","LWB","RWB"]);
+const triageFullbackRoles = new Set(positionCodes.Lateral);
 
 // O relatório vai para clubes, então só usa edições com fonte e licença declaradas no catálogo.
 // As demais continuam no site, mas ficam fora do pitch (decisão de 28/12/2026).
