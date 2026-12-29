@@ -170,19 +170,19 @@ function openRankingVisualReport(players,origin,columns,records=players.map(row=
 }
 
 function openSimilarVisualReport() {
-  const {reference,axes,candidates,nationality,region,minimum,lens,sameGroup,poolCount}=similarityComparison??{};
+  const {reference,axes,candidates,nationality,region,minimum,lens,position,viewLabel,poolCount}=similarityComparison??{};
   const candidate=candidates?.find(item=>item.key===$("similar-candidate").value);
   if (!reference || !candidate) return;
   const metrics=similarityComparisonMetrics(reference.row,candidate.row,axes);
   const visible=$("similar-radar-mode").value==="all" ? metrics : metrics.slice(0,6);
   const filters=["Candidatos ≥ "+number.format(minimum)+" min","Nacionalidade: "+nationality,
-    "Região da competição: "+region,sameGroup || "Qualquer grupo de posição do perfil"];
+    "Região da competição: "+region,position];
   const score=candidate.visualSimilarityScore;
   const notes=visible.length>6?["A tabela mostra as primeiras seis métricas do radar."]:[];
   openVisualReport({players:[visualReportPlayer(reference.row,reference.entry,"Referência"),
     visualReportPlayer(candidate.row,candidate.entry,"Semelhança "+decimal.format(score)+"/100")],
     axes:visible.map(({key,label,reference,candidate})=>({key,label,percentiles:[reference,candidate]})),
-    keys:visible.slice(0,6).map(x=>x.key),mode:"rate",origin:"Semelhantes",viewLabel:similarityProfiles[lens].label,
+    keys:visible.slice(0,6).map(x=>x.key),mode:"rate",origin:"Semelhantes",viewLabel,
     scope:"Recortes selecionados",filters,
     radarScope:"P0–P100 da busca em Semelhantes ("+number.format(poolCount)+" registros elegíveis, além da referência).",
     videoFocus:visualReportVideoFocus(lens),caveats:notes});

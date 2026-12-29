@@ -241,3 +241,15 @@ main:focus{outline:0}
 @media (min-width:760px){.post-card-body.custom{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
   #post-card-dialog:has(.post-card-body.custom){width:min(1020px,95vw)}}
 .post-card-custom-foot .link-button{font-size:12px}
+.similar-setup{margin-top:14px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.similar-setup-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:10px}
+.similar-setup-head h3{margin:0}
+.similar-setup label{max-width:410px}
+.similar-setup .hint{margin:6px 0 0}
+.similar-setup .post-card-custom-foot{max-width:410px}
+.similar-metrics{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0}
+.similar-metrics .chip-static{gap:4px;min-height:32px}
+.similar-metrics button{min-width:28px;min-height:28px;margin-right:-6px;padding:0;border:0;background:none;color:inherit;font-size:16px;line-height:1;cursor:pointer}
+.similar-place .tag{margin-left:4px}
+.similar-why{grid-column:2/-1;margin:0;font-size:13px;color:var(--muted)}
+.similar-why b{font-weight:600;color:var(--text)}

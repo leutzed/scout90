@@ -6,7 +6,7 @@
 <title>Scout90 | Triagem de jogadores</title>
 <link rel="stylesheet" href="./scout90.css?v=triagem-1">
 <link rel="stylesheet" href="./scout90-studio.css?v=triagem-1">
-<link rel="stylesheet" href="./scout90-tema.css?v=4">
+<link rel="stylesheet" href="./scout90-tema.css?v=5">
 </head>
 <body>
 <div class="layout">
@@ -256,7 +256,7 @@
 <div class="similar-filters">
 <label>Buscar referência<input id="similar-search" type="search" placeholder="Nome, clube ou ID" autocomplete="off"></label>
 <label>Jogador de referência<select id="similar-player"><option value="">Escolha um jogador</option></select></label>
-<label>Perfil de comparação<select id="similar-profile"></select></label>
+<label>Posição dos candidatos<select id="similar-position" disabled><option value="">Escolha o jogador</option></select></label>
 <label>Minutos mínimos dos candidatos<input id="similar-minutes" type="number" min="0" step="1" value="900"></label>
 </div>
 <p class="hint" id="similar-search-status" role="status">A busca inclui todas as ligas e temporadas do catálogo.</p>
@@ -264,15 +264,24 @@
 <label>Nacionalidade do jogador<select id="similar-nationality"><option value="">Todas</option></select></label>
 <label>Região da competição<select id="similar-region"><option value="">Todas</option></select></label>
 </fieldset>
-<label class="similar-position"><input type="checkbox" id="similar-position" checked disabled><span id="similar-position-label">Mesmo grupo de posição</span></label>
+<label class="similar-position" id="similar-broad-label" hidden><input type="checkbox" id="similar-broad" checked><span>Incluir quem só tem posição ampla na base</span></label>
+<section class="similar-setup" aria-labelledby="similar-setup-title">
+<div class="similar-setup-head"><h3 id="similar-setup-title">Métricas da comparação</h3>
+<div class="switch" id="similar-mode" role="group" aria-label="Métricas da comparação"><button type="button" data-mode="profile" aria-pressed="true">Por perfil</button><button type="button" data-mode="custom" aria-pressed="false">Personalizada</button></div></div>
+<label id="similar-profile-label">Perfil de comparação<select id="similar-profile" aria-describedby="similar-suggestion"></select></label>
+<p class="hint" id="similar-suggestion"></p>
+<div id="similar-custom" hidden><label>Adicionar métrica<select id="similar-metric-add"></select></label>
+<div class="post-card-custom-foot"><span class="hint" id="similar-metric-limit" aria-live="polite"></span><button type="button" class="link-button" id="similar-metric-reset">Voltar às do perfil</button></div></div>
+<ul class="similar-metrics" id="similar-metrics" aria-label="Métricas que entram na conta"></ul>
+</section>
 <div id="similar-reference" hidden></div>
 </div>
 <div class="panel section-card">
 <h3>Jogadores mais próximos</h3>
 <p id="similar-message" class="hint" role="status"></p>
+<p id="similar-excluded" class="hint"></p>
 <button type="button" class="btn" id="similar-retry" hidden>Tentar carregar as bases novamente</button>
 <ol id="similar-chart" aria-label="Gráfico de similaridade dos jogadores"></ol>
-<p class="hint" id="similar-metrics"></p>
 <div id="similar-breakdown" class="similar-breakdown" hidden>
 <h3>Comparação por métrica</h3>
 <div class="similar-radar-controls">
@@ -285,7 +294,7 @@
 <details class="similar-metric-details" open><summary>Valores e percentis por métrica</summary><div id="similar-dumbbell"></div></details>
 </div>
 <details class="similar-method"><summary>Como a semelhança é calculada</summary>
-<p>O painel compara os percentis do jogador de referência com os dos candidatos das ligas e temporadas disponíveis. Usa taxas por 90 minutos para contagens, exige pelo menos três métricas e 75% de cobertura. Se houver vários registros do mesmo jogador, mostra o recorte mais semelhante. A nota de 0 a 100 mede a proximidade estatística no perfil escolhido.</p>
+<p>O painel compara os percentis do jogador de referência com os dos candidatos das ligas e temporadas disponíveis. Cada valor vira um percentil entre os candidatos que passaram nos filtros, e todas as métricas têm o mesmo peso. Contagens usam taxas por 90 minutos. São exigidas pelo menos três métricas e 75% de cobertura. Se houver vários registros do mesmo jogador, mostra o recorte mais semelhante. A nota de 0 a 100 mede a proximidade estatística nas métricas escolhidas. Não há ajuste pela força da liga. "Posição ampla" marca quem só tem o grupo (defesa, meio-campo ou ataque) na base.</p>
 </details>
 </div>
 </section>
@@ -647,7 +656,7 @@
 <script defer src="./scout90-pins.js?v=ranking-todas-1"></script>
 <script defer src="./scout90-ui.js?v=planilha-4"></script>
 <script defer src="./scout90-similar-radar.js?v=planilha-3"></script>
-<script defer src="./scout90-similarity.js?v=planilha-3"></script>
+<script defer src="./scout90-similarity.js?v=posicao-1"></script>
 <script defer src="./scout90-triage.js?v=planilha-1"></script>
 <script defer src="./scout90-explore.js?v=ranking-todas-1"></script>
 <script defer src="./scout90-search-data.js?v=planilha-3"></script>
@@ -659,7 +668,7 @@
 <script defer src="./scout90-cut-funnel.js?v=1"></script>
 <script defer src="./scout90-coverage.js?v=1"></script>
 <script defer src="./scout90-history-chart.js?v=1"></script>
-<script defer src="./scout90-visual-report.js?v=ranking-todas-1"></script>
+<script defer src="./scout90-visual-report.js?v=posicao-1"></script>
 <script defer src="./scout90-triage-report.js?v=2"></script>
 <script defer src="./scout90-screening.js?v=1"></script>
 <script defer src="./scout90-player.js?v=1"></script>
