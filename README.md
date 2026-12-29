@@ -71,7 +71,9 @@ O HTML carrega o estilo em `scout90.css` e arquivos JavaScript por responsabilid
 
 ## Jogadores semelhantes
 
-Abra **Semelhantes** e busque a referência por nome, clube ou ID. O gráfico considera todas as ligas e temporadas do catálogo e lista até dez candidatos com clube, competição e temporada de cada recorte. A pontuação usa a distância entre percentis no perfil selecionado e reduz a nota se faltarem métricas do candidato. Use **Comparar** para abrir os dois jogadores lado a lado, inclusive entre ligas diferentes.
+Abra **Semelhantes** e busque a referência por nome, clube ou ID. O gráfico considera todas as ligas e temporadas do catálogo e lista até dez candidatos com clube, competição e temporada de cada recorte. A posição dos candidatos começa pela posição detalhada do jogador (zagueiro, lateral, volante, meia central, armador, ponta ou centroavante), e o perfil de comparação já vem sugerido por ela. Quem só tem o grupo amplo na base aparece marcado como **Posição ampla** e pode ser excluído. A pontuação usa a distância entre percentis nas métricas da comparação, todas com o mesmo peso, e reduz a nota se faltarem métricas do candidato.
+
+Em **Métricas da comparação**, use um perfil pronto ou **Personalizada** para escolher de 3 a 12 métricas. A escolha fica salva no navegador, separada para goleiros e jogadores de linha, e carrega as estatísticas completas de todas as edições. Cada candidato mostra onde mais se parece e onde mais difere da referência, e a tela informa quantos registros ficaram de fora e por quê. Use **Comparar** para abrir os dois jogadores lado a lado, inclusive entre ligas diferentes.
 
 Em **Comparação por métrica**, selecione um dos candidatos para ver os valores e percentis que entraram na nota.
 
