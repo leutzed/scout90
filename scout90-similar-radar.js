@@ -5,7 +5,7 @@ const similarityRadarShortLabels = {
   finalThird:"Passes certos no terço final",tackles:"Desarmes",intercept:"Interceptações",duelsPct:"Duelos ganhos (%)",
   xg:"xG",shots:"Finalizações",shotAccuracy:"Chutes no alvo (%)",bigMiss:"Chances perdidas",
   chances:"Grandes chances criadas",oppHalf:"Passes certos no campo rival",passPct:"Acerto no passe (%)",
-  cross:"Cruzamentos certos",crossPct:"Acerto no cruzamento (%)",clearances:"Alívios",blocks:"Bloqueios",
+  cross:"Cruzamentos certos",crossPct:"Acerto no cruzamento (%)",clearances:"Alívios",
   aerial:"Duelos aéreos ganhos",aerialPct:"Duelos aéreos ganhos (%)",ground:"Duelos no chão ganhos",
   saves:"Defesas",inside:"Defesas na área",saveRate:"Defesas (%)",claims:"Bolas aéreas agarradas",punches:"Socos",
   longBalls:"Bolas longas certas",cleanRate:"Jogos sem sofrer gol (%)"
