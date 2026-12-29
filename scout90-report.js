@@ -13,19 +13,19 @@ const scoutReport = (() => {
   const playingTimeKeys = new Set(["min","appearances","starts","minutesPerGame","startsPct","equivalentGames"]);
   const categories = [
     ["Tempo de jogo",[...playingTimeKeys]],
-    ["Goleiro",["saves","inside","outside","clean","claims","punches","notClaimed","runs","successRuns","runsPct","concededInside","concededOutside",
+    ["Goleiro",["saves","goalsPrevented","inside","outside","clean","claims","punches","notClaimed","runs","successRuns","runsPct","concededInside","concededOutside",
       "faced","savedPen","savesPct","inBoxSavePct","outBoxSavePct","savesPerGame","goalsConceded","concededPerGame","facedPerConceded",
       "minutesPerConceded","shotsFaced","saveRate","cleanRate"]],
-    ["Finalização",["goals","nonPen","xg","npxg","goalsOverXg","nonPenaltyOverXg","shots","shotsOn","shotAccuracy","offTarget","blocks","goalPct","ivo","goalAttempts","nonPenaltyGoalShare",
+    ["Finalização",["goals","nonPen","xg","npxg","goalsOverXg","nonPenaltyOverXg","shots","shotsOn","shotAccuracy","offTarget","blocks","goalPct","ivo","gpi","goalAttempts","inBoxShots","outBoxShots","outBoxGoalPct","nonPenaltyGoalShare",
       "nonPenaltyShotPct","bigMiss","woodwork","insideGoals","outsideGoals","headerGoals","leftGoals","rightGoals","freeKickGoals","setShots",
       "setPct","penaltyGoals","penaltyAttempts","penaltyPct","missedPenalties","offsides","wonPenalty","contributions","nonPenaltyContributions",
       "contributionsPerGame","minutesPerGoal","minutesPerContribution","minutesPerShot","minutesPerShotOn","shotsPerGoal","shotsOnPerGoal",
       "xgPerGame","goalsPerGame","xgPerShot","npxgPerShot"]],
     ["Criação",["assists","xa","xgXa","xaPerKey","assistsOverXa","key","chances","creation","minutesPerDanger","keyPerAssist","keyToAssistPct","assistShare","preAssist","cross","crossesAttempted","crossPct","assistsPerGame","minutesPerKey","minutesPerChance"]],
     ["Posse e passe",["passes","accurate","wrongPasses","passPct","finalThird","ownHalf","oppHalf","finalThirdShare","ownHalfShare","oppHalfShare",
-      "longBalls","longBallsAttempted","longPct","passBalance","wrongPassPct","passesPerWrong","wastedPossession","minutesPerWrongPass","dribbles","dribblesAttempted","dribblePct",
+      "longBalls","longBallsAttempted","longPct","passBalance","wrongPassPct","passesPerWrong","wastedPossession","touches","possessionBalance","minutesPerWrongPass","dribbles","dribblesAttempted","dribblePct",
       "possessionLost","minutesPerPossessionLoss","dispossessed","fouled"]],
-    ["Defesa e duelos",["tackles","tacklePct","intercept","clearances","outfielderBlocks","ballsCut","dribbledPast","ground","groundPct","duels",
+    ["Defesa e duelos",["tackles","tacklesWon","tacklePct","recoveries","attThirdWins","intercept","clearances","outfielderBlocks","ballsCut","dribbledPast","ground","groundPct","duels",
       "duelsPct","allDuelAttempts","allDuelLosses","aerial","aerialPct","aerialIndex","airAttempts","airLosses","fouls","yellows","reds","totalCards",
       "penaltyConceded","ownGoals","errorsGoal","errorsShot","foulsPerCard","defensiveErrors"]]
   ];
@@ -43,13 +43,12 @@ const scoutReport = (() => {
     if (key === "aerialPct") {
       const volume = aerialAttempts(row);
       if (int(volume) && volume > 0) return number.format(row.aerialDuelsWon) + "/" +
-        number.format(volume) + " · total estimado" + (volume < 10 ? " · amostra baixa" : "");
+        number.format(volume) + (int(row.aerialLost) ? "" : " · total estimado") + (volume < 10 ? " · amostra baixa" : "");
       return int(row.aerialDuelsWon) ? number.format(row.aerialDuelsWon) + " ganho(s) · total não confirmado" : "";
     }
-    if (key === "tacklePct" && int(row.tacklesWon) && int(row.tacklesAttempted) &&
-        row.tacklesAttempted > 0 && row.tacklesWon <= row.tacklesAttempted) {
-      return number.format(row.tacklesWon) + "/" + number.format(row.tacklesAttempted) +
-        (row.tacklesAttempted < 10 ? " · amostra baixa" : "");
+    if (key === "tacklePct" && tackleAttempts(row) > 0) {
+      return number.format(row.tacklesWon) + "/" + number.format(tackleAttempts(row)) +
+        (tackleAttempts(row) < 10 ? " · amostra baixa" : "");
     }
     return "";
   }

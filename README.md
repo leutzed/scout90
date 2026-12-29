@@ -60,6 +60,9 @@ O ranking calcula participações em gols, minutos por ação, diferença entre 
 - **Minutos para criar uma chance perigosa:** minutos / (chutes no alvo + grandes chances criadas + passes-chave).
 - **xA:** vem de `expectedAssists` ou, na MLS, da tabela original da American Soccer Analysis. Outras bases dependem de nova coleta.
 
+- **GPI:** (gols sem pênalti / xG sem pênalti) × (xG + xA por 90) × (gols + assistências por 90 + xG + xA por 90) + 0,5 × (gols − xG) por 90.
+- **Campos da coleta nova:** `tacklesWon`, `ballRecovery`, `possessionWonAttThird`, `goalsPrevented` (pode ser negativo e só existe para goleiros), `touches`, `shotsFromInsideTheBox`, `shotsFromOutsideTheBox`, `totalCross`, `totalLongBalls`, `totalContest`, `aerialLost` e `duelLost`. Com eles, as tentativas são exatas. Sem eles, continuam estimadas pela taxa. `savesCaught` e `savesParried` não somam as defesas e não são usados.
+
 `blockedShots` conta os chutes do próprio jogador que foram bloqueados. Os bloqueios defensivos estão em `outfielderBlocks`.
 
 O HTML carrega o estilo em `scout90.css` e arquivos JavaScript por responsabilidade: estado, perfis, métricas, gráficos, interface, biblioteca de competições e publicação no GitHub. As bandeiras estão em um arquivo de dados separado.
