@@ -5,7 +5,7 @@ const similarityProfiles = {
   finishing:{label:"Finalização",metrics:["nonPen","xg","shots","shotAccuracy","bigMiss","assists","key"]},
   creation:{label:"Criação",metrics:["key","chances","assists","finalThird","oppHalf","passPct","dribbles"]},
   wings:{label:"Jogo pelos lados",metrics:["cross","crossPct","dribbles","chances","key","finalThird","tackles"]},
-  recovery:{label:"Defesa",metrics:["tackles","intercept","clearances","blocks","aerial","aerialPct","passPct"]},
+  recovery:{label:"Defesa",metrics:["tackles","intercept","clearances","aerial","aerialPct","passPct"]},
   aerial:{label:"Defesa aérea",metrics:["aerial","aerialPct","clearances","intercept","ground","duelsPct"]},
   goalkeeper:{label:"Goleiros",metrics:["saves","inside","saveRate","claims","punches","passPct","longBalls","cleanRate"]}
 };

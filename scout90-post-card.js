@@ -39,12 +39,12 @@ function postCardBars(metrics) {
 const postCardMaxItems = 9;
 const postCardGroups = {
   "Participação":["appearances","starts","startsPct","minutesPerGame","equivalentGames"],
-  "Gols e finalização":["goals","nonPen","contributions","nonPenaltyContributions","xg","npxg","goalsOverXg","shots","shotsOn","shotAccuracy","offTarget","goalPct",
+  "Gols e finalização":["goals","nonPen","contributions","nonPenaltyContributions","xg","npxg","goalsOverXg","shots","shotsOn","shotAccuracy","offTarget","blocks","goalPct","ivo","goalAttempts",
     "minutesPerGoal","minutesPerContribution","insideGoals","outsideGoals","headerGoals","leftGoals","rightGoals","freeKickGoals","penaltyGoals","penaltyAttempts",
     "penaltyPct","bigMiss","woodwork","offsides"],
-  "Criação e passe":["assists","key","chances","preAssist","passes","accurate","wrongPasses","passPct","finalThird","ownHalf","oppHalf","longBalls","longPct",
+  "Criação e passe":["assists","xa","xgXa","key","chances","creation","preAssist","passes","accurate","wrongPasses","passPct","finalThird","ownHalf","oppHalf","longBalls","longPct",
     "cross","crossPct","dribbles","dribblePct","possessionLost","dispossessed","fouled","wonPenalty"],
-  "Defesa e duelos":["tackles","tacklePct","intercept","clearances","blocks","outfielderBlocks","duels","duelsPct","ground","groundPct","aerial","aerialPct","dribbledPast",
+  "Defesa e duelos":["tackles","tacklePct","intercept","clearances","outfielderBlocks","ballsCut","duels","duelsPct","ground","groundPct","aerial","aerialPct","aerialIndex","dribbledPast",
     "errorsGoal","errorsShot"],
   "Disciplina":["yellows","reds","totalCards","fouls","penaltyConceded","ownGoals"],
   "Goleiro":["clean","cleanRate","saves","saveRate","inside","outside","inBoxSavePct","outBoxSavePct","goalsConceded","concededPerGame","claims","punches","runs",

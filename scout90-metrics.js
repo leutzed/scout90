@@ -8,7 +8,7 @@ const fields = {
   finalThird:["Passes certos no terço final","rate","accurateFinalThirdPasses"], cross:["Cruzamentos certos","rate","accurateCrosses"],
   crossPct:["Acerto em cruzamentos","percent","accurateCrossesPercentage"], dribbles:["Dribles certos","rate","successfulDribbles"],
   tackles:["Desarmes","rate","tackles"], intercept:["Interceptações","rate","interceptions"], clearances:["Alívios","rate","clearances"],
-  blocks:["Chutes bloqueados","rate","blockedShots"], aerial:["Duelos aéreos ganhos","rate","aerialDuelsWon"],
+  blocks:["Chutes do jogador bloqueados","rate","blockedShots"], aerial:["Duelos aéreos ganhos","rate","aerialDuelsWon"],
   aerialPct:["Vitória em duelos aéreos","percent","aerialDuelsWonPercentage"], passPct:["Acerto no passe","percent","accuratePassesPercentage"],
   saves:["Defesas","rate","saves"], inside:["Defesas dentro da área","rate","savedShotsFromInsideTheBox"],
   clean:["Jogos sem sofrer gol","count","cleanSheet"], claims:["Bolas aéreas agarradas","rate","highClaims"],
@@ -55,7 +55,7 @@ const profiles = {
   finishing:{label:"Finalização", cols:["nonPen","goals","xg","shotsOn","shots"], note:"Gols sem pênalti excluem os pênaltis convertidos. O xG sem pênalti é estimado pela fórmula da planilha, que desconta 0,79 por pênalti cobrado. Resultados abaixo de zero são exibidos como zero."},
   creation:{label:"Criação", cols:["key","chances","assists","finalThird","passPct"], note:"Compare volume de passes-chave, qualidade das chances criadas e assistências."},
   wings:{label:"Jogo pelos lados", cols:["cross","crossPct","dribbles","key","tackles"], note:"Use a posição cadastrada para restringir a busca. As tentativas estimadas são recuperadas quando a taxa arredondada permite identificar uma única contagem."},
-  recovery:{label:"Recuperação", cols:["tackles","intercept","clearances","blocks","passPct"], note:"Compare ações defensivas por 90 com acerto de passe. O volume depende também do contexto de jogo."},
+  recovery:{label:"Recuperação", cols:["tackles","intercept","clearances","outfielderBlocks","passPct"], note:"Compare ações defensivas por 90 com acerto de passe. O volume depende também do contexto de jogo."},
   aerial:{label:"Defesa aérea", cols:["aerial","aerialPct","clearances","intercept"], note:"As contagens estimadas são recuperadas quando a taxa arredondada permite identificar um único total. A taxa de vitória exige uma estimativa de ao menos 10 duelos."},
   goalkeeper:{label:"Goleiros", cols:["saves","inside","clean","claims","passPct"], note:"As bolas no alvo enfrentadas são a soma de defesas e gols sofridos dentro e fora da área."}
 };
@@ -67,10 +67,10 @@ Object.assign(fields,{
 
 const profileExtras = {
   overview:["appearances","starts","nonPen","xg","shots","shotsOn","chances","passes","passPct","intercept","duels","aerial","dribbles","fouls","yellows","reds"],
-  finishing:["shotAccuracy","offTarget","goalPct","bigMiss","woodwork","insideGoals","outsideGoals","headerGoals","leftGoals","rightGoals","freeKickGoals","setShots","setPct","penaltyGoals","penaltyAttempts","penaltyPct","offsides","wonPenalty"],
+  finishing:["shotAccuracy","offTarget","blocks","goalPct","bigMiss","woodwork","insideGoals","outsideGoals","headerGoals","leftGoals","rightGoals","freeKickGoals","setShots","setPct","penaltyGoals","penaltyAttempts","penaltyPct","offsides","wonPenalty"],
   creation:["preAssist","passes","accurate","wrongPasses","longBalls","longPct","ownHalf","oppHalf","cross","crossPct","dribbles","possessionLost"],
   wings:["dribblePct","finalThird","oppHalf","chances","assists","fouled","possessionLost","dispossessed","passPct","intercept"],
-  recovery:["outfielderBlocks","dribbledPast","ground","groundPct","duels","duelsPct","fouls","yellows","reds","penaltyConceded","ownGoals","errorsGoal","errorsShot"],
+  recovery:["dribbledPast","ground","groundPct","duels","duelsPct","fouls","yellows","reds","penaltyConceded","ownGoals","errorsGoal","errorsShot"],
   aerial:["duels","duelsPct","headerGoals"],
   goalkeeper:["outside","punches","notClaimed","runs","successRuns","runsPct","concededInside","concededOutside","faced","savedPen","savesPct","longBalls","longPct","errorsGoal","errorsShot"]
 };
@@ -102,7 +102,50 @@ const crossesAttempted = row => attemptsFromRate(row.accurateCrosses,row.accurat
 const longBallsAttempted = row => attemptsFromRate(row.accurateLongBalls,row.accurateLongBallsPercentage);
 const dribblesAttempted = row => attemptsFromRate(row.successfulDribbles,row.successfulDribblesPercentage);
 
+const wrongPassCount = row => row.inaccuratePasses ?? subtract(row.totalPasses,row.accuratePasses);
+const dangerActions = row => sum(row.shotsOnTarget,row.bigChancesCreated,row.keyPasses);
+// O xA vem no campo expectedAssists ou, na MLS, na tabela original da American Soccer Analysis.
+const expectedAssists = row => row.expectedAssists ?? row.sourceStats?.xgoals?.xassists ?? null;
+
+// Índice de Volume Ofensivo da planilha: ações por 90 com pesos, ajustadas pela amostra de minutos.
+// Sem finalização não há xG na fonte, e a parcela do xG vale zero.
+function offensiveVolumeIndex(row) {
+  const xg = row.totalShots === 0 ? 0 : row.expectedGoals;
+  const accuracy = row.totalShots === 0 ? 0 : ratio(row.shotsOnTarget,row.totalShots);
+  const total = combine((shots,onTarget,rate,expected,goals,penalties,chances)=>
+    2.5*shots + 6*onTarget + 12*rate + 3*expected + 2*(goals-penalties) + 8*chances,
+  row.totalShots,row.shotsOnTarget,accuracy,xg,row.goals,row.penaltyGoals,row.bigChancesCreated);
+  const per90 = ratio(total,row.minutesPlayed,90);
+  return per90 === null ? null : per90 * Math.sqrt(row.minutesPlayed/900);
+}
+
+// Índice de Dominância Aérea da planilha: taxa de vitória vezes a raiz dos duelos ganhos por 90.
+// Usa a versão por 90 (aba Zagueiros) para não premiar só quem jogou mais. Exige os mesmos 10 duelos da taxa.
+function aerialDominanceIndex(row) {
+  const per90 = ratio(row.aerialDuelsWon,row.minutesPlayed,90);
+  return combine((rate,won)=>rate/100*Math.sqrt(won),aerialWinRate(row),per90);
+}
+
 const moneyballMetrics = {
+  ivo:[["Índice de Volume Ofensivo (IVO)","decimal"],offensiveVolumeIndex],
+  aerialIndex:[["Índice de Dominância Aérea (IDA)","decimal"],aerialDominanceIndex],
+  creation:[["Criação (passes-chave + grandes chances)","rate"],row=>sum(row.keyPasses,row.bigChancesCreated)],
+  goalAttempts:[["Tentativas de marcar um gol (chutes + passes-chave + grandes chances)","rate"],row=>sum(row.totalShots,row.keyPasses,row.bigChancesCreated)],
+  minutesPerDanger:[["Minutos para criar uma chance perigosa","decimal"],row=>ratio(row.minutesPlayed,dangerActions(row))],
+  keyPerAssist:[["Passes-chave por assistência","decimal"],row=>ratio(row.keyPasses,row.assists)],
+  keyToAssistPct:[["Passes-chave que viraram assistência","percent"],row=>successPct(row.assists,row.keyPasses)],
+  nonPenaltyGoalShare:[["Gols sem pênalti / gols","percent"],row=>successPct(subtract(row.goals,row.penaltyGoals),row.goals)],
+  assistShare:[["Assistências / participações em gol","percent"],row=>successPct(row.assists,contributions(row))],
+  xa:[["Assistências esperadas (xA)","rate"],expectedAssists],
+  xgXa:[["xG + xA","rate"],row=>sum(row.expectedGoals,expectedAssists(row))],
+  xaPerKey:[["xA por passe-chave","decimal"],row=>ratio(expectedAssists(row),row.keyPasses)],
+  assistsOverXa:[["Assistências − xA","rate"],row=>subtract(row.assists,expectedAssists(row))],
+  ballsCut:[["Bolas interceptadas (interceptações + bloqueios + alívios)","rate"],row=>sum(row.interceptions,row.outfielderBlocks,row.clearances)],
+  foulsPerCard:[["Faltas por cartão","decimal"],row=>ratio(row.fouls,sum(row.yellowCards,row.redCards))],
+  defensiveErrors:[["Erros defensivos (índice)","rate"],row=>combine((goal,yellow,red,foul,pass)=>3*goal+1.25*yellow+2*red+foul+pass,
+    row.errorLeadToGoal,row.yellowCards,row.redCards,row.fouls,wrongPassCount(row))],
+  wastedPossession:[["Posse desperdiçada (passes errados + chutes sem ir ao alvo)","rate"],row=>sum(wrongPassCount(row),subtract(row.totalShots,row.shotsOnTarget))],
+  passesPerWrong:[["Passes tentados por passe errado","decimal"],row=>ratio(row.totalPasses,wrongPassCount(row))],
   tacklePct:[["Acerto em desarmes","percent"],row=>Number.isSafeInteger(row.tacklesWon) && Number.isSafeInteger(row.tacklesAttempted) ? successPct(row.tacklesWon,row.tacklesAttempted) : null],
   nonPenaltyShotPct:[["Conversão de chutes sem pênalti","percent"],row=>successPct(subtract(row.goals,row.penaltyGoals),subtract(row.totalShots,row.penaltiesTaken))],
   inBoxSavePct:[["Defesas dentro da área","percent"],row=>successPct(row.savedShotsFromInsideTheBox,sum(row.savedShotsFromInsideTheBox,row.goalsConcededInsideTheBox))],
@@ -172,46 +215,57 @@ const extraMoneyballColumns = {
 
 for (const [key,[field]] of Object.entries(moneyballMetrics)) fields[key] = field;
 for (const [name,columns] of Object.entries(extraMoneyballColumns)) profiles[name].cols.push(...columns);
-const playingTime = ["appearances","starts","minutesPerGame","rating"];
-const passMetrics = ["passPct","finalThirdShare","ownHalfShare","oppHalfShare","passes","accurate","wrongPasses","key"];
-const defensiveMetrics = ["tacklePct","tackles","intercept","clearances","blocks","outfielderBlocks","dribbledPast","errorsGoal"];
-const aerialMetrics = ["aerial","aerialPct","airAttempts","airLosses"];
-const attackOutput = ["goals","assists","contributions","nonPen","xg","npxg"];
+const playingTime = ["appearances","starts","startsPct","minutesPerGame","equivalentGames","rating"];
+const passMetrics = ["passPct","finalThirdShare","ownHalfShare","oppHalfShare","passes","accurate","wrongPasses","wrongPassPct",
+  "passBalance","passesPerWrong","minutesPerWrongPass","ownHalf","oppHalf","longBalls","longBallsAttempted","longPct","key"];
+const defensiveMetrics = ["tacklePct","tackles","intercept","outfielderBlocks","clearances","ballsCut","dribbledPast","errorsGoal","errorsShot","defensiveErrors"];
+const aerialMetrics = ["aerial","aerialPct","aerialIndex","airAttempts","airLosses"];
+const duelMetrics = ["ground","groundPct","duels","duelsPct","allDuelAttempts","allDuelLosses"];
+const disciplineMetrics = ["fouls","yellows","reds","totalCards","foulsPerCard","penaltyConceded","ownGoals"];
+const ballLossMetrics = ["possessionLost","minutesPerPossessionLoss","dispossessed","wastedPossession"];
+const shotMetrics = ["shots","shotsOn","shotAccuracy","offTarget","blocks","goalPct"];
+const attackOutput = ["goals","assists","contributions","nonPen","nonPenaltyContributions","xg","npxg","xa","xgXa"];
 const widePlay = ["cross","crossesAttempted","crossPct","dribbles","dribblesAttempted","dribblePct"];
-const chanceCreation = ["key","chances","minutesPerKey","minutesPerChance","finalThird","assists","preAssist"];
+const chanceCreation = ["key","chances","creation","minutesPerKey","minutesPerChance","minutesPerDanger","finalThird","assists","assistsPerGame","assistShare",
+  "keyPerAssist","keyToAssistPct","preAssist","xa","xaPerKey","assistsOverXa","fouled","wonPenalty"];
 const rankingProfileKeys = ["overview","goalkeeper","centerback","fullback","holding","boxToBox","playmaker","forward"];
 profiles.overview.cols = [...playingTime,...attackOutput,"shots","shotsOn","shotAccuracy","goalsOverXg",
-  "key","chances","accurate","passPct","goalPct","crossPct","dribblePct","duelsPct","dribbles","tacklePct","tackles","intercept","aerial","aerialPct","possessionLost","fouls","totalCards"];
+  "key","chances","creation","ivo","accurate","passPct","goalPct","crossPct","dribblePct","duelsPct","dribbles","tacklePct","tackles","intercept","aerial","aerialPct","aerialIndex","possessionLost","fouled","fouls","yellows","reds","totalCards"];
 profiles.overview.note = "Minutagem, produção ofensiva, passe e defesa no mesmo recorte.";
 profiles.goalkeeper.cols.unshift("saveRate","inBoxSavePct","outBoxSavePct","runsPct","savesPct"); profiles.goalkeeper.cols = [...new Set([...profiles.goalkeeper.cols,...playingTime,...passMetrics])];
 Object.assign(profiles,{
   centerback:{label:"Zagueiros",lens:"aerial",note:"Jogo aéreo, interceptações, bloqueios, alívios e passe.",
-    cols:[...aerialMetrics,...defensiveMetrics,...passMetrics,"ground","duelsPct","possessionLost","fouls","totalCards",...playingTime]},
+    cols:[...aerialMetrics,...defensiveMetrics,...passMetrics,...duelMetrics,...ballLossMetrics,...disciplineMetrics,"goals","headerGoals",...playingTime]},
   fullback:{label:"Laterais",lens:"wings",note:"Cruzamentos, criação de chances e ações defensivas pelos lados.",
-    cols:[...widePlay,...chanceCreation,...defensiveMetrics,...aerialMetrics,...attackOutput,...passMetrics,"fouls","possessionLost",...playingTime]},
+    cols:[...widePlay,...chanceCreation,...defensiveMetrics,...aerialMetrics,...attackOutput,...passMetrics,...duelMetrics,...ballLossMetrics,...disciplineMetrics,...playingTime]},
   holding:{label:"Volantes",lens:"recovery",note:"Desarmes, interceptações, duelos e circulação de bola.",
-    cols:[...defensiveMetrics,"ground","duels","duelsPct",...aerialMetrics,...passMetrics,"longBalls","finalThird","possessionLost","fouls","totalCards",...attackOutput,...playingTime]},
+    cols:[...defensiveMetrics,...duelMetrics,...aerialMetrics,...passMetrics,"finalThird","creation",...ballLossMetrics,...disciplineMetrics,...attackOutput,...playingTime]},
   boxToBox:{label:"Box-to-Box",note:"Duelos, circulação de bola e participação em ações de ataque e defesa.",
-    cols:["duels","duelsPct",...defensiveMetrics,...passMetrics,...chanceCreation,...attackOutput,"dribbles","possessionLost","fouls",...playingTime]},
+    cols:["duels","duelsPct",...defensiveMetrics,...duelMetrics,...aerialMetrics,...passMetrics,...chanceCreation,...attackOutput,"goalAttempts",...shotMetrics,...widePlay,...ballLossMetrics,...disciplineMetrics,...playingTime]},
   playmaker:{label:"Armadores",lens:"creation",note:"Passes-chave, grandes chances criadas e contribuição ofensiva.",
-    cols:[...chanceCreation,...attackOutput,...passMetrics,"oppHalf",...widePlay,"shots","shotsOn","possessionLost",...playingTime]},
+    cols:[...chanceCreation,...attackOutput,...passMetrics,...widePlay,"ivo","goalAttempts",...shotMetrics,"bigMiss","freeKickGoals","setShots",...ballLossMetrics,"fouls",...playingTime]},
   forward:{label:"Avançados",lens:"finishing",note:"Finalizações, gols e participação ofensiva. O xG sem pênalti usa a estimativa da planilha conforme os dados da base.",
-    cols:[...attackOutput,"goalsOverXg","nonPenaltyOverXg","shots","shotsOn","shotAccuracy","goalPct","nonPenaltyShotPct","xgPerShot",
-      "minutesPerGoal","minutesPerContribution","minutesPerShot","shotsPerGoal","shotsOnPerGoal","offsides","insideGoals",
-      "outsideGoals","penaltyAttempts","penaltyGoals","penaltyPct",...aerialMetrics,...chanceCreation,...widePlay,...playingTime]}
+    cols:[...attackOutput,"goalsOverXg","nonPenaltyOverXg","ivo","goalAttempts",...shotMetrics,"nonPenaltyShotPct","xgPerShot","npxgPerShot","xgPerGame",
+      "nonPenaltyGoalShare","goalsPerGame","contributionsPerGame","bigMiss","woodwork","minutesPerShotOn","minutesPerGoal","minutesPerContribution","minutesPerShot","shotsPerGoal","shotsOnPerGoal","offsides","insideGoals",
+      "outsideGoals","headerGoals","leftGoals","rightGoals","freeKickGoals","setShots","setPct","penaltyAttempts","penaltyGoals","penaltyPct","missedPenalties",
+      ...aerialMetrics,...chanceCreation,...widePlay,"passes","accurate","passPct",...ballLossMetrics,"fouls","totalCards",...playingTime]}
 });
 // Colunas essenciais (8 a 10) e ordenação padrão de cada aba do ranking. "Todas" mostra o conjunto completo.
 const rankingCores = {
   overview:{sort:"contributions",core:["appearances","nonPen","assists","contributions","key","dribbles","tackles","intercept","aerialPct","passPct"]},
   goalkeeper:{sort:"saveRate",core:["appearances","saveRate","inBoxSavePct","saves","cleanRate","claims","runsPct","passPct","longPct"]},
-  centerback:{sort:"aerial",core:["appearances","aerial","aerialPct","tackles","intercept","clearances","blocks","duelsPct","passPct","longPct"]},
+  centerback:{sort:"aerial",core:["appearances","aerial","aerialPct","tackles","intercept","clearances","outfielderBlocks","duelsPct","passPct","longPct"]},
   fullback:{sort:"key",core:["appearances","cross","crossPct","key","chances","assists","dribbles","tackles","intercept","duelsPct"]},
   holding:{sort:"tackles",core:["appearances","tackles","tacklePct","intercept","ground","duelsPct","passPct","longBalls","finalThird","possessionLost"]},
   boxToBox:{sort:"duels",core:["appearances","duels","duelsPct","tackles","intercept","passPct","finalThird","key","contributions","dribbles"]},
   playmaker:{sort:"key",core:["appearances","key","chances","assists","finalThird","dribbles","nonPen","shots","passPct","possessionLost"]},
   forward:{sort:"nonPen",core:["appearances","nonPen","npxg","shots","shotAccuracy","goalPct","assists","key","aerial","dribbles"]}
 };
-for (const [key,value] of Object.entries(rankingCores)) Object.assign(profiles[key],value);
+for (const [key,value] of Object.entries(rankingCores)) {
+  Object.assign(profiles[key],value);
+  // As essenciais abrem a lista completa, e "Todas" nunca deixa uma delas de fora.
+  profiles[key].cols = [...new Set([...value.core.filter(column=>column !== "appearances"),...profiles[key].cols])];
+}
 const commonFinanceColumns = ["profileMarketValue","profileContract","value","contract","salary","annual","observedCost"];
 const financeActionsByProfile = {
   goalkeeper:["saveCost"],fullback:["contributionCost"],
@@ -222,7 +276,7 @@ const positionCodes = {
   Goleiro:["GK","G"],Zagueiro:["DC","CB"],Lateral:["DL","DR","LB","RB","LWB","RWB"],Volante:["DM","CDM"],
   "Box-to-Box":["MC","CM"],Armador:["AM","CAM","AMC"],Ponta:["LW","RW"],Avançado:["ST","CF","F"]
 };
-const decimalRates = new Set(["xg","goalsOverXg","npxg","nonPenaltyOverXg"]);
+const decimalRates = new Set(["xg","goalsOverXg","npxg","nonPenaltyOverXg","xa","xgXa","assistsOverXa","defensiveErrors"]);
 
 
 const playerClubKey = row => row.player.id + "/" + row.team.id;
@@ -336,15 +390,32 @@ function coreColumns(key) {
   return cache.get(key);
 }
 
+// Métricas do perfil sem nenhum valor na base aberta. Saem da tabela e são listadas na nota do perfil.
+const emptyColumnCache = new WeakMap();
+function emptyProfileColumns(key = profile) {
+  if (!emptyColumnCache.has(base.results)) emptyColumnCache.set(base.results,new Map());
+  const cache = emptyColumnCache.get(base.results);
+  return profiles[key].cols.filter(column=>{
+    if (financeColumns.includes(column)) return false;
+    if (!cache.has(column)) cache.set(column,!base.results.some(row=>raw(row,column) != null));
+    return cache.get(column);
+  });
+}
+
 function activeColumns(configuring = false, full = false) {
-  if (unit === "percent" && !configuring) return activeColumns(true,true).filter(key=>fields[key]?.[1] === "percent");
+  if (unit === "percent" && !configuring) {
+    const empty = full ? [] : emptyProfileColumns();
+    return activeColumns(true,true).filter(key=>fields[key]?.[1] === "percent" && !empty.includes(key));
+  }
   const finance = availableFinanceColumns();
   if (custom.has(profile)) return custom.get(profile).filter(key=>!financeColumns.includes(key) || finance.includes(key));
   if (!full && columnMode === "core" && profiles[profile].core) return coreColumns(profile);
   const roleFinance = [...commonFinanceColumns,...(financeActionsByProfile[profile] || [])];
-  const metrics = profiles[profile].cols;
-  return [...new Set([...metrics.slice(0,5),...roleFinance.filter(key=>finance.includes(key)),
-    ...metrics.slice(5),...profileColumns])];
+  const empty = full ? [] : emptyProfileColumns();
+  const metrics = profiles[profile].cols.filter(key=>!empty.includes(key));
+  const lead = profiles[profile].core?.filter(key=>metrics.includes(key)) ?? metrics.slice(0,5);
+  return [...new Set([...lead,...roleFinance.filter(key=>finance.includes(key)),
+    ...metrics,...profileColumns])];
 }
 
 function positionMatches(row,position) {
@@ -363,14 +434,15 @@ const lowerIsBetter = new Set([
   "possessionLost","dispossessed","dribbledPast","wrongPassPct","fouls","yellows","reds","totalCards",
   "penaltyConceded","ownGoals","errorsGoal","errorsShot","notClaimed","concededInside","concededOutside",
   "goalsConceded","concededPerGame","minutesPerGoal","minutesPerContribution","shotsPerGoal",
-  "shotsOnPerGoal","minutesPerKey","minutesPerChance","costPerGoal","costPerAssist","contributionCost","saveCost"
+  "defensiveErrors","wastedPossession","minutesPerDanger","shotsOnPerGoal","minutesPerKey","minutesPerChance","costPerGoal","costPerAssist","contributionCost","saveCost"
 ]);
 const higherIsBetter = new Set([
   "goals","nonPen","assists","key","chances","crossPct","aerialPct","passPct","rating","penaltyPct",
   "shotAccuracy","goalPct","setPct","longPct","dribblePct","groundPct","duelsPct","runsPct","savesPct",
   "tacklePct","nonPenaltyShotPct","inBoxSavePct","outBoxSavePct","contributions","nonPenaltyContributions",
   "contributionsPerGame","minutesPerPossessionLoss","minutesPerWrongPass","goalsPerGame","assistsPerGame",
-  "goalsOverXg","nonPenaltyOverXg","minutesPerConceded","saveRate","cleanRate"
+  "goalsOverXg","nonPenaltyOverXg","minutesPerConceded","saveRate","cleanRate",
+  "ivo","aerialIndex","creation","xa","xgXa","xaPerKey","passesPerWrong"
 ]);
 function metricDirection(key) {
   return lowerIsBetter.has(key) ? -1 : higherIsBetter.has(key) ? 1 : 0;

@@ -16,18 +16,18 @@ const scoutReport = (() => {
     ["Goleiro",["saves","inside","outside","clean","claims","punches","notClaimed","runs","successRuns","runsPct","concededInside","concededOutside",
       "faced","savedPen","savesPct","inBoxSavePct","outBoxSavePct","savesPerGame","goalsConceded","concededPerGame","facedPerConceded",
       "minutesPerConceded","shotsFaced","saveRate","cleanRate"]],
-    ["Finalização",["goals","nonPen","xg","npxg","goalsOverXg","nonPenaltyOverXg","shots","shotsOn","shotAccuracy","offTarget","goalPct",
+    ["Finalização",["goals","nonPen","xg","npxg","goalsOverXg","nonPenaltyOverXg","shots","shotsOn","shotAccuracy","offTarget","blocks","goalPct","ivo","goalAttempts","nonPenaltyGoalShare",
       "nonPenaltyShotPct","bigMiss","woodwork","insideGoals","outsideGoals","headerGoals","leftGoals","rightGoals","freeKickGoals","setShots",
       "setPct","penaltyGoals","penaltyAttempts","penaltyPct","missedPenalties","offsides","wonPenalty","contributions","nonPenaltyContributions",
       "contributionsPerGame","minutesPerGoal","minutesPerContribution","minutesPerShot","minutesPerShotOn","shotsPerGoal","shotsOnPerGoal",
       "xgPerGame","goalsPerGame","xgPerShot","npxgPerShot"]],
-    ["Criação",["assists","key","chances","preAssist","cross","crossesAttempted","crossPct","assistsPerGame","minutesPerKey","minutesPerChance"]],
+    ["Criação",["assists","xa","xgXa","xaPerKey","assistsOverXa","key","chances","creation","minutesPerDanger","keyPerAssist","keyToAssistPct","assistShare","preAssist","cross","crossesAttempted","crossPct","assistsPerGame","minutesPerKey","minutesPerChance"]],
     ["Posse e passe",["passes","accurate","wrongPasses","passPct","finalThird","ownHalf","oppHalf","finalThirdShare","ownHalfShare","oppHalfShare",
-      "longBalls","longBallsAttempted","longPct","passBalance","wrongPassPct","minutesPerWrongPass","dribbles","dribblesAttempted","dribblePct",
+      "longBalls","longBallsAttempted","longPct","passBalance","wrongPassPct","passesPerWrong","wastedPossession","minutesPerWrongPass","dribbles","dribblesAttempted","dribblePct",
       "possessionLost","minutesPerPossessionLoss","dispossessed","fouled"]],
-    ["Defesa e duelos",["tackles","tacklePct","intercept","clearances","blocks","outfielderBlocks","dribbledPast","ground","groundPct","duels",
-      "duelsPct","allDuelAttempts","allDuelLosses","aerial","aerialPct","airAttempts","airLosses","fouls","yellows","reds","totalCards",
-      "penaltyConceded","ownGoals","errorsGoal","errorsShot"]]
+    ["Defesa e duelos",["tackles","tacklePct","intercept","clearances","outfielderBlocks","ballsCut","dribbledPast","ground","groundPct","duels",
+      "duelsPct","allDuelAttempts","allDuelLosses","aerial","aerialPct","aerialIndex","airAttempts","airLosses","fouls","yellows","reds","totalCards",
+      "penaltyConceded","ownGoals","errorsGoal","errorsShot","foulsPerCard","defensiveErrors"]]
   ];
   const categoryOf = new Map(categories.flatMap(([label,keys])=>keys.map(key=>[key,label])));
   const categoryNames = [...categories.map(([label])=>label),"Outras"];

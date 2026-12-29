@@ -40,7 +40,10 @@ function renderControls() {
     '<button type="button" data-unit="' + key + '" aria-pressed="' + (key === unit) + '">' + value + '</button>').join("");
   const coverage = unit !== "percent" && profiles[profile].cols.includes("xg") ? xgCoverage() : "";
   const rateNote = unit === "percent" ? "O traço indica dado ausente ou nenhuma tentativa. Desarmes precisam de acertos e tentativas explícitos." : "";
-  $("profile-note").textContent = [profiles[profile].note,coverage,rateNote].filter(Boolean).join(" ");
+  const empty = base.results.length ? emptyProfileColumns().map(key=>fields[key][0]) : [];
+  const emptyNote = !empty.length ? "" : "Sem dado nesta base: " + empty.slice(0,6).join(", ") +
+    (empty.length > 6 ? " e mais " + (empty.length-6) : "") + ".";
+  $("profile-note").textContent = [profiles[profile].note,coverage,emptyNote,rateNote].filter(Boolean).join(" ");
   renderColumnMode();
 }
 
@@ -851,11 +854,13 @@ $("column-options").addEventListener("change", event => {
   const current = activeColumns(true);
   const columns = event.target.checked ? [...current,key] : current.filter(column => column !== key);
   custom.set(profile, columns);
+  saveColumns(profile);
   if (order.key !== "min" && !columns.includes(order.key)) order = {key:"min",asc:false};
   render();
 });
 $("restore-columns").addEventListener("click", () => {
   custom.delete(profile);
+  saveColumns(profile);
   selectProfile(profile);
   renderColumns();
 });

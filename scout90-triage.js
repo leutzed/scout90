@@ -111,7 +111,19 @@ function hasAges() {
 }
 
 const columnModeKey = "scout90.columns-mode.v1";
-let columnMode = readLocal(columnModeKey,"core") === "all" ? "all" : "core";
+let columnMode = readLocal(columnModeKey,"all") === "core" ? "core" : "all";
+
+// A escolha feita em Colunas vale por perfil e fica neste navegador.
+const customColumnsKey = "scout90.columns.v1";
+const savedColumns = readLocal(customColumnsKey,{}) ?? {};
+for (const [key,columns] of Object.entries(savedColumns)) {
+  if (Object.hasOwn(profiles,key) && Array.isArray(columns)) custom.set(key,columns.filter(column=>column !== "min" && Object.hasOwn(fields,column)));
+}
+function saveColumns(key) {
+  if (custom.has(key)) savedColumns[key] = custom.get(key);
+  else delete savedColumns[key];
+  persist(customColumnsKey,savedColumns);
+}
 
 function renderColumnMode() {
   const switcher = $("column-mode");

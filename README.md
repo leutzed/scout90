@@ -16,7 +16,7 @@ O **Relatório** monta a triagem de duas páginas a partir da shortlist da Triag
 
 O ranking completo, Todas as ligas, Explorar, Comparador e Semelhantes ficam em **Ferramentas avançadas**. As notas de cada edição estão em **Fontes e cobertura**, e **Sobre e metodologia** explica percentis, ausência de ajuste entre ligas e dados ausentes. A URL guarda a tela, a liga e o perfil da triagem.
 
-No ranking completo, cada aba do ranking abre com 8 a 10 **colunas essenciais** e ordenada pela métrica principal do perfil. Use **Todas** para ver o conjunto completo. Em bases com cobertura parcial, as essenciais sem dado dão lugar a outras colunas do perfil que têm dado. A coluna **Idade** usa a idade na temporada. Sem filtro de posição, as cores comparam cada jogador com a própria posição quando o grupo tem ao menos 12 registros.
+No ranking completo, cada aba abre com **Todas** as colunas do perfil, começando pelas essenciais e ordenada pela métrica principal. **Essenciais** reduz a tabela a 8 a 10 colunas. Métricas sem nenhum valor na base aberta saem da tabela e aparecem na nota do perfil. A escolha feita em **Colunas** vale por aba e fica salva no navegador. A coluna **Idade** usa a idade na temporada. Sem filtro de posição, as cores comparam cada jogador com a própria posição quando o grupo tem ao menos 12 registros.
 
 As fontes Inter e Space Grotesk (SIL Open Font License) ficam em `fontes/`, sem dependência externa.
 
@@ -49,6 +49,18 @@ Os filtros aceitam nacionalidade, intervalo de nascimento, pé preferido e altur
 O ranking oferece Visão geral, Goleiros, Zagueiros, Laterais, Volantes, Box-to-Box, Armadores e Avançados. Cada aba exibe um conjunto de métricas. Os goleiros aparecem exclusivamente na aba Goleiros. As demais abas exibem os jogadores de linha e oferecem um filtro de posição separado. Valor de mercado, contrato, salários cadastrados e custos aparecem nas colunas quando disponíveis. O custo por ação usa o gasto salarial informado para o recorte da competição.
 
 O ranking calcula participações em gols, minutos por ação, diferença entre gols e xG e métricas de goleiros e custos conforme a cobertura de cada base. O xG sem pênalti desconta 0,79 por cobrança e tem piso zero. As contagens estimadas de cruzamentos, dribles, bolas longas e duelos ficam disponíveis quando o percentual arredondado permite identificar um único total. Campos sem dados ou razões sem denominador aparecem como —.
+
+### Métricas da planilha Moneyball
+
+- **Índice de Volume Ofensivo (IVO):** (2,5 × chutes + 6 × no alvo + 12 × taxa no alvo + 3 × xG + 2 × gols sem pênalti + 8 × grandes chances criadas) por 90, vezes a raiz de minutos/900.
+- **Índice de Dominância Aérea (IDA):** taxa de vitória vezes a raiz dos duelos aéreos ganhos por 90, com ao menos 10 duelos estimados. A planilha usa por 90 em Zagueiros e o total nas outras abas. O painel usa sempre por 90.
+- **Erros defensivos:** 3 × erros que geraram gol + 1,25 × amarelos + 2 × vermelhos + faltas + passes errados.
+- **Posse desperdiçada:** passes errados + chutes que não foram ao alvo, como na aba Box-To-Box.
+- **Bolas interceptadas:** interceptações + bloqueios de linha + alívios. Desarmes decisivos não existem na fonte.
+- **Minutos para criar uma chance perigosa:** minutos / (chutes no alvo + grandes chances criadas + passes-chave).
+- **xA:** vem de `expectedAssists` ou, na MLS, da tabela original da American Soccer Analysis. Outras bases dependem de nova coleta.
+
+`blockedShots` conta os chutes do próprio jogador que foram bloqueados. Os bloqueios defensivos estão em `outfielderBlocks`.
 
 O HTML carrega o estilo em `scout90.css` e arquivos JavaScript por responsabilidade: estado, perfis, métricas, gráficos, interface, biblioteca de competições e publicação no GitHub. As bandeiras estão em um arquivo de dados separado.
 
