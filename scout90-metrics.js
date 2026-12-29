@@ -296,8 +296,8 @@ const financeActionsByProfile = {
 };
 const financeColumns = [...new Set([...commonFinanceColumns,...Object.values(financeActionsByProfile).flat()])];
 const positionCodes = {
-  Goleiro:["GK","G"],Zagueiro:["DC","CB"],Lateral:["DL","DR","LB","RB","LWB","RWB"],Volante:["DM","CDM"],
-  "Box-to-Box":["MC","CM"],Armador:["AM","CAM","AMC"],Ponta:["LW","RW"],Avançado:["ST","CF","F"]
+  Goleiro:["GK","G"],Zagueiro:["DC","CB"],Lateral:["DL","DR","LB","RB","LWB","RWB","WB","FB"],Volante:["DM","CDM"],
+  "Box-to-Box":["MC","CM"],Armador:["AM","CAM","AMC"],Ponta:["LW","RW","W","ML","MR","LM","RM"],Avançado:["ST","CF","F"]
 };
 const decimalRates = new Set(["xg","goalsOverXg","npxg","nonPenaltyOverXg","xa","xgXa","assistsOverXa","defensiveErrors","goalsPrevented"]);
 

@@ -15,14 +15,14 @@ const manualPositionGroups = {
 const positionLabels = {G:"Goleiro",D:"Defesa",M:"Meio-campo",F:"Ataque"};
 // Posições detalhadas da ficha. Manual e códigos da fonte usam os mesmos nomes de posição do resto do painel.
 const similarityRoles = {
-  Goleiro:{label:"Goleiro",groups:["G"],lens:"goalkeeper",codes:["GK","G"]},
-  Zagueiro:{label:"Zagueiro",groups:["D"],lens:"recovery",codes:["DC","CB"]},
-  Lateral:{label:"Lateral",groups:["D"],lens:"wings",codes:["DL","DR","LB","RB","LWB","RWB","WB","FB"]},
-  Volante:{label:"Volante",groups:["M"],lens:"recovery",codes:["DM","CDM"]},
-  "Box-to-Box":{label:"Meia central",groups:["M"],lens:"overview",codes:["MC","CM"]},
-  Armador:{label:"Armador",groups:["M"],lens:"creation",codes:["AM","CAM","AMC"]},
-  Ponta:{label:"Ponta",groups:["M","F"],lens:"wings",codes:["LW","RW","W","ML","MR","LM","RM"]},
-  Avançado:{label:"Centroavante",groups:["F"],lens:"finishing",codes:["ST","CF"]}
+  Goleiro:{label:"Goleiro",groups:["G"],lens:"goalkeeper"},
+  Zagueiro:{label:"Zagueiro",groups:["D"],lens:"recovery"},
+  Lateral:{label:"Lateral",groups:["D"],lens:"wings"},
+  Volante:{label:"Volante",groups:["M"],lens:"recovery"},
+  "Box-to-Box":{label:"Meia central",groups:["M"],lens:"overview"},
+  Armador:{label:"Armador",groups:["M"],lens:"creation"},
+  Ponta:{label:"Ponta",groups:["M","F"],lens:"wings"},
+  Avançado:{label:"Centroavante",groups:["F"],lens:"finishing"}
 };
 const similarityGroupLenses = {G:"goalkeeper",D:"recovery",M:"overview",F:"finishing"};
 const similarityStoreKey = "scout90.similarity.v1";
@@ -50,7 +50,7 @@ function similarityRolesOf(row,bio) {
   if (Object.hasOwn(similarityRoles,manual ?? "")) return [manual];
   if (similarityPosition(row,bio) === "G") return ["Goleiro"];
   return [...new Set((bio.positionsDetailed ?? []).map(code=>Object.keys(similarityRoles)
-    .find(role=>similarityRoles[role].codes.includes(String(code).toUpperCase()))).filter(Boolean))];
+    .find(role=>positionCodes[role].includes(String(code).toUpperCase()))).filter(Boolean))];
 }
 
 function similarityPlace(record) {
