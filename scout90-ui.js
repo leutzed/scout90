@@ -32,6 +32,23 @@ function xgCoverage() {
     "Esta base veio sem xG.";
 }
 
+// Em bases com cobertura parcial, o xG somado fica bem abaixo dos gols. O xA vem das mesmas partidas.
+function expectedCoverageNote() {
+  if (base.combined) return "";
+  const covered = base.results.filter(row=>Number.isFinite(row.expectedGoals) && Number.isFinite(row.goals));
+  const total = key=>covered.reduce((amount,row)=>amount + row[key],0);
+  const share = ratio(total("expectedGoals"),total("goals"),100);
+  return share === null || share >= 85 ? "" :
+    "O xG desta base soma só " + number.format(share) + "% dos gols, sinal de cobertura parcial na fonte. Leia xG, xA e índices derivados com cautela.";
+}
+
+function estimatedAttemptsNote() {
+  const kinds = [["cruzamentos","accurateCrosses","totalCross"],["bolas longas","accurateLongBalls","totalLongBalls"],
+    ["dribles","successfulDribbles","totalContest"],["duelos","totalDuelsWon","duelLost"]]
+    .filter(([,won,total])=>base.results.some(row=>row[won] > 0 && row[total] == null)).map(([label])=>label);
+  return kinds.length ? "Tentativas estimadas pela taxa quando a fonte não informa o total: " + kinds.join(", ") + "." : "";
+}
+
 function renderControls() {
   $("profiles").innerHTML = rankingProfileKeys.map(key =>
     '<button type="button" data-profile="' + key + '" aria-pressed="' + (key === rankingProfile) + '">' + h(profiles[key].label) + '</button>').join("");
@@ -43,7 +60,8 @@ function renderControls() {
   const empty = base.results.length ? emptyProfileColumns().map(key=>fields[key][0]) : [];
   const emptyNote = !empty.length ? "" : "Sem dado nesta base: " + empty.slice(0,6).join(", ") +
     (empty.length > 6 ? " e mais " + (empty.length-6) : "") + ".";
-  $("profile-note").textContent = [profiles[profile].note,coverage,emptyNote,rateNote].filter(Boolean).join(" ");
+  $("profile-note").textContent = [profiles[profile].note,coverage,profiles[profile].cols.includes("xg") ? expectedCoverageNote() : "",
+    profiles[profile].cols.includes("crossesAttempted") ? estimatedAttemptsNote() : "",emptyNote,rateNote].filter(Boolean).join(" ");
   renderColumnMode();
 }
 
